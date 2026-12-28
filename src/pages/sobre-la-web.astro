@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro'; import Foto from '../components/Foto.astro'; import { u } from '../lib/util.mjs'; import { web } from '../config.mjs';
+---
+<Base titulo="Sobre la web" descripcion="Por qué existe esta web, qué hace y qué no hace, y cómo se mantiene." migas={[['Sobre la web']]}>
+  <div class="est prosa" style="padding-block:1.2rem 5rem"><h1>Sobre la web</h1>
+    <p class="entr">{web.nombre} nace de una pregunta sencilla que las tiendas no suelen contestar: ¿esa cama cabe en mi cuarto y podré abrirla?</p>
+    <Foto n="pequena" alt="Escena 3D propia de un dormitorio pequeño" class="portada" sizes="740px" />
+    <h2>Qué hacemos</h2><ul><li>Una <a href={u('/calculadora/')}>calculadora</a> que dibuja tu habitación a escala.</li><li>Fichas de colchones y canapés con el precio, la fecha y la fuente.</li><li>Guías cortas que empiezan por la respuesta.</li></ul>
+    <h2>Qué no hacemos</h2><ul><li>No vendemos ni enviamos nada.</li><li>No publicamos opiniones ni notas inventadas.</li><li>No damos consejos médicos.</li></ul>
+    <h2>Cómo se mantiene</h2><p>Con enlaces de afiliado, cuando los haya. Lo explicamos en el <a href={u('/aviso-de-afiliados/')}>aviso de afiliados</a>.</p>
+    <h2>Quién está detrás</h2><p>Los datos del responsable están en el <a href={u('/aviso-legal/')}>aviso legal</a>.</p></div>
+</Base>

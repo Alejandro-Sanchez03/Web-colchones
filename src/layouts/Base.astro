@@ -1,0 +1,67 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/figtree';
+import '../styles/global.css';
+import { web } from '../config.mjs';
+import { u } from '../lib/util.mjs';
+const { titulo, descripcion, imagen = 'dormitorio', migas = [], ld = [], tipo = 'website' } = Astro.props;
+const ruta = Astro.url.pathname;
+const canon = new URL(ruta, Astro.site).href;
+const completo = ruta === u('/') ? `${web.nombre}: ${titulo}` : `${titulo} | ${web.nombre}`;
+const og = new URL(u(`/compartir/${imagen}.jpg`), Astro.site).href;
+const nav = [['/colchones/', 'Colchones'], ['/canapes/', 'Canapés'], ['/comparador/', 'Comparador'], ['/blog/', 'Blog']];
+const datos = [...ld];
+if (migas.length) datos.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Inicio', '/'], ...migas].map(([name, r], i) => ({ '@type': 'ListItem', position: i + 1, name, item: r ? new URL(u(r), Astro.site).href : canon })) });
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{completo}</title>
+    <meta name="description" content={descripcion} />
+    {!web.visibleEnGoogle && <meta name="robots" content="noindex,nofollow" />}
+    <link rel="canonical" href={canon} />
+    <link rel="icon" type="image/svg+xml" href={u('/icono.svg')} />
+    <link rel="apple-touch-icon" href={u('/icono-180.png')} />
+    <meta name="theme-color" content="#16283c" />
+    <meta property="og:type" content={tipo} /><meta property="og:locale" content="es_ES" /><meta property="og:site_name" content={web.nombre} />
+    <meta property="og:title" content={titulo} /><meta property="og:description" content={descripcion} /><meta property="og:url" content={canon} /><meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" />
+    {datos.map((d) => <script is:inline type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="cab">
+      <div class="w">
+        <a class="logo" href={u('/')}><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#16283c"/><path d="M7 25V9M7 19h20v6M27 19v-3a4 4 0 0 0-4-4h-9v7" fill="none" stroke="#ffc64d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>{web.nombre}</a>
+        <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+        <nav class="nav" id="nav" aria-label="Principal">
+          {nav.map(([r, t]) => <a href={u(r)} aria-current={ruta.startsWith(u(r)) ? 'page' : undefined}>{t}</a>)}
+          <a class="b l" href={u('/calculadora/')} aria-current={ruta.startsWith(u('/calculadora/')) ? 'page' : undefined}>Calculadora</a>
+        </nav>
+      </div>
+    </header>
+    <main id="contenido">
+      {migas.length > 0 && <nav class="migas w" aria-label="Estás aquí"><ol><li><a href={u('/')}>Inicio</a></li>{migas.map(([n, r]) => <li>{r ? <a href={u(r)}>{n}</a> : <span aria-current="page">{n}</span>}</li>)}</ol></nav>}
+      <slot />
+    </main>
+    <footer class="pie noche">
+      <div class="w">
+        <div class="cols">
+          <div><p class="logo">{web.nombre}</p><p style="max-width:38ch;color:#c9d5df">{web.lema}. No vendemos nada: comparamos datos públicos y te enviamos a la tienda.</p></div>
+          <div><h2>Elegir</h2><ul><li><a href={u('/calculadora/')}>Calculadora</a></li><li><a href={u('/colchones/')}>Colchones</a></li><li><a href={u('/canapes/')}>Canapés</a></li><li><a href={u('/comparador/')}>Comparador</a></li></ul></div>
+          <div><h2>Aprender</h2><ul><li><a href={u('/blog/')}>Blog</a></li><li><a href={u('/preguntas-frecuentes/')}>Preguntas frecuentes</a></li><li><a href={u('/como-elegimos/')}>Cómo elegimos</a></li><li><a href={u('/sobre-la-web/')}>Sobre la web</a></li><li><a href={u('/contacto/')}>Contacto</a></li></ul></div>
+          <div><h2>Condiciones</h2><ul><li><a href={u('/aviso-legal/')}>Aviso legal</a></li><li><a href={u('/privacidad/')}>Privacidad</a></li><li><a href={u('/cookies/')}>Cookies</a></li><li><a href={u('/aviso-de-afiliados/')}>Aviso de afiliados</a></li><li><a href={u('/creditos/')}>Imágenes y créditos</a></li></ul></div>
+        </div>
+        <p class="fin">Los precios se consultaron en la fecha indicada junto a cada uno y pueden haber cambiado. Las ilustraciones no muestran productos reales.</p>
+      </div>
+    </footer>
+    <script>
+      const b = document.querySelector('.menu'), n = document.getElementById('nav');
+      const poner = (v) => { n.classList.toggle('abierto', v); b.setAttribute('aria-expanded', v); b.textContent = v ? 'Cerrar' : 'Menú'; };
+      b.addEventListener('click', () => poner(!n.classList.contains('abierto')));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && n.classList.contains('abierto')) { poner(false); b.focus(); } });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+---
+import { u } from '../lib/util.mjs';
+const { n, alt = '', sizes = '100vw', prisa = false, class: c } = Astro.props;
+---
+<img src={u(`/img/${n}-960.webp`)} srcset={`${u(`/img/${n}-480.webp`)} 480w, ${u(`/img/${n}-960.webp`)} 960w, ${u(`/img/${n}-1280.webp`)} 1280w`} sizes={sizes} width="1280" height="853" alt={alt} loading={prisa ? 'eager' : 'lazy'} fetchpriority={prisa ? 'high' : undefined} decoding="async" class={c} />

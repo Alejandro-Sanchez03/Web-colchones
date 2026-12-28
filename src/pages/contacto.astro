@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro'; import { web } from '../config.mjs'; import { u } from '../lib/util.mjs'; const ok = web.correo.includes('@');
+---
+<Base titulo="Contacto" descripcion="Escríbenos si has visto un error, un precio que ha cambiado o quieres sugerir un tema." migas={[['Contacto']]}>
+  <div class="est prosa" style="padding-block:1.2rem 5rem"><h1>Contacto</h1><p class="entr">¿Has visto un precio antiguo, un dato mal o un tema que falta? Cuéntanoslo.</p>
+    <div class="resp"><b>Correo</b><p>{ok ? <a href={`mailto:${web.correo}`}>{web.correo}</a> : web.correo}</p></div>
+    <h2>Antes de escribir</h2><ul><li>No vendemos productos. Para un pedido, una entrega o una garantía, habla con la tienda donde compraste.</li><li>Si es una duda general, quizá esté en las <a href={u('/preguntas-frecuentes/')}>preguntas frecuentes</a>.</li><li>No nos envíes datos de salud ni de pago.</li></ul></div>
+</Base>

@@ -1,0 +1,7 @@
+---
+import { u } from '../lib/util.mjs';
+const { n, alt } = Astro.props;
+---
+<video width="720" height="540" muted loop playsinline controls preload="none" poster={u(`/media/${n}.jpg`)} aria-label={alt}>
+  <source src={u(`/media/${n}.webm`)} type="video/webm" /><source src={u(`/media/${n}.mp4`)} type="video/mp4" />
+</video>

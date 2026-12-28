@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro'; import Foto from '../../components/Foto.astro'; import Tarjeta from '../../components/Tarjeta.astro'; import { getCollection } from 'astro:content'; import { u } from '../../lib/util.mjs'; import { preparar } from '../../lib/md.mjs'; import { fecha } from '../../lib/etiquetas.mjs'; import { web } from '../../config.mjs';
+export async function getStaticPaths() { const t = await getCollection('blog'); return t.map((a) => ({ params: { slug: a.id }, props: { a, t } })); }
+const { a, t } = Astro.props, d = a.data;
+const h = (a.rendered.metadata?.headings || []).filter((x) => x.depth === 2);
+const palabras = a.body.split(/\s+/).length, rel = d.relacionados.map((r) => t.find((x) => x.id === r)).filter(Boolean);
+const ruta = new URL(Astro.url.pathname, Astro.site).href;
+---
+<Base titulo={d.titulo} descripcion={d.descripcion} imagen={d.imagen} tipo="article" migas={[['Blog', '/blog/'], [d.corto]]} ld={[{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.titulo, description: d.descripcion, datePublished: d.fecha, dateModified: d.fecha, inLanguage: 'es', mainEntityOfPage: ruta, image: new URL(u(`/compartir/${d.imagen}.jpg`), Astro.site).href, author: { '@type': 'Organization', name: web.nombre }, publisher: { '@type': 'Organization', name: web.nombre } }]}>
+  <article>
+    <header class="est" style="padding-top:1.2rem"><h1 style="font-size:clamp(2rem,4.6vw,3rem)">{d.titulo}</h1><p class="marca">Actualizado el {fecha(d.fecha)} · {Math.max(2, Math.round(palabras / 200))} minutos de lectura</p></header>
+    <div class="w" style="max-width:980px;margin-block:1.4rem"><Foto n={d.imagen} alt={d.alt} prisa sizes="(max-width:1000px) 95vw, 980px" class="portada" /></div>
+    <div class="est prosa">
+      <div class="resp"><b>La respuesta corta</b><p>{d.respuesta}</p></div>
+      <details class="indice" open><summary>En esta guía</summary><ol>{h.map((x) => <li><a href={`#${x.slug}`}>{x.text}</a></li>)}</ol></details>
+      <Fragment set:html={preparar(a.rendered.html)} />
+      <div class="llam"><h2>Pruébalo con tu habitación</h2><p>Escribe el largo y el ancho y mira qué cama cabe y con cuánto paso.</p><a class="b" style="color:#fff" href={u('/calculadora/')}>Abrir la calculadora</a></div>
+      <h2>Fuentes</h2><ul class="fuentes">{d.fuentes.map((f) => <li><a href={f.url} target="_blank" rel="noopener">{f.texto}</a></li>)}</ul><p class="ay">Consultadas el {fecha(d.fecha)}.</p>
+    </div>
+  </article>
+  <section class="sec"><div class="w"><h2>Sigue leyendo</h2><div class="tarj" style="margin-top:1.4rem">{rel.map((x) => <Tarjeta a={x} />)}</div></div></section>
+</Base>

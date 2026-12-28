@@ -1,0 +1,6 @@
+---
+import Base from '../../layouts/Base.astro'; import Listado from '../../components/Listado.astro'; import datos from '../../data/colchones.json'; import { u } from '../../lib/util.mjs';
+---
+<Base titulo="Colchones: compara precio, firmeza y tipo" descripcion={`${datos.length} colchones de Pikolin y Emma con firmeza, altura y precio por medida. Filtra, ordena y compara hasta tres.`} imagen="comparacion" migas={[['Colchones']]}>
+  <section class="w" style="padding-block:1.2rem 5rem"><h1>Colchones</h1><p class="entr">Elige tu medida y verás el precio de cada modelo en ese tamaño. Si no sabes por dónde empezar, <a href={u('/calculadora/')}>la calculadora</a> te da una firmeza orientativa.</p><div style="height:1.4rem"></div><Listado productos={datos} clase="colchon" /></section>
+</Base>

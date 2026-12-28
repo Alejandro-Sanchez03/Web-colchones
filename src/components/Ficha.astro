@@ -1,0 +1,30 @@
+---
+import { u } from '../lib/util.mjs';
+import { dibujoColchon, dibujoCanape } from '../lib/dibujos.mjs';
+import { TIPOS_CORTOS, APERTURAS, NC, euros, fecha, medida } from '../lib/etiquetas.mjs';
+import Firmeza from './Firmeza.astro';
+const { p, clase, m = '150x190', nivel = 'h2' } = Astro.props;
+const H = nivel, col = clase === 'colchon', href = u(`/${col ? 'colchones' : 'canapes'}/${p.id}/`);
+---
+<article class="ficha" data-id={p.id} data-marca={p.marca} data-tipo={p.tipo} data-firmeza={p.firmeza} data-fresco={p.fresco ? 1 : 0} data-enrollado={p.enrollado ? 1 : 0} data-tapa={p.tapa} data-util={p.util} data-altura={p.altura} data-apertura={p.apertura} data-precios={JSON.stringify(p.precios)}>
+  <div class="dib" set:html={col ? dibujoColchon(p) : dibujoCanape(p)} />
+  <div class="cue">
+    <div><span class="marca">{p.marca}</span><H><a href={href}>{p.nombre}</a></H></div>
+    <ul class="mini">
+      {col ? (<Fragment>
+        <li><span>Tipo</span><b>{TIPOS_CORTOS[p.tipo]}</b></li>
+        <li><span>Firmeza</span><b><Firmeza n={p.firmeza} /></b></li>
+        <li><span>Altura</span><b>{p.altura ? `${p.altura} cm` : NC}</b></li>
+      </Fragment>) : (<Fragment>
+        <li><span>Apertura</span><b>{APERTURAS[p.apertura]}</b></li>
+        <li><span>Tapa</span><b>{p.tapa === 'doble' ? 'Doble' : 'Única'}</b></li>
+        <li><span>Altura útil</span><b>{p.util ? `${p.util} cm` : NC}</b></li>
+      </Fragment>)}
+    </ul>
+    <div class="acc">
+      <p class="precio"><span data-precio>{euros(p.precios[m])}</span><small><span data-med>{medida(m)}</span> · consultado el {fecha(p.consultado)}. Puede haber cambiado.</small></p>
+      <label class="comp"><input type="checkbox" data-comparar={p.id} />Comparar<span class="saltar"> {p.nombre}</span></label>
+      <a class="b s" href={href}>Ver ficha</a>
+    </div>
+  </div>
+</article>

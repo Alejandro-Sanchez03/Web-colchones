@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro'; import { u } from '../lib/util.mjs'; import colchones from '../data/colchones.json'; import canapes from '../data/canapes.json'; import { enlaceDe } from '../data/afiliados.mjs';
+const J = (l, c) => l.map((p) => ({ ...p, clase: c, ruta: u(`/${c === 'c' ? 'colchones' : 'canapes'}/${p.id}/`), ...enlaceDe(p) }));
+---
+<Base titulo="Comparador de colchones y canapés" descripcion="Pon hasta tres colchones o canapés uno al lado del otro: firmeza, altura, tipo, hueco útil y precio en tu medida." imagen="comparacion" migas={[['Comparador']]}>
+  <section class="w" style="padding-block:1.2rem 5rem"><h1>Comparador</h1><p class="entr">Elige hasta tres modelos. Se recuerdan en este navegador mientras los comparas.</p>
+    <div class="op" style="margin:1.4rem 0" role="group" aria-label="Qué comparar"><label><input type="radio" name="clase" value="c" id="k-c" checked /><span>Colchones</span></label><label><input type="radio" name="clase" value="k" id="k-k" /><span>Canapés</span></label></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))" id="sel">
+      {[1, 2, 3].map((i) => <label class="campo"><span>Modelo {i}</span><select id={`m${i}`}></select></label>)}
+      <label class="campo"><span>Medida</span><select id="med"></select></label>
+    </div>
+    <div id="tabla" style="margin-top:2rem"></div>
+    <p class="ay" id="pie">Precios de la fecha indicada. Pueden haber cambiado.</p>
+    <p><button class="b s" type="button" id="limpiar">Vaciar</button></p>
+  </section>
+  <script type="application/json" id="prod" set:html={JSON.stringify([...J(colchones, 'c'), ...J(canapes, 'k')]).replace(/</g, '\\u003c')} />
+  <script>
+    import { leer, guardar } from '../lib/comparar.js'; import { MEDIDAS } from '../lib/calculo.mjs'; import { dibujoColchon, dibujoCanape } from '../lib/dibujos.mjs'; import { TIPOS, APERTURAS, firmeza, NC, euros, medida, litros, fecha } from '../lib/etiquetas.mjs';
+    const $ = (i) => document.getElementById(i), P = JSON.parse($('prod').textContent), S = ['m1', 'm2', 'm3'].map($), por = (id) => P.find((p) => p.id === id);
+    const el = (t, a = {}, ...h) => { const n = document.createElement(t); for (const [k, v] of Object.entries(a)) k === 'html' ? (n.innerHTML = v) : n.setAttribute(k, v); n.append(...h); return n; };
+    const clase = () => ($('k-c').checked ? 'c' : 'k');
+    function opciones(ids) {
+      const ps = P.filter((p) => p.clase === clase()).sort((a, b) => (a.marca + a.nombre).localeCompare(b.marca + b.nombre, 'es'));
+      S.forEach((s, i) => { s.replaceChildren(el('option', { value: '' }, 'Ninguno'), ...ps.map((p) => el('option', { value: p.id }, `${p.marca} ${p.nombre}`))); s.value = ids[i] || ''; });
+      const antes = $('med').value || '150x190'; $('med').replaceChildren(...MEDIDAS.filter((m) => ps.some((p) => p.precios[m])).map((m) => el('option', { value: m }, `${medida(m)} cm`))); $('med').value = antes;
+    }
+    function pintar() {
+      const ids = [...new Set(S.map((s) => s.value).filter(Boolean))], ps = ids.map(por), m = $('med').value, c = clase();
+      const otros = leer().filter((i) => por(i) && por(i).clase !== c); guardar(ids.length ? ids : otros);
+      if (!ps.length) { $('tabla').replaceChildren(el('div', { class: 'aviso' }, el('p', {}, 'Elige al menos un modelo en las listas de arriba.'))); return; }
+      const filas = c === 'c' ? [['Precio', (p) => euros(p.precios[m])], ['Tipo', (p) => TIPOS[p.tipo]], ['Firmeza', (p) => firmeza(p.firmeza)], ['Altura', (p) => (p.altura ? `${p.altura} cm` : NC)], ['Pasa calor', (p) => (p.fresco ? 'Funda fresca o buena ventilación, según la marca' : ['continuo', 'ensacado', 'hibrido'].includes(p.tipo) ? 'Núcleo de muelles' : 'Núcleo de espuma, más cálido')], ['Llega enrollado', (p) => (p.enrollado ? 'Sí' : NC)], ['Prueba o devolución', (p) => p.prueba || '30 días en su web'], ['Garantía', (p) => p.garantia || '3 años']]
+        : [['Precio', (p) => euros(p.precios[m])], ['Apertura', (p) => APERTURAS[p.apertura]], ['Tapa', (p) => (p.tapa === 'doble' ? 'Doble' : 'Única')], ['Altura exterior', (p) => (p.altura ? `${p.altura} cm` : NC)], ['Altura útil', (p) => (p.util ? `${p.util} cm` : NC)], ['Hueco, cálculo nuestro', (p) => (p.util ? `Unos ${litros(m, p.util)} litros` : NC)], ['Patas', (p) => (p.patas ? 'Sí' : 'No')], ['Montaje', (p) => (p.montaje === false ? 'No incluido' : 'Incluido, según la marca')]];
+      filas.push(['Consultado', (p) => fecha(p.consultado)]);
+      const t = el('table', { class: 'tcomp' }, el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Modelo'), ...ps.map((p) => el('th', { scope: 'col' }, el('div', { class: 'dib', html: c === 'c' ? dibujoColchon(p) : dibujoCanape(p) }), el('span', { class: 'marca' }, p.marca), el('br'), el('a', { href: p.ruta }, p.nombre))))), el('tbody', {}, ...filas.map(([n, fn]) => el('tr', {}, el('th', { scope: 'row' }, n), ...ps.map((p) => el('td', {}, fn(p))))), el('tr', {}, el('th', { scope: 'row' }, 'Tienda'), ...ps.map((p) => { const td = el('td', {}, el('a', { class: 'b l', href: p.href, target: '_blank', rel: p.afiliado ? 'sponsored noopener' : 'noopener', style: 'padding-inline:1em' }, `Ver en ${p.marca}`)); if (p.afiliado) td.append(el('small', { style: 'display:block' }, 'Publicidad. Podemos recibir una comisión.')); return td; }))));
+      $('tabla').replaceChildren(el('div', { class: 'scroll', tabindex: '0', role: 'region', 'aria-label': 'Comparación' }, t));
+    }
+    const v = leer().filter(por); if (v.length && por(v[0]).clase === 'k') $('k-k').checked = true;
+    const mismos = v.filter((i) => por(i).clase === clase());
+    opciones(mismos); if (v.length > mismos.length) $('pie').textContent = 'Los colchones y los canapés se comparan por separado: cambia arriba para ver los otros. Los precios pueden haber cambiado.';
+    if (mismos.length) pintar(); else { $('tabla').replaceChildren(el('div', { class: 'aviso' }, el('p', {}, 'Elige al menos un modelo en las listas de arriba.'))); }
+    [...S, $('med')].forEach((s) => s.addEventListener('change', pintar)); ['k-c', 'k-k'].forEach((i) => $(i).addEventListener('change', () => { opciones([]); $('tabla').replaceChildren(el('div', { class: 'aviso' }, el('p', {}, 'Elige al menos un modelo en las listas de arriba.'))); }));
+    $('limpiar').addEventListener('click', () => { S.forEach((s) => (s.value = '')); guardar([]); pintar(); });
+  </script>
+</Base>

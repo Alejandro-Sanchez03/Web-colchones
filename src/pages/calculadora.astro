@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro'; import { u } from '../lib/util.mjs'; import { medida } from '../lib/etiquetas.mjs'; import { MEDIDAS } from '../lib/calculo.mjs';
+import colchones from '../data/colchones.json'; import canapes from '../data/canapes.json'; import { enlaceDe } from '../data/afiliados.mjs'; import { web } from '../config.mjs'; import { fecha } from '../lib/etiquetas.mjs';
+const mini = (l, clase) => l.map((p) => ({ ...p, ruta: u(`/${clase}/${p.id}/`), ...enlaceDe(p) }));
+---
+<Base titulo="Calculadora de cama, colchón y canapé" descripcion="Escribe las medidas de tu habitación y mira a escala qué cama cabe, qué paso queda y qué conjuntos entran en tu presupuesto." imagen="medidas" migas={[['Calculadora']]}>
+  <section class="w" style="padding-block:1.2rem 5rem">
+    <h1>Calculadora de cama</h1><p class="entr">El plano cambia mientras escribes. Todo se calcula en tu navegador: no guardamos ni enviamos nada.</p>
+    <div class="calc" style="margin-top:2rem">
+      <form id="calc" autocomplete="off" novalidate>
+        <fieldset><legend>Tu habitación</legend>
+          <div class="g2">
+            <label class="campo"><span>Ancho</span><span class="uni"><input id="ancho" name="ancho" type="number" inputmode="numeric" min="150" max="1200" value="300" /><i>cm</i></span><small>La pared del cabecero</small></label>
+            <label class="campo"><span>Largo</span><span class="uni"><input id="largo" name="largo" type="number" inputmode="numeric" min="150" max="1200" value="350" /><i>cm</i></span><small>Desde el cabecero hasta la pared de enfrente</small></label>
+          </div>
+          <p class="ay">Mide solo el hueco libre: si hay un armario, réstalo.</p>
+          <label class="campo" style="margin-top:1rem"><span>Medida de la cama</span><select id="medida" name="medida"><option value="auto">Recomiéndame una</option>{MEDIDAS.map((m) => <option value={m}>{medida(m)} cm</option>)}</select></label>
+        </fieldset>
+        <fieldset><legend>Quién duerme</legend>
+          <div class="op"><label><input type="radio" name="personas" value="1" id="p1" /><span>Una persona</span></label><label><input type="radio" name="personas" value="2" id="p2" checked /><span>Dos personas</span></label></div>
+          {[1, 2].map((i) => <div id={`gente${i}`}><p class="sub" id={`tit${i}`}>{i === 1 ? 'Primera persona' : 'Segunda persona'}</p><div class="g2 ap">
+            <label class="campo"><span>Peso aproximado</span><select id={`peso${i}`} name={`peso${i}`}><option value="">Prefiero no decirlo</option><option value="55">Menos de 60 kg</option><option value="70" selected>De 60 a 80 kg</option><option value="90">De 80 a 100 kg</option><option value="110">Más de 100 kg</option></select></label>
+            <label class="campo"><span>Postura</span><select id={`postura${i}`} name={`postura${i}`}><option value="lado">De lado</option><option value="arriba">Boca arriba</option><option value="abajo">Boca abajo</option><option value="varias" selected>Voy cambiando</option></select></label></div></div>)}
+          <div class="op" style="margin-top:1rem"><label><input type="checkbox" name="calor" id="calor" /><span>Alguien pasa calor</span></label></div>
+        </fieldset>
+        <fieldset><legend>Qué quieres guardar</legend>
+          <div class="op"><label><input type="checkbox" name="guardar" value="cama" id="g1" checked /><span>Ropa de cama</span></label><label><input type="checkbox" name="guardar" value="ropa" id="g2" /><span>Ropa de temporada</span></label><label><input type="checkbox" name="guardar" value="maletas" id="g3" /><span>Maletas</span></label><label><input type="checkbox" name="guardar" value="cajas" id="g4" /><span>Cajas</span></label></div>
+          <div class="op" style="margin-top:.8rem"><label><input type="checkbox" name="sincanape" id="sincanape" /><span>Solo busco colchón</span></label></div>
+        </fieldset>
+        <fieldset><legend>Cómo sube a casa</legend>
+          <div class="op"><label><input type="radio" name="acceso" value="facil" id="a1" checked /><span>Sin problema</span></label><label><input type="radio" name="acceso" value="estrecho" id="a2" /><span>Escalera estrecha</span></label><label><input type="radio" name="acceso" value="ascensor" id="a3" /><span>Ascensor pequeño</span></label></div>
+        </fieldset>
+        <fieldset><legend>Presupuesto</legend>
+          <label class="campo"><span id="pres-t">Máximo para colchón y canapé</span><span class="uni"><input id="presupuesto" name="presupuesto" type="number" inputmode="numeric" min="0" step="50" value="1300" /><i>€</i></span></label>
+        </fieldset>
+      </form>
+      <div class="res">
+        <p id="error" class="aviso mal" role="alert" hidden></p>
+        <div id="salida">
+          <h2 class="verd" id="verd" aria-live="polite"></h2><p id="verd-t"></p>
+          <div class="plano" id="plano"></div>
+          <p class="ley"><span><i style="background:#ffc64d80"></i>Zona para abrir el canapé</span><span><i style="background:#2c6e49"></i>Paso cómodo</span><span><i style="background:#8a5a00"></i>Justo</span><span><i style="background:#b3261e"></i>Insuficiente</span></p>
+          <p class="fila" style="margin-top:1.2rem"><button class="b s" type="button" id="copiar">Copiar enlace con estas medidas</button><span id="copiado" role="status"></span></p>
+          <p class="ay">El enlace lleva solo la habitación, la cama y cuántos sois. Nunca el peso, la postura ni el presupuesto.</p>
+        </div>
+      </div>
+    </div>
+    <div id="detalle">
+      <dl class="datos" id="datos"></dl>
+      <div id="avisos"></div>
+      <section id="otras" style="margin-top:2.5rem"><h2>Otras medidas que caben</h2><ul class="meds" id="meds"></ul></section>
+      <section style="margin-top:3rem"><h2 id="props-t">Conjuntos para ti</h2><p class="entr" id="props-s"></p><div class="props" id="props"></div><p class="ay" style="margin-top:1rem">Precios vistos en las webs de las marcas el {fecha(web.preciosConsultados)}. Pueden haber cambiado. El orden no depende de ninguna comisión.</p></section>
+    </div>
+    <section style="margin-top:3.5rem;max-width:760px" class="prosa"><h2>Cómo hace la cuenta</h2>
+      <ul><li><strong>Espacio.</strong> Suma 5 cm al colchón por el canapé y 8 por el cabecero. Pide 60 cm libres en al menos un lado y 50 a los pies. Llama «cómodo» a 70 cm por lado y 60 a los pies.</li><li><strong>Firmeza.</strong> Parte de la postura y la ajusta con el peso. Si dormís dos, hace la media y avisa si la diferencia es grande.</li><li><strong>Tipo.</strong> Da ventaja a los muelles si alguien pasa calor y a los ensacados si dormís dos.</li><li><strong>Canapé.</strong> Mira el sitio para abrirlo, el hueco que necesitas y por dónde tiene que subir.</li></ul>
+      <p>Las fuentes y lo que es estimación nuestra están en <a href={u('/como-elegimos/')}>cómo elegimos</a>. Es una orientación, no un consejo médico: si tienes dolor, consulta con un profesional sanitario.</p></section>
+  </section>
+  <script type="application/json" id="prod" set:html={JSON.stringify({ colchones: mini(colchones, 'colchones'), canapes: mini(canapes, 'canapes') }).replace(/</g, '\\u003c')} />
+  <script>
+    import { calcular, NIVELES, POSTURAS, aEnlace, deEnlace, encaje } from '../lib/calculo.mjs';
+    import { plano, dibujoColchon, dibujoCanape } from '../lib/dibujos.mjs';
+    import { euros, medida, TIPOS_CORTOS, firmeza, APERTURAS } from '../lib/etiquetas.mjs';
+    const $ = (i) => document.getElementById(i), P = JSON.parse($('prod').textContent), f = $('calc');
+    const el = (t, a = {}, ...h) => { const n = document.createElement(t); for (const [k, v] of Object.entries(a)) k === 'html' ? (n.innerHTML = v) : v != null && n.setAttribute(k, v); n.append(...h.filter((x) => x != null)); return n; };
+    const cm = (n) => `${Math.round(n)} cm`;
+    function desdeHash() { const e = deEnlace(location.hash || location.search); for (const k of ['largo', 'ancho', 'medida']) if (e[k]) $(k).value = e[k]; if (e.personas) $('p' + e.personas).checked = true; }
+    function leer() {
+      const d = new FormData(f), personas = Number(d.get('personas'));
+      return { largo: Number(d.get('largo')), ancho: Number(d.get('ancho')), medida: d.get('medida'), personas, gente: Array.from({ length: personas }, (_, i) => ({ peso: Number(d.get(`peso${i + 1}`)) || null, postura: d.get(`postura${i + 1}`) })), calor: d.has('calor'), guardar: d.getAll('guardar'), acceso: d.get('acceso'), canape: !d.has('sincanape'), presupuesto: Math.max(0, Number(d.get('presupuesto')) || 0) };
+    }
+    const explica = (e) => {
+      if (!e.nivel) return `Una cama de ${medida(e.medida)} ocupa unos ${cm(e.bw)} × ${cm(e.bl)} con canapé y cabecero, y no entra en esa habitación en ninguna de las dos orientaciones.`;
+      const giro = e.girada ? ' El plano aparece girado: así aprovecha mejor el espacio.' : '';
+      const pasos = e.pared ? `Pegada a una pared quedan ${cm(e.der)} en el otro lado y ${cm(e.pies)} a los pies.` : `Centrada quedan ${cm(e.izq)} a cada lado y ${cm(e.pies)} a los pies.`;
+      return `Cama de ${medida(e.medida)}. ${pasos}${giro}`;
+    };
+    const lado = (p, tipo, precio) => el('div', {}, el('div', { html: tipo === 'c' ? dibujoColchon(p) : dibujoCanape(p) }), el('p', {}, el('span', { class: 'marca' }, p.marca), el('br'), el('a', { href: p.ruta }, el('strong', {}, p.nombre)), el('br'), tipo === 'c' ? `${TIPOS_CORTOS[p.tipo]}, firmeza ${p.firmeza ? firmeza(p.firmeza).toLowerCase() : 'por consultar'}` : `Tapa ${p.tapa === 'doble' ? 'doble' : 'única'}${p.util ? `, ${p.util} cm útiles` : ''}`, el('br'), el('strong', {}, euros(precio))), el('a', { class: 'b l', href: p.href, target: '_blank', rel: p.afiliado ? 'sponsored noopener' : 'noopener' }, `Ver en ${p.marca}`), p.afiliado ? el('small', {}, 'Publicidad. Podemos recibir una comisión.') : null);
+    function pintar() {
+      const d = leer();
+      $('gente2').hidden = d.personas === 1; $('tit1').hidden = d.personas === 1; $('pres-t').textContent = d.canape ? 'Máximo para colchón y canapé' : 'Máximo para el colchón';
+      const mal = !(d.largo >= 150 && d.largo <= 1200 && d.ancho >= 150 && d.ancho <= 1200);
+      $('error').hidden = !mal; $('salida').hidden = mal; $('detalle').hidden = mal;
+      if (mal) { $('error').textContent = 'Escribe el ancho y el largo en centímetros, entre 150 y 1.200. Tres metros son 300.'; return; }
+      const r = calcular(d, P.colchones, P.canapes), e = r.encaje;
+      $('verd').textContent = NIVELES[e.nivel]; $('verd').style.setProperty('--c', e.nivel >= 4 ? '#2c6e49' : e.nivel >= 2 ? '#c98a00' : '#b3261e');
+      $('verd-t').textContent = explica(e);
+      $('plano').innerHTML = e.nivel ? plano(e, d.canape ? r.canape : null) : `<p style="margin:0;padding:2rem 1rem;text-align:center;font-weight:600">No se puede dibujar: la cama es más grande que el hueco.</p>`;
+      const datos = [['Firmeza orientativa', r.firmeza.etiqueta + (d.personas === 2 && r.firmeza.porPersona[0] !== r.firmeza.porPersona[1] ? ` (${r.firmeza.porPersona.join(' y ').toLowerCase()} por separado)` : '')], ['Tipo de colchón', r.tipo.tipos.length > 3 ? 'Muelles o espuma, a tu gusto' : r.tipo.tipos.map((t) => TIPOS_CORTOS[t]).join(' o ')]];
+      if (d.canape && r.cabe) datos.push(['Apertura del canapé', APERTURAS[r.canape.apertura]], ['Tapa', r.canape.tapa === 'doble' ? 'Doble' : 'Única']);
+      if (d.canape && r.canape.util) datos.push(['Altura útil que buscar', `${r.canape.util} cm o más`]);
+      $('datos').replaceChildren(...datos.map(([a, b]) => el('div', {}, el('dt', {}, a), el('dd', {}, b))));
+      const av = [], pon = (t, malo) => av.push(el('div', { class: 'aviso' + (malo ? ' mal' : '') }, el('p', {}, t)));
+      if (e.nivel === 1) pon(`Entra, pero queda un paso de ${cm(Math.max(e.izq, e.der))} como mucho a un lado y ${cm(e.pies)} a los pies. Por debajo de 60 y 50 cm moverse es incómodo.`, true);
+      if (d.personas === 2 && e.nivel === 2) pon('Quien duerma junto a la pared tendrá que salir por los pies o por encima de la otra persona.');
+      if (d.personas === 2 && Number(e.medida.split('x')[0]) < 135) pon('Es una cama estrecha para dos personas.', true);
+      if (d.personas === 2 && r.firmeza.dif > 1.2) pon(`Vuestras respuestas apuntan a firmezas distintas: ${r.firmeza.porPersona.join(' y ').toLowerCase()}. La media puede no convencer a nadie. Valorad dos colchones individuales juntos, por ejemplo dos de 80 o de 90.`);
+      if (d.canape && r.cabe && r.canape.aviso) pon(r.canape.aviso, true);
+      if (d.canape && r.cabe && r.canape.apertura === 'lateral') pon('Los canapés que hemos reunido se abren por los pies. Úsalos como referencia de precio y pregunta en la tienda por una versión de apertura lateral.');
+      if (r.cabe) { const ul = el('ul', { class: 'motivos', style: 'margin-top:1rem' }); [...r.tipo.motivos, ...(d.canape ? r.canape.motivos : [])].forEach((m) => ul.append(el('li', {}, m))); av.push(ul); }
+      $('avisos').replaceChildren(...av);
+      const alt = r.alternativas.filter((x) => d.personas === 1 || Number(x.medida.split('x')[0]) >= 135);
+      $('otras').hidden = !alt.length; $('otras').querySelector('h2').textContent = r.cabe ? 'Otras medidas que caben' : 'Medidas que sí caben';
+      $('meds').replaceChildren(...alt.map((x) => { const b = el('button', { type: 'button' }, `${medida(x.medida)}: ${NIVELES[x.nivel].replace('Cabe ', '')}`); b.addEventListener('click', () => { $('medida').value = x.medida; pintar(); $('verd').scrollIntoView({ block: 'center' }); }); return el('li', {}, b); }));
+      const pr = r.propuestas; $('props-t').textContent = d.canape ? 'Conjuntos para ti' : 'Colchones para ti';
+      let s = '';
+      if (!r.cabe) s = alt.length ? 'Con esa cama no te proponemos nada, porque no quedaría un paso razonable. Prueba una de las medidas de arriba.' : 'No hemos encontrado ninguna cama' + (d.personas === 2 ? ' para dos' : '') + ' que quepa con un paso razonable. Revisa las medidas o piensa en una cama nido o abatible.';
+      else if (pr.length) s = `Han pasado el filtro de medida (${medida(e.medida)}) y presupuesto (${euros(d.presupuesto)}).`;
+      else if (r.minimo == null) s = 'Ninguno de los modelos reunidos tiene precio publicado en esa medida. Consulta en la tienda.';
+      else s = `Nada entra en ${euros(d.presupuesto)}. ${d.canape ? 'El conjunto' : 'El colchón'} más barato que hemos reunido en ${medida(e.medida)} suma ${euros(r.minimo)}.` + (r.soloColchon.length ? ' Estos colchones sí entran, y el canapé puede esperar:' : ' Puedes probar una medida menor o un presupuesto más alto.');
+      $('props-s').textContent = s;
+      $('props').replaceChildren(...pr.map((p) => el('article', { class: 'prop' }, el('div', { class: 'cab2' }, el('h3', { style: 'margin:0' }, p.titulo), el('strong', {}, euros(p.precio))), el('div', { class: 'par', style: p.canape ? null : 'grid-template-columns:minmax(0,360px)' }, lado(p.colchon, 'c', p.precios[0]), p.canape ? lado(p.canape, 'k', p.precios[1]) : null), el('ul', { class: 'motivos' }, ...p.motivos.map((m) => el('li', {}, m))))),
+        ...r.soloColchon.map((p) => el('article', { class: 'prop' }, el('div', { class: 'cab2' }, el('h3', { style: 'margin:0' }, 'Solo el colchón'), el('strong', {}, euros(p.precio))), el('div', { class: 'par', style: 'grid-template-columns:minmax(0,360px)' }, lado(p.colchon, 'c', p.precio)), el('ul', { class: 'motivos' }, ...p.motivos.map((m) => el('li', {}, m))))));
+    }
+    $('copiar').addEventListener('click', async () => { const url = location.href.split('#')[0].split('?')[0] + '#' + aEnlace(leer()); try { await navigator.clipboard.writeText(url); $('copiado').textContent = 'Copiado'; } catch { $('copiado').textContent = url; } setTimeout(() => ($('copiado').textContent = ''), 6000); });
+    f.addEventListener('input', pintar); f.addEventListener('submit', (e) => e.preventDefault()); addEventListener('hashchange', () => { desdeHash(); pintar(); });
+    desdeHash(); pintar(); addEventListener('pageshow', (e) => e.persisted && pintar());
+  </script>
+</Base>

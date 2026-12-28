@@ -1,0 +1,5 @@
+---
+import Detalle from '../../components/Detalle.astro'; import datos from '../../data/canapes.json';
+export function getStaticPaths() { return datos.map((p) => ({ params: { id: p.id }, props: { p } })); }
+---
+<Detalle p={Astro.props.p} clase="canape" todos={datos} />

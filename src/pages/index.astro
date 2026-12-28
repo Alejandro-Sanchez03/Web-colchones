@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro'; import Foto from '../components/Foto.astro'; import Ficha from '../components/Ficha.astro'; import Tarjeta from '../components/Tarjeta.astro'; import BarraComparar from '../components/BarraComparar.astro';
+import { getCollection } from 'astro:content'; import { u } from '../lib/util.mjs'; import { web } from '../config.mjs';
+import colchones from '../data/colchones.json'; import { plano } from '../lib/dibujos.mjs'; import { encaje } from '../lib/calculo.mjs';
+const arts = (await getCollection('blog')).sort((a, b) => a.data.orden - b.data.orden);
+const ver = ['como-elegir-un-canape-abatible', 'firmeza-segun-peso-y-postura', 'colchon-135x190-o-150x190'].map((i) => arts.find((a) => a.id === i));
+const e = encaje('150x190', { ancho: 290, largo: 330 });
+const tipos = [['capas-ensacado', 'ensacado', 'Muelles ensacados', 'Cada muelle va por su cuenta. Se nota menos a quien duerme al lado.'], ['capas-hibrido', 'hibrido', 'Híbrido', 'Muelles ensacados abajo y capas de espuma encima.'], ['capas-visco', 'visco', 'Viscoelástico', 'Una capa envolvente sobre un núcleo de espuma. Más cálido.'], ['capas-continuo', 'continuo', 'Hilo continuo', 'Muelles unidos en una malla. Estable y fresco.'], ['capas-espuma', 'espuma', 'Espuma', 'Un bloque sin muelles. Ligero y silencioso.']];
+const muestra = ['pikolin-city', 'emma-original-plus', 'pikolin-tour', 'pikolin-astra-normablock'].map((i) => colchones.find((c) => c.id === i));
+---
+<Base titulo="colchones y canapés que caben en tu habitación" descripcion="Dinos cuánto mide tu dormitorio y mira qué cama cabe, qué firmeza te orienta y qué colchón y canapé entran en tu presupuesto." ld={[{ '@context': 'https://schema.org', '@type': 'WebSite', name: web.nombre, url: new URL(u('/'), Astro.site).href, inLanguage: 'es' }]}>
+  <section class="hero">
+    <video class="fondo" id="hero-v" muted loop playsinline preload="none" poster={u('/media/hero.jpg')} aria-hidden="true" tabindex="-1"><source data-src={u('/media/hero.webm')} type="video/webm" /><source data-src={u('/media/hero.mp4')} type="video/mp4" /></video>
+    <button class="pausa" id="pausa" type="button" hidden>Pausar vídeo</button>
+    <div class="w"><div class="txt">
+      <h1>¿Qué cama cabe en tu habitación?</h1>
+      <p>Mide el dormitorio y te enseñamos el plano a escala, el paso que queda y qué colchón y canapé encajan contigo.</p>
+      <form class="rapida" id="rapida">
+        <label>Ancho<span class="uni"><input id="r-ancho" type="number" inputmode="numeric" min="150" max="1200" value="300" required /><i>cm</i></span></label>
+        <label>Largo<span class="uni"><input id="r-largo" type="number" inputmode="numeric" min="150" max="1200" value="350" required /><i>cm</i></span></label>
+        <button class="b">Ver qué cabe</button>
+      </form>
+    </div></div>
+  </section>
+
+  <section class="sec"><div class="w dos">
+    <div>
+      <h2>Quince centímetros deciden si abres el armario</h2>
+      <p class="entr">Este es un dormitorio de 2,90 × 3,30 m con una cama de 150 × 190. Entra, pero el paso lateral se queda en 67 cm. Con una de 135 serían 75.</p>
+      <p>La calculadora hace esa cuenta con tu habitación. Además tiene en cuenta cómo duermes, si pasas calor, qué quieres guardar y por dónde tiene que subir el canapé.</p>
+      <p class="fila"><a class="b" href={u('/calculadora/')}>Abrir la calculadora</a><a href={u('/como-elegimos/')}>Ver las reglas que usa</a></p>
+    </div>
+    <div class="plano" set:html={plano(e)} />
+  </div></section>
+
+  <section class="sec noche"><div class="w">
+    <h2>Mira cómo se abre antes de comprarlo</h2>
+    <p class="entr">Un canapé que no se puede abrir del todo es un cajón enorme que no usarás. Elige una apertura y fíjate en el sitio que pide.</p>
+    <div class="tabs" role="tablist" aria-label="Tipos de apertura">
+      {[['frontal', 'Por los pies'], ['lateral', 'De lado'], ['doble', 'Con dos tapas']].map(([k, t], i) => <button role="tab" id={`t-${k}`} aria-controls={`p-${k}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{t}</button>)}
+    </div>
+    {[['frontal', 'Apertura frontal', 'La tapa sube desde los pies. Es la más habitual en camas de matrimonio y ves todo el hueco de una vez.', 'Necesitas unos 60 cm libres a los pies.'], ['lateral', 'Apertura lateral', 'La tapa sube desde un costado. Pensada para camas de hasta 105 cm pegadas a la pared. La escena usa una cama más ancha para que se vea bien el movimiento.', 'Necesitas unos 60 cm libres en el lado que se abre.'], ['doble', 'Dos tapas', 'Cada mitad se abre por separado. Se levanta menos peso y las piezas suben mejor por la escalera.', 'Existe a partir de 150 cm de ancho en los modelos que hemos consultado.']].map(([k, t, d, n], i) => (
+      <div class="dos" role="tabpanel" id={`p-${k}`} aria-labelledby={`t-${k}`} hidden={i !== 0}>
+        <video data-abrir width="720" height="540" muted loop playsinline controls preload="none" poster={u(`/media/${k}.jpg`)} aria-label={`Animación propia: canapé con ${t.toLowerCase()}`}><source src={u(`/media/${k}.webm`)} type="video/webm" /><source src={u(`/media/${k}.mp4`)} type="video/mp4" /></video>
+        <div><h3>{t}</h3><p>{d}</p><p><strong>{n}</strong></p><p><a href={u('/blog/canape-apertura-lateral-o-frontal/')}>Comparar las aperturas</a></p></div>
+      </div>))}
+  </div></section>
+
+  <section class="sec" style="padding-bottom:2.5rem"><div class="w"><h2>Lo que hay debajo de la tela</h2><p class="entr">El núcleo manda más que el nombre. Toca un tipo para ver los modelos.</p></div>
+    <div class="tipos" tabindex="0" role="region" aria-label="Tipos de colchón">{tipos.map(([n, k, t, d]) => <a href={u(`/colchones/#tipo=${k}`)}><Foto n={n} alt={`Escena 3D propia: interior de un colchón de tipo ${t.toLowerCase()}`} sizes="330px" /><h3>{t}</h3><p>{d}</p></a>)}</div>
+  </section>
+
+  <section class="sec salvia"><div class="w">
+    <h2>Cuatro colchones muy distintos</h2><p class="entr">De más mullido a más firme no hay un ganador: depende de tu peso y tu postura. Tienes {colchones.length} modelos con su precio y su fuente.</p>
+    <div class="grid" style="margin:1.8rem 0">{muestra.map((p) => <Ficha p={p} clase="colchon" nivel="h3" />)}</div>
+    <p class="fila"><a class="b" href={u('/colchones/')}>Ver todos los colchones</a><a class="b s" href={u('/canapes/')}>Ver los canapés</a></p>
+  </div></section>
+
+  <section class="sec"><div class="w"><h2>Para leer antes de pagar</h2><div class="tarj" style="margin:1.6rem 0">{ver.map((a) => <Tarjeta a={a} />)}</div><p><a class="b s" href={u('/blog/')}>Ver los {arts.length} artículos</a></p></div></section>
+
+  <section class="sec noche"><div class="w"><h2>Lo que no vas a encontrar aquí</h2>
+    <dl class="reglas"><div><dt>Pruebas inventadas</dt><dd>No hemos dormido en estos colchones y no fingimos lo contrario. Citamos a quien sí mide, como la OCU.</dd></div><div><dt>Descuentos llamativos</dt><dd>Solo ves el precio que se pagaba el día que lo miramos, con la fecha y el enlace.</dd></div><div><dt>Un orden comprado</dt><dd>Las comisiones no entran en los cálculos ni en el orden de la lista.</dd></div></dl>
+    <p style="margin:2rem 0 0"><a href={u('/como-elegimos/')}>Cómo elegimos</a></p></div></section>
+  <BarraComparar />
+  <script define:vars={{ calc: u('/calculadora/') }}>
+    document.getElementById('rapida').addEventListener('submit', (e) => { e.preventDefault(); location.href = `${calc}#largo=${document.getElementById('r-largo').value}&ancho=${document.getElementById('r-ancho').value}&cama=auto&personas=2`; });
+  </script>
+  <script>
+    const v = document.getElementById('hero-v'), p = document.getElementById('pausa'), quieto = matchMedia('(prefers-reduced-motion:reduce)').matches || navigator.connection?.saveData;
+    const cargar = () => { v.querySelectorAll('source[data-src]').forEach((s) => { s.src = s.dataset.src; s.removeAttribute('data-src'); }); v.load(); return v.play(); };
+    const est = () => { p.textContent = v.paused ? 'Ver vídeo' : 'Pausar vídeo'; };
+    let listo = false; p.hidden = false; est();
+    p.addEventListener('click', () => { if (!listo) { listo = true; cargar().then(est, est); } else { v.paused ? v.play().then(est, est) : v.pause(); est(); } });
+    v.addEventListener('play', est); v.addEventListener('pause', est);
+    if (!quieto) addEventListener('load', () => { listo = true; cargar().catch(est); });
+    const ts = [...document.querySelectorAll('[role=tab]')];
+    const abrir = (t, foco) => { ts.forEach((x) => { const s = x === t; x.setAttribute('aria-selected', s); x.tabIndex = s ? 0 : -1; const pn = document.getElementById(x.getAttribute('aria-controls')); pn.hidden = !s; const vd = pn.querySelector('video'); s && !quieto ? vd.play().catch(() => {}) : vd.pause(); }); foco && t.focus(); };
+    ts.forEach((t, i) => { t.addEventListener('click', () => abrir(t)); t.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) abrir(ts[(i + d + ts.length) % ts.length], true); }); });
+    if (!quieto && 'IntersectionObserver' in window) { const ob = new IntersectionObserver((es) => es.forEach((x) => { x.isIntersecting ? x.target.play().catch(() => {}) : x.target.pause(); }), { threshold: 0.4 }); document.querySelectorAll('[data-abrir]').forEach((x) => ob.observe(x)); }
+  </script>
+</Base>

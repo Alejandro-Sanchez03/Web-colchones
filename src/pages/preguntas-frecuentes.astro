@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro'; import { faq } from '../data/faq.mjs'; import { u } from '../lib/util.mjs';
+---
+<Base titulo="Preguntas frecuentes sobre colchones y canapés" descripcion="Espacio alrededor de la cama, firmeza, moho, escaleras, devoluciones y cómo funciona esta web. Respuestas cortas." migas={[['Preguntas frecuentes']]} ld={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }]}>
+  <section class="est" style="padding-block:1.2rem 5rem"><h1>Preguntas frecuentes</h1><div class="preg">{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div><p style="margin-top:2rem">¿No está la tuya? Mira el <a href={u('/blog/')}>blog</a> o <a href={u('/contacto/')}>escríbenos</a>.</p></section>
+</Base>

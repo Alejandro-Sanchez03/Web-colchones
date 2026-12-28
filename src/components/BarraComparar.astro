@@ -1,0 +1,11 @@
+---
+import { u } from '../lib/util.mjs';
+---
+<div class="barra" id="barra" hidden><span id="barra-t" role="status"></span><a class="b l" href={u('/comparador/')}>Comparar</a></div>
+<script>
+  import { leer, guardar, MAX } from '../lib/comparar.js';
+  const b = document.getElementById('barra'), t = document.getElementById('barra-t'), cs = [...document.querySelectorAll('[data-comparar]')];
+  const pintar = (msg) => { const v = leer(); cs.forEach((c) => (c.checked = v.includes(c.dataset.comparar))); b.hidden = !v.length; t.textContent = msg || (v.length === 1 ? '1 producto' : `${v.length} productos`); };
+  cs.forEach((c) => c.addEventListener('change', () => { let v = leer().filter((x) => x !== c.dataset.comparar); if (c.checked) { if (v.length >= MAX) return pintar(`Máximo ${MAX}. Quita uno antes.`); v.push(c.dataset.comparar); } guardar(v); pintar(); }));
+  addEventListener('pageshow', () => pintar()); pintar();
+</script>

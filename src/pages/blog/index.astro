@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro'; import Tarjeta from '../../components/Tarjeta.astro'; import { getCollection } from 'astro:content';
+const a = (await getCollection('blog')).sort((x, y) => x.data.orden - y.data.orden);
+---
+<Base titulo="Blog: guías para elegir colchón y canapé" descripcion="Guías cortas y con fuentes para elegir medida, firmeza, tipo de colchón y canapé sin equivocarte." imagen="almohadas" migas={[['Blog']]}>
+  <section class="w" style="padding-block:1.2rem 5rem"><h1>Guías para elegir</h1><p class="entr">Cada una empieza con la respuesta corta y termina con las fuentes.</p><div class="tarj" style="margin-top:2rem">{a.map((x) => <Tarjeta a={x} nivel="h2" />)}</div></section>
+</Base>
