@@ -23,8 +23,8 @@ export function dibujoColchon({ tipo, altura, fresco }) {
   for (const [n, f] of capas[tipo]) {
     const h = H * f, nn = n === 'visco' && fresco ? 'gel' : n;
     if (n === 'muelle' || n === 'hilo') {
-      s += caja(0, 0, z, A, L, h, ['#fff', '#cfd6d8', '#bcc5c8']);
-      const eje = (fn, N) => { for (let i = 0; i < N; i++) { const t = (i + 0.5) / N; const [x, y] = fn(t); if (n === 'muelle') { const r = 4.4, p = P(x, y, z), q = P(x, y, z + h); s += `<rect x="${(p[0] - r).toFixed(1)}" y="${(q[1] + 1.5).toFixed(1)}" width="${r * 2}" height="${(p[1] - q[1] - 3).toFixed(1)}" rx="3.6" fill="#fff" stroke="#a9b4b8" stroke-width=".8"/>`; } else { const p = P(x, y, z + 2), k = 5, dh = (h - 4) / k; let d = `M${(p[0] - 4).toFixed(1)} ${p[1].toFixed(1)}`; for (let j = 0; j < k; j++) d += `q4 ${(-dh / 2 + 3).toFixed(1)} 8 ${(-dh / 2).toFixed(1)}q-4 ${(-dh / 2 - 3).toFixed(1)} -8 ${(-dh / 2).toFixed(1)}`; s += `<path d="${d}" fill="none" stroke="#5f7078" stroke-width="1.3"/>`; } } };
+      s += caja(0, 0, z, A, L, h, ['#fff', '#9fb0bd', '#8799a8']);
+      const eje = (fn, N) => { for (let i = 0; i < N; i++) { const t = (i + 0.5) / N; const [x, y] = fn(t); if (n === 'muelle') { const r = 4.4, p = P(x, y, z), q = P(x, y, z + h); s += `<rect x="${(p[0] - r).toFixed(1)}" y="${(q[1] + 1.5).toFixed(1)}" width="${r * 2}" height="${(p[1] - q[1] - 3).toFixed(1)}" rx="3.6" fill="#fff" stroke="#8799a8" stroke-width=".8"/>`; } else { const p = P(x, y, z + 2), k = 5, dh = (h - 4) / k; let d = `M${(p[0] - 4).toFixed(1)} ${p[1].toFixed(1)}`; for (let j = 0; j < k; j++) d += `q4 ${(-dh / 2 + 3).toFixed(1)} 8 ${(-dh / 2).toFixed(1)}q-4 ${(-dh / 2 - 3).toFixed(1)} -8 ${(-dh / 2).toFixed(1)}`; s += `<path d="${d}" fill="none" stroke="#f4f7f8" stroke-width="1.3"/>`; } } };
       eje((t) => [A * t, L], 10); eje((t) => [A, L * t], 14);
     } else s += caja(0, 0, z, A, L, h, tonos[nn], 'stroke="#fff" stroke-opacity=".55" stroke-width=".7"');
     z += h;
@@ -45,10 +45,10 @@ export function dibujoCanape({ tapa, util, patas, apertura, tapizado }) {
   s += pol([[0, L, z], [A, L, z], [A, L, H], [0, L, H]], w[1]) + pol([[A, 0, z], [A, L, z], [A, L, H], [A, 0, H]], w[2]);
   const an = (g) => (g * Math.PI) / 180, tapaAb = (x0, x1, g) => { const c = Math.cos(an(g)), q = Math.sin(an(g)); return pol([[x0, 0, H], [x1, 0, H], [x1, L * c, H + L * q], [x0, L * c, H + L * q]], '#f4f1ea', 'stroke="#c9c2b4" stroke-width="1.2"') + pol([[x1, 0, H], [x1, L * c, H + L * q], [x1, L * c - 7 * q, H + L * q + 7 * c], [x1, -7 * q, H + 7 * c]], '#d6cfc1') + pol([[x0, L * c, H + L * q], [x1, L * c, H + L * q], [x1, L * c - 7 * q, H + L * q + 7 * c], [x0, L * c - 7 * q, H + L * q + 7 * c]], '#e6e0d4'); };
   const piston = (x, g) => { const a = P(x, 34, z + 12), b = P(x, 62 * Math.cos(an(g)), H + 62 * Math.sin(an(g))); return `<path d="M${a.map((n) => n.toFixed(1))}L${b.map((n) => n.toFixed(1))}" stroke="#3b444c" stroke-width="3" stroke-linecap="round"/>`; };
-  if (tapa === 'doble') s += tapaAb(0, A / 2 - 1.5, 52) + piston(4, 52) + tapaAb(A / 2 + 1.5, A, 24) + piston(A - 4, 24);
-  else s += tapaAb(0, A, 40) + piston(4, 40) + piston(A - 4, 40);
+  if (tapa === 'doble') s += tapaAb(0, A / 2 - 1.5, 66) + piston(4, 66) + piston(A / 2 - 6, 66) + tapaAb(A / 2 + 1.5, A, 0);
+  else s += tapaAb(0, A, 64) + piston(4, 64) + piston(A - 4, 64);
   if (apertura === 'electrica') s += `<g transform="translate(84 92)"><rect x="-9" y="-16" width="18" height="34" rx="6" fill="#16283c"/><circle cx="0" cy="-7" r="4" fill="#ffc64d"/><path d="M-4 5h8M-4 10h8" stroke="#fff" stroke-width="1.6"/></g>`;
-  return `<svg viewBox="-150 -88 268 238" aria-hidden="true" focusable="false">${s}</svg>`;
+  return `<svg viewBox="-160 -158 286 312" aria-hidden="true" focusable="false">${s}</svg>`;
 }
 
 /** Plano a escala de la habitación. Se usa en la calculadora y en la portada. */

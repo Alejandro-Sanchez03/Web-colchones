@@ -33,8 +33,9 @@ const orden = [...productos].sort((a, b) => (a.precios['150x190'] ?? 1e9) - (b.p
 <script>
   import { euros, medida, NC } from '../lib/etiquetas.mjs';
   const f = document.getElementById('filtros'), g = document.getElementById('grid'), fs = [...g.children].map((el) => ({ el, d: el.dataset, precios: JSON.parse(el.dataset.precios), nombre: el.querySelector('h2').textContent.trim() }));
-  const inicio = new URLSearchParams(location.search || location.hash.slice(1));
-  for (const [k, v] of inicio) { const c = f.elements[k]; if (!c) continue; if (c.type === 'checkbox') c.checked = v === '1'; else { const antes = c.value; c.value = v; if (c.value !== v) c.value = antes; } }
+  const desdeEnlace = () => { for (const [k, v] of new URLSearchParams(location.search || location.hash.slice(1))) { const c = f.elements[k]; if (!c) continue; if (c.type === 'checkbox') c.checked = v === '1'; else { const antes = c.value; c.value = v; if (c.value !== v) c.value = antes; } } };
+  desdeEnlace();
+  addEventListener('hashchange', () => { desdeEnlace(); aplicar(); });
   function aplicar() {
     const v = Object.fromEntries(new FormData(f)), max = Number(v.max) || Infinity; let n = 0, sin = 0;
     for (const x of fs) {

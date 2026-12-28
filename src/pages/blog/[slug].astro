@@ -12,7 +12,7 @@ const ruta = new URL(Astro.url.pathname, Astro.site).href;
     <div class="w" style="max-width:980px;margin-block:1.4rem"><Foto n={d.imagen} alt={d.alt} prisa sizes="(max-width:1000px) 95vw, 980px" class="portada" /></div>
     <div class="est prosa">
       <div class="resp"><b>La respuesta corta</b><p>{d.respuesta}</p></div>
-      <details class="indice" open><summary>En esta guía</summary><ol>{h.map((x) => <li><a href={`#${x.slug}`}>{x.text}</a></li>)}</ol></details>
+      <details class="indice" open><summary>En esta guía</summary><ol>{h.map((x) => <li><a href={`#${x.slug}`}>{x.text.replace(/^\d+\.\s*/, '')}</a></li>)}</ol></details>
       <Fragment set:html={preparar(a.rendered.html)} />
       <div class="llam"><h2>Pruébalo con tu habitación</h2><p>Escribe el largo y el ancho y mira qué cama cabe y con cuánto paso.</p><a class="b" style="color:#fff" href={u('/calculadora/')}>Abrir la calculadora</a></div>
       <h2>Fuentes</h2><ul class="fuentes">{d.fuentes.map((f) => <li><a href={f.url} target="_blank" rel="noopener">{f.texto}</a></li>)}</ul><p class="ay">Consultadas el {fecha(d.fecha)}.</p>

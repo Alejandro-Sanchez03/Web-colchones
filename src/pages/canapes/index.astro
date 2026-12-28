@@ -2,5 +2,5 @@
 import Base from '../../layouts/Base.astro'; import Listado from '../../components/Listado.astro'; import datos from '../../data/canapes.json'; import { u } from '../../lib/util.mjs';
 ---
 <Base titulo="Canapés abatibles: precio, apertura y hueco útil" descripcion={`${datos.length} canapés abatibles de Pikolin y Emma con altura útil, tipo de tapa y precio por medida. Filtra y compara hasta tres.`} imagen="almacenaje" migas={[['Canapés']]}>
-  <section class="w" style="padding-block:1.2rem 5rem"><h1>Canapés abatibles</h1><p class="entr">Fíjate en la altura útil: es lo que cabe dentro. Los que hemos reunido se abren por los pies. Si necesitas <a href={u('/blog/canape-apertura-lateral-o-frontal/')}>apertura lateral</a>, pregunta en la tienda.</p><div style="height:1.4rem"></div><Listado productos={datos} clase="canape" /></section>
+  <section class="w" style="padding-block:1.2rem 5rem"><h1>Canapés abatibles</h1><p class="entr">Fíjate en la altura útil: es lo que cabe dentro. Casi todos los que hemos reunido se abren por los pies. Si necesitas <a href={u('/blog/canape-apertura-lateral-o-frontal/')}>apertura lateral</a>, pregunta en la tienda.</p><div style="height:1.4rem"></div><Listado productos={datos} clase="canape" /></section>
 </Base>

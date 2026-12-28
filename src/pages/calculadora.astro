@@ -51,6 +51,7 @@ const mini = (l, clase) => l.map((p) => ({ ...p, ruta: u(`/${clase}/${p.id}/`), 
       <section id="otras" style="margin-top:2.5rem"><h2>Otras medidas que caben</h2><ul class="meds" id="meds"></ul></section>
       <section style="margin-top:3rem"><h2 id="props-t">Conjuntos para ti</h2><p class="entr" id="props-s"></p><div class="props" id="props"></div><p class="ay" style="margin-top:1rem">Precios vistos en las webs de las marcas el {fecha(web.preciosConsultados)}. Pueden haber cambiado. El orden no depende de ninguna comisión.</p></section>
     </div>
+    <div class="resumen" id="resumen" hidden><span><span id="res-v"></span><small id="res-m"></small></span><a class="b l" href="#verd">Ver plano</a></div>
     <section style="margin-top:3.5rem;max-width:760px" class="prosa"><h2>Cómo hace la cuenta</h2>
       <ul><li><strong>Espacio.</strong> Suma 5 cm al colchón por el canapé y 8 por el cabecero. Pide 60 cm libres en al menos un lado y 50 a los pies. Llama «cómodo» a 70 cm por lado y 60 a los pies.</li><li><strong>Firmeza.</strong> Parte de la postura y la ajusta con el peso. Si dormís dos, hace la media y avisa si la diferencia es grande.</li><li><strong>Tipo.</strong> Da ventaja a los muelles si alguien pasa calor y a los ensacados si dormís dos.</li><li><strong>Canapé.</strong> Mira el sitio para abrirlo, el hueco que necesitas y por dónde tiene que subir.</li></ul>
       <p>Las fuentes y lo que es estimación nuestra están en <a href={u('/como-elegimos/')}>cómo elegimos</a>. Es una orientación, no un consejo médico: si tienes dolor, consulta con un profesional sanitario.</p></section>
@@ -83,9 +84,9 @@ const mini = (l, clase) => l.map((p) => ({ ...p, ruta: u(`/${clase}/${p.id}/`), 
       if (mal) { $('error').textContent = 'Escribe el ancho y el largo en centímetros, entre 150 y 1.200. Tres metros son 300.'; return; }
       const r = calcular(d, P.colchones, P.canapes), e = r.encaje;
       $('verd').textContent = NIVELES[e.nivel]; $('verd').style.setProperty('--c', e.nivel >= 4 ? '#2c6e49' : e.nivel >= 2 ? '#c98a00' : '#b3261e');
-      $('verd-t').textContent = explica(e);
+      $('verd-t').textContent = explica(e); $('res-v').textContent = NIVELES[e.nivel]; $('res-m').textContent = `Cama de ${medida(e.medida)}`;
       $('plano').innerHTML = e.nivel ? plano(e, d.canape ? r.canape : null) : `<p style="margin:0;padding:2rem 1rem;text-align:center;font-weight:600">No se puede dibujar: la cama es más grande que el hueco.</p>`;
-      const datos = [['Firmeza orientativa', r.firmeza.etiqueta + (d.personas === 2 && r.firmeza.porPersona[0] !== r.firmeza.porPersona[1] ? ` (${r.firmeza.porPersona.join(' y ').toLowerCase()} por separado)` : '')], ['Tipo de colchón', r.tipo.tipos.length > 3 ? 'Muelles o espuma, a tu gusto' : r.tipo.tipos.map((t) => TIPOS_CORTOS[t]).join(' o ')]];
+      const datos = [['Firmeza orientativa', r.firmeza.etiqueta + (d.personas === 2 && r.firmeza.porPersona[0] !== r.firmeza.porPersona[1] ? ` (${r.firmeza.porPersona.join(' y ').toLowerCase()} por separado)` : '')], ['Tipo de colchón', r.tipo.tipos.length > 3 ? 'Muelles o espuma, a tu gusto' : r.tipo.tipos.map((t, i) => (i ? TIPOS_CORTOS[t].toLowerCase() : TIPOS_CORTOS[t])).join(' o ')]];
       if (d.canape && r.cabe) datos.push(['Apertura del canapé', APERTURAS[r.canape.apertura]], ['Tapa', r.canape.tapa === 'doble' ? 'Doble' : 'Única']);
       if (d.canape && r.canape.util) datos.push(['Altura útil que buscar', `${r.canape.util} cm o más`]);
       $('datos').replaceChildren(...datos.map(([a, b]) => el('div', {}, el('dt', {}, a), el('dd', {}, b))));
@@ -95,7 +96,7 @@ const mini = (l, clase) => l.map((p) => ({ ...p, ruta: u(`/${clase}/${p.id}/`), 
       if (d.personas === 2 && Number(e.medida.split('x')[0]) < 135) pon('Es una cama estrecha para dos personas.', true);
       if (d.personas === 2 && r.firmeza.dif > 1.2) pon(`Vuestras respuestas apuntan a firmezas distintas: ${r.firmeza.porPersona.join(' y ').toLowerCase()}. La media puede no convencer a nadie. Valorad dos colchones individuales juntos, por ejemplo dos de 80 o de 90.`);
       if (d.canape && r.cabe && r.canape.aviso) pon(r.canape.aviso, true);
-      if (d.canape && r.cabe && r.canape.apertura === 'lateral') pon('Los canapés que hemos reunido se abren por los pies. Úsalos como referencia de precio y pregunta en la tienda por una versión de apertura lateral.');
+      if (d.canape && r.cabe && r.canape.apertura === 'lateral') pon('Casi todos los canapés que hemos reunido se abren por los pies y ninguno consta como lateral. Úsalos como referencia de precio y pregunta en la tienda por una versión de apertura lateral.');
       if (r.cabe) { const ul = el('ul', { class: 'motivos', style: 'margin-top:1rem' }); [...r.tipo.motivos, ...(d.canape ? r.canape.motivos : [])].forEach((m) => ul.append(el('li', {}, m))); av.push(ul); }
       $('avisos').replaceChildren(...av);
       const alt = r.alternativas.filter((x) => d.personas === 1 || Number(x.medida.split('x')[0]) >= 135);
@@ -113,6 +114,8 @@ const mini = (l, clase) => l.map((p) => ({ ...p, ruta: u(`/${clase}/${p.id}/`), 
     }
     $('copiar').addEventListener('click', async () => { const url = location.href.split('#')[0].split('?')[0] + '#' + aEnlace(leer()); try { await navigator.clipboard.writeText(url); $('copiado').textContent = 'Copiado'; } catch { $('copiado').textContent = url; } setTimeout(() => ($('copiado').textContent = ''), 6000); });
     f.addEventListener('input', pintar); f.addEventListener('submit', (e) => e.preventDefault()); addEventListener('hashchange', () => { desdeHash(); pintar(); });
+    // en el móvil, un resumen fijo mientras se rellena el formulario
+    new IntersectionObserver(([x]) => { $('resumen').hidden = !x.isIntersecting || !$('error').hidden; }, { rootMargin: '-35% 0px -25% 0px' }).observe(f);
     desdeHash(); pintar(); addEventListener('pageshow', (e) => e.persisted && pintar());
   </script>
 </Base>

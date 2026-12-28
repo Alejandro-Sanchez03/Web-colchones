@@ -22,7 +22,7 @@ export function encaje(medida, hab) {
   const [a, l] = partes(medida);
   const R = REGLAS, bw = a + R.margenCanape, bl = l + R.margenCanape + R.cabecero;
   const opciones = [];
-  for (const girada of [false, true]) {
+  for (const girada of hab.fija ? [false] : [false, true]) {
     const W = girada ? hab.largo : hab.ancho, L = girada ? hab.ancho : hab.largo;
     const pies = L - bl, libre = W - bw;
     if (pies < 0 || libre < 0) continue;

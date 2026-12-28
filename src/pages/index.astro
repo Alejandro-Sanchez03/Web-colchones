@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content'; import { u } from '../lib/util.mj
 import colchones from '../data/colchones.json'; import { plano } from '../lib/dibujos.mjs'; import { encaje } from '../lib/calculo.mjs';
 const arts = (await getCollection('blog')).sort((a, b) => a.data.orden - b.data.orden);
 const ver = ['como-elegir-un-canape-abatible', 'firmeza-segun-peso-y-postura', 'colchon-135x190-o-150x190'].map((i) => arts.find((a) => a.id === i));
-const e = encaje('150x190', { ancho: 290, largo: 330 });
+const e = encaje('150x190', { ancho: 290, largo: 330, fija: true });
 const tipos = [['capas-ensacado', 'ensacado', 'Muelles ensacados', 'Cada muelle va por su cuenta. Se nota menos a quien duerme al lado.'], ['capas-hibrido', 'hibrido', 'Híbrido', 'Muelles ensacados abajo y capas de espuma encima.'], ['capas-visco', 'visco', 'Viscoelástico', 'Una capa envolvente sobre un núcleo de espuma. Más cálido.'], ['capas-continuo', 'continuo', 'Hilo continuo', 'Muelles unidos en una malla. Estable y fresco.'], ['capas-espuma', 'espuma', 'Espuma', 'Un bloque sin muelles. Ligero y silencioso.']];
 const muestra = ['pikolin-city', 'emma-original-plus', 'pikolin-tour', 'pikolin-astra-normablock'].map((i) => colchones.find((c) => c.id === i));
 ---
