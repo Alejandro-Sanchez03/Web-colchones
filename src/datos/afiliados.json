@@ -1,0 +1,9 @@
+{
+  "_ayuda": "Aquí van tus enlaces de afiliado, uno por programa. En 'plantillaEnlace' pega el enlace que te dé la red de afiliación y deja {URL} en el sitio donde debe ir la dirección oficial del producto. Si está vacío, los botones llevan a la web oficial normal y la web no dice que ganamos comisión.",
+  "programas": [
+    { "marca": "Flex", "red": "Awin (pendiente de alta)", "plantillaEnlace": "" },
+    { "marca": "Emma", "red": "Awin (pendiente de alta)", "plantillaEnlace": "" },
+    { "marca": "Pikolin", "red": "Awin (pendiente de alta)", "plantillaEnlace": "" },
+    { "marca": "Amazon", "red": "Más adelante", "plantillaEnlace": "" }
+  ]
+}

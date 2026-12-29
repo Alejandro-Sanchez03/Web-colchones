@@ -1,0 +1,31 @@
+---
+import sitio from '../datos/sitio.json';
+
+const enlaces = [
+  { href: '/', texto: 'Inicio' },
+  { href: '/calculadora/', texto: 'Calculadora' },
+  { href: '/colchones/', texto: 'Colchones' },
+  { href: '/canapes/', texto: 'Canapés' },
+  { href: '/comparador/', texto: 'Comparador' },
+  { href: '/blog/', texto: 'Blog' },
+  { href: '/como-elegimos/', texto: 'Cómo elegimos' },
+];
+const ruta = Astro.url.pathname;
+---
+{sitio.ocultarDeGoogle && (
+  <p class="franja">Vista previa privada: esta web no está publicada y los buscadores no la indexan.</p>
+)}
+<header class="cabecera">
+  <div class="contenedor cabecera__fila">
+    <a class="cabecera__marca" href="/">{sitio.nombre}</a>
+    <nav aria-label="Principal" class="menu">
+      <ul>
+        {enlaces.map((e) => (
+          <li>
+            <a href={e.href} aria-current={ruta === e.href ? 'page' : undefined}>{e.texto}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>

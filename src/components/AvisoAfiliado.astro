@@ -1,0 +1,14 @@
+---
+interface Props {
+  afiliado: boolean;
+}
+const { afiliado } = Astro.props;
+---
+{
+  afiliado && (
+    <p class="aviso-afiliado">
+      <strong>Enlace de afiliado.</strong> Si compras por aquí, podemos recibir una comisión sin coste para ti. Esto no cambia el orden ni los resultados.{' '}
+      <a href="/aviso-afiliados/">Más información</a>
+    </p>
+  )
+}

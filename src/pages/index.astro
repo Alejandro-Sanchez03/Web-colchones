@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import VideoFondo from '../components/VideoFondo.astro';
+import sitio from '../datos/sitio.json';
+---
+<Base
+  titulo={sitio.nombre}
+  descripcion="Calcula si la cama cabe, cuánto paso queda y qué colchón y canapé encajan en tu habitación. Gratis, sin registro y sin guardar tus datos."
+>
+  <div class="contenedor" style="padding-top: 1.2rem">
+    <VideoFondo>
+      <p class="etiqueta">Calculadora gratuita</p>
+      <h1>Colchón y canapé a la vez, con las medidas de tu habitación</h1>
+      <p>
+        Te decimos si la cama cabe, cuánto paso queda, qué firmeza orientativa necesitáis y qué tipo de colchón y de canapé encajan.
+        Todo se calcula en tu navegador.
+      </p>
+      <div class="hero-acciones">
+        <a class="boton boton--claro" href="/calculadora/">Abrir la calculadora</a>
+        <a class="boton boton--contorno-claro" href="/colchones/">Ver colchones</a>
+      </div>
+    </VideoFondo>
+  </div>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <h2>Cómo funciona</h2>
+      <ol class="pasos">
+        <li>
+          <h3>Mide la habitación</h3>
+          <p>De pared a pared, y la cama que tienes o que quieres comprar.</p>
+        </li>
+        <li>
+          <h3>Cuéntanos cómo dormís</h3>
+          <p>Número de personas, peso, postura, si alguien pasa calor y qué quieres guardar debajo.</p>
+        </li>
+        <li>
+          <h3>Mira el plano y las opciones</h3>
+          <p>Plano a escala, firmeza orientativa, tipo de colchón y de canapé, y hasta tres conjuntos del catálogo.</p>
+        </li>
+      </ol>
+      <p class="acciones"><a class="boton" href="/calculadora/">Empezar ahora</a></p>
+    </div>
+  </section>
+
+  <section class="seccion seccion--arena">
+    <div class="contenedor">
+      <h2>Explora el catálogo</h2>
+      <p>Colchones y canapés que se venden en España, con su tipo y el enlace a la web oficial de la marca.</p>
+      <div class="rejilla rejilla--tres">
+        <a class="tarjeta" href="/colchones/">
+          <h3>Colchones</h3>
+          <p class="dato">Espuma viscoelástica, muelles, híbridos y látex.</p>
+        </a>
+        <a class="tarjeta" href="/canapes/">
+          <h3>Canapés</h3>
+          <p class="dato">Canapés con apertura, y la apertura confirmada cuando la tenemos.</p>
+        </a>
+        <a class="tarjeta" href="/comparador/">
+          <h3>Comparador</h3>
+          <p class="dato">Hasta tres productos lado a lado, con lo que aún no sabemos marcado como tal.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="aviso">
+        <p><strong>Estado de la web:</strong> esta es una vista previa. Cuatro modelos tienen datos tomados de la web oficial de su marca. Los de Flex siguen pendientes porque su web no nos dejó consultarla. Lo que no sabemos aparece como «Consultar en la tienda».</p>
+      </div>
+      <h2>Lo que no hacemos</h2>
+      <ul>
+        <li>No inventamos precios, medidas, opiniones, notas ni descuentos.</li>
+        <li>No decimos que hemos probado productos que no hemos probado.</li>
+        <li>No damos consejos médicos. Si tienes dolor, consulta a tu médico o fisioterapeuta.</li>
+      </ul>
+      <p><a href="/como-elegimos/">Cómo elegimos los productos y las reglas</a></p>
+    </div>
+  </section>
+</Base>

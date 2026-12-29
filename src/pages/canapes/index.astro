@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro';
+import TarjetaProducto from '../../components/TarjetaProducto.astro';
+import productos from '../../datos/productos.json';
+import afiliados from '../../datos/afiliados.json';
+import { enlaceProducto, ETIQUETA_TIPO, ETIQUETA_APERTURA } from '../../lib/productos.js';
+
+const canapes = productos.filter((p) => p.categoria === 'canape');
+const marcas = [...new Set(canapes.map((p) => p.marca))].sort();
+const aperturas = ['lateral', 'frontal'];
+---
+<Base
+  titulo="Canapés"
+  descripcion="Canapés que se venden en España, con su tipo de apertura y el enlace a la web oficial. Medidas y precios: consultar en la tienda hasta que los comprobemos."
+>
+  <section class="seccion">
+    <div class="contenedor">
+      <nav class="migas" aria-label="Ruta de navegación">
+        <ol>
+          <li><a href="/">Inicio</a></li>
+          <li>Canapés</li>
+        </ol>
+      </nav>
+      <header class="encabezado">
+        <h1>Canapés</h1>
+        <p>
+          Canapés y camas con almacenaje que se venden en España. La apertura se indica solo cuando la hemos confirmado;
+          si no, aparece como «apertura sin confirmar» y debes mirarla en la ficha oficial antes de comprar.
+        </p>
+      </header>
+
+      <section class="filtros" aria-label="Filtrar canapés">
+        <div class="campos campos--dos">
+          <div>
+            <label for="f-apertura">Tipo de apertura</label>
+            <select id="f-apertura" data-filtro="apertura">
+              <option value="todos">Todas</option>
+              {aperturas.map((a) => <option value={a}>{ETIQUETA_APERTURA[a]}</option>)}
+              <option value="sin">Apertura sin confirmar</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-marca">Marca</label>
+            <select id="f-marca" data-filtro="marca">
+              <option value="todos">Todas las marcas</option>
+              {marcas.map((m) => <option value={m}>{m}</option>)}
+            </select>
+          </div>
+        </div>
+        <div class="acciones">
+          <button type="button" class="boton boton--sec boton--pequeno" data-limpiar>Quitar filtros</button>
+          <p class="recuento" data-recuento aria-live="polite"></p>
+        </div>
+      </section>
+
+      <div class="rejilla rejilla--tres" data-lista>
+        {
+          canapes.map((p) => {
+            const e = enlaceProducto(p, afiliados.programas);
+            return <TarjetaProducto producto={p} href={e.href} afiliado={e.afiliado} />;
+          })
+        }
+      </div>
+      <p class="dato" data-sin-resultados hidden>No hay canapés con esos filtros. Prueba a quitar alguno.</p>
+      <p class="dato">Tipo de canapé en el catálogo: {ETIQUETA_TIPO.abatible}. Otros tipos (arcón, somier) aún no los tenemos comprobados.</p>
+    </div>
+  </section>
+  <script>
+    import { iniciarFiltros } from '../../scripts/filtros.js';
+    iniciarFiltros();
+  </script>
+</Base>

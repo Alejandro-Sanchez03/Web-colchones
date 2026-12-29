@@ -1,0 +1,43 @@
+---
+// Vídeo de fondo propio (creado para esta web, sin música ni personas). La imagen de reserva es el póster.
+---
+<section class="video-fondo" data-video>
+  <video
+    class="video-fondo__video"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    poster="/media/hero-poster.jpg"
+    aria-hidden="true"
+    tabindex="-1"
+  >
+    <source src="/media/hero.webm" type="video/webm" />
+    <source src="/media/hero.mp4" type="video/mp4" />
+  </video>
+  <div class="video-fondo__contenido">
+    <slot />
+  </div>
+  <button type="button" class="video-fondo__pausa" data-pausa aria-pressed="false">Pausar vídeo</button>
+</section>
+
+<script>
+  const caja = document.querySelector('[data-video]');
+  if (caja) {
+    const video = caja.querySelector('video');
+    const boton = caja.querySelector('[data-pausa]');
+    const pausar = () => {
+      video.pause();
+      boton.textContent = 'Reanudar vídeo';
+      boton.setAttribute('aria-pressed', 'true');
+    };
+    const reanudar = () => {
+      video.play().catch(() => {});
+      boton.textContent = 'Pausar vídeo';
+      boton.setAttribute('aria-pressed', 'false');
+    };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) pausar();
+    boton.addEventListener('click', () => (video.paused ? reanudar() : pausar()));
+  }
+</script>

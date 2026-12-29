@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const entradas = (await getCollection('blog')).sort((a, b) => a.data.orden - b.data.orden);
+---
+<Base
+  titulo="Blog"
+  descripcion="Guías cortas para medir tu habitación, elegir firmeza, colchón y canapé, y resolver los problemas de espacio más comunes. Con fuentes en cada artículo."
+>
+  <section class="seccion">
+    <div class="contenedor">
+      <nav class="migas" aria-label="Ruta de navegación">
+        <ol>
+          <li><a href="/">Inicio</a></li>
+          <li>Blog</li>
+        </ol>
+      </nav>
+      <header class="encabezado">
+        <h1>Blog</h1>
+        <p>Artículos orientativos sobre medidas, firmeza, tipos de colchón y canapé. Cada artículo enumera sus fuentes al final. Si buscas una cifra concreta para tu caso, usa la <a href="/calculadora/">calculadora</a>.</p>
+      </header>
+
+      <div class="rejilla">
+        {
+          entradas.map((e) => (
+            <a class="tarjeta" href={`/blog/${e.id}/`}>
+              <h2>{e.data.titulo}</h2>
+              <p class="dato">{e.data.descripcion}</p>
+              <p class="nota-precio">
+                {e.data.fecha.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}
+              </p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,51 @@
+---
+// Ilustración propia y orientativa. No representa el modelo concreto de ninguna marca.
+interface Props {
+  tipo: string | null;
+}
+const { tipo } = Astro.props;
+const nombres: Record<string, string> = {
+  viscoelastica: 'espuma viscoelástica',
+  muelles: 'muelles',
+  hibrido: 'híbrido',
+  latex: 'látex',
+};
+const etiqueta = tipo ? nombres[tipo] : 'sin clasificar';
+const muelles = [];
+for (let fila = 0; fila < 3; fila++) for (let col = 0; col < 7; col++) muelles.push({ x: 30 + col * 24, y: 66 + fila * 16 });
+const huecos = [];
+for (let fila = 0; fila < 3; fila++) for (let col = 0; col < 8; col++) huecos.push({ x: 30 + col * 22, y: 30 + fila * 22 });
+---
+<figure class="ilustra ilustra--colchon">
+  <svg viewBox="0 0 220 130" role="img" aria-label={`Ilustración orientativa de un colchón de tipo ${etiqueta}. No es el producto.`}>
+    <rect x="10" y="14" width="200" height="104" rx="12" fill="#fffdf8" stroke="#2a2623" stroke-width="2" />
+    {tipo === 'viscoelastica' && (
+      <g>
+        <rect x="18" y="22" width="184" height="32" rx="8" fill="#e6dccb" />
+        <rect x="18" y="58" width="184" height="32" rx="8" fill="#d7c6a8" />
+        <rect x="18" y="94" width="184" height="16" rx="8" fill="#c2ab86" />
+      </g>
+    )}
+    {tipo === 'latex' && (
+      <g>
+        <rect x="18" y="22" width="184" height="88" rx="8" fill="#f4ecdc" />
+        {huecos.map((h) => <circle cx={h.x} cy={h.y} r="4" fill="#d3c3a6" />)}
+      </g>
+    )}
+    {tipo === 'muelles' && (
+      <g>
+        <rect x="18" y="58" width="184" height="52" rx="8" fill="#eee6d8" />
+        {muelles.map((m) => <circle cx={m.x} cy={m.y} r="6" fill="none" stroke="#1f4f4a" stroke-width="2" />)}
+      </g>
+    )}
+    {tipo === 'hibrido' && (
+      <g>
+        <rect x="18" y="22" width="184" height="26" rx="8" fill="#e6dccb" />
+        <rect x="18" y="52" width="184" height="58" rx="8" fill="#eee6d8" />
+        {muelles.map((m) => <circle cx={m.x} cy={m.y - 6} r="6" fill="none" stroke="#1f4f4a" stroke-width="2" />)}
+      </g>
+    )}
+    {(tipo === null) && <rect x="18" y="22" width="184" height="88" rx="8" fill="#eee6d8" />}
+  </svg>
+  <figcaption>Colchón de tipo {etiqueta} · ilustración orientativa, no es el producto</figcaption>
+</figure>
