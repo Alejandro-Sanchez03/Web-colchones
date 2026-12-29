@@ -76,3 +76,7 @@ npm run test:web   # recorre todas las páginas en móvil y escritorio, y prueba
 ```
 
 Las capturas de la última ejecución quedan en `tests/resultados/`. No se publican.
+
+## GitHub Pages
+
+Cada cambio en la rama `main` se publica solo con `.github/workflows/pages.yml`. Sigue oculta a buscadores mientras `ocultarDeGoogle` sea `true`, pero cualquiera con el enlace puede verla. La primera vez hay que elegir **Settings → Pages → Source: GitHub Actions**.
