@@ -1,12 +1,30 @@
 ---
-import Base from '../layouts/Base.astro'; import Foto from '../components/Foto.astro'; import { u } from '../lib/util.mjs'; import { web } from '../config.mjs';
+import Base from '../layouts/Base.astro';
+import sitio from '../datos/sitio.json';
 ---
-<Base titulo="Sobre la web" descripcion="Por qué existe esta web, qué hace y qué no hace, y cómo se mantiene." migas={[['Sobre la web']]}>
-  <div class="est prosa" style="padding-block:1.2rem 5rem"><h1>Sobre la web</h1>
-    <p class="entr">{web.nombre} nace de una pregunta sencilla que las tiendas no suelen contestar: ¿esa cama cabe en mi cuarto y podré abrirla?</p>
-    <Foto n="pequena" alt="Escena 3D propia de un dormitorio pequeño" class="portada" sizes="740px" />
-    <h2>Qué hacemos</h2><ul><li>Una <a href={u('/calculadora/')}>calculadora</a> que dibuja tu habitación a escala.</li><li>Fichas de colchones y canapés con el precio, la fecha y la fuente.</li><li>Guías cortas que empiezan por la respuesta.</li></ul>
-    <h2>Qué no hacemos</h2><ul><li>No vendemos ni enviamos nada.</li><li>No publicamos opiniones ni notas inventadas.</li><li>No damos consejos médicos.</li></ul>
-    <h2>Cómo se mantiene</h2><p>Con enlaces de afiliado, cuando los haya. Lo explicamos en el <a href={u('/aviso-de-afiliados/')}>aviso de afiliados</a>.</p>
-    <h2>Quién está detrás</h2><p>Los datos del responsable están en el <a href={u('/aviso-legal/')}>aviso legal</a>.</p></div>
+<Base
+  titulo="Sobre la web"
+  descripcion="Qué es esta web, en qué estado está, quién está detrás y cómo se financiará."
+>
+  <section class="seccion">
+    <div class="contenedor texto">
+      <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="/">Inicio</a></li><li>Sobre la web</li></ol></nav>
+      <h1>Sobre la web</h1>
+
+      <h2>Qué es</h2>
+      <p>{sitio.nombre} es una calculadora y una guía para elegir colchón y canapé a la vez, según tu habitación y tu forma de dormir.</p>
+
+      <h2>Estado actual</h2>
+      <div class="aviso">
+        <p>Esta web está en <strong>vista previa</strong>. No está publicada y los buscadores no la indexan. Cuatro modelos tienen datos tomados de la web oficial de su marca. Los de Flex siguen pendientes porque su web no nos dejó consultarla.</p>
+      </div>
+      <p>El nombre {sitio.nombre} es provisional.</p>
+
+      <h2>Quién está detrás</h2>
+      <p>[COMPLETAR: nombre del responsable o del equipo, y desde dónde se gestiona la web].</p>
+
+      <h2>Cómo se financia</h2>
+      <p>Por ahora no tiene ingresos. Si en el futuro participa en programas de afiliación, los enlaces lo indicarán y lo explicamos en el <a href="/aviso-afiliados/">aviso de afiliados</a>. No cobramos por aparecer en un resultado ni cambiamos el orden por comisiones.</p>
+    </div>
+  </section>
 </Base>

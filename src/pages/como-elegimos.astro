@@ -1,27 +1,43 @@
 ---
-import Base from '../layouts/Base.astro'; import { u } from '../lib/util.mjs'; import { web } from '../config.mjs'; import { fecha } from '../lib/etiquetas.mjs'; import { REGLAS as R } from '../lib/calculo.mjs';
-const F = { idea: 'https://www.idealista.com/news/node/884072', hola: 'https://www.hola.com/decoracion/20230307652544/medidas-minimas-habitacion-mueble-basicos-am/', cx: 'https://www.colchonexpres.com/blog/en-que-fijarse-al-comprar-un-canape-abatible', ocu: 'https://www.ocu.org/vivienda-y-energia/colchones/consejos/como-elegir-colchon', firm: 'https://www.ocu.org/vivienda-y-energia/colchones/noticias/colchones-firmeza', emma: 'https://www.emma-colchon.es/colchones/colchon-emma-original/original-plus/' };
+import Base from '../layouts/Base.astro';
 ---
-<Base titulo="Cómo elegimos los productos" descripcion="De dónde salen los datos, qué reglas usa la calculadora, qué es estimación nuestra y qué no influye nunca." migas={[['Cómo elegimos']]}>
-  <div class="est prosa" style="padding-block:1.2rem 5rem"><h1>Cómo elegimos</h1>
-    <p class="entr">No hemos probado estos productos. Lo que hacemos es reunir datos públicos, decir de dónde salen y aplicar siempre las mismas reglas.</p>
-    <h2>De dónde salen los datos</h2><p>Precio, altura, firmeza y materiales vienen de la web oficial de cada marca. La última consulta fue el {fecha(web.preciosConsultados)}. Cada ficha enlaza a su fuente. Cuando un dato no aparece, escribimos «Consultar en la tienda».</p>
-    <p>De momento hay Pikolin y Emma. La web de Flex no nos permitió consultar sus fichas, así que no la incluimos en listas ni cálculos.</p>
-    <h2>Las reglas de espacio</h2>
-    <div class="scroll" tabindex="0" role="region" aria-label="Reglas de espacio"><table><thead><tr><th>Regla</th><th>Valor</th><th>De dónde sale</th></tr></thead><tbody>
-      <tr><td>Paso mínimo a un lado</td><td>{R.pasoMinimo} cm</td><td><a href={F.idea}>Idealista</a>, de 60 a 70 como mínimo</td></tr>
-      <tr><td>Paso cómodo a cada lado</td><td>{R.pasoComodo} cm</td><td>Parte alta de ese mínimo. Lo ideal son 80 o 90</td></tr>
-      <tr><td>Mínimo a los pies</td><td>{R.piesMinimo} cm</td><td><a href={F.hola}>¡HOLA!</a></td></tr>
-      <tr><td>A los pies para abrir un canapé frontal</td><td>{R.piesAbrirFrontal} cm</td><td>Estimación nuestra</td></tr>
-      <tr><td>Ancho máximo de la apertura lateral</td><td>{R.anchoMaxLateral} cm</td><td><a href={F.cx}>Colchón Exprés</a></td></tr>
-      <tr><td>Lo que sobresale el canapé</td><td>{R.margenCanape} cm</td><td>Estimación nuestra</td></tr>
-      <tr><td>Fondo del cabecero</td><td>{R.cabecero} cm</td><td>Estimación nuestra</td></tr></tbody></table></div>
-    <h2>La firmeza</h2><p>Partimos de la postura: más mullido de lado, más firme boca arriba y boca abajo. Después subimos un poco si pesas más de 80 kg, algo más por encima de 100, y bajamos si pesas menos de 60. Se apoya en los consejos de la <a href={F.firm}>OCU</a> y en la nota de <a href={F.emma}>Emma</a> sobre pesos. Los números exactos son nuestros.</p>
-    <p>No existe una escala común de firmeza. La etiqueta de una marca no equivale a la de otra.</p>
-    <h2>El orden de las propuestas</h2><p>Primero se descarta lo que no existe en tu medida o supera tu presupuesto. Lo demás suma o resta puntos:</p>
-    <ul><li>Cuanto más lejos está su firmeza de la tuya, más resta.</li><li>Los muelles ensacados suman si dormís dos, y los muelles en general si alguien pasa calor, porque la <a href={F.ocu}>OCU</a> los considera más frescos.</li><li>Los enrollados suman si la escalera o el ascensor son estrechos.</li><li>El canapé suma si tiene la altura útil que necesitas y resta si se queda corto.</li></ul>
-    <p>A igualdad de puntos va antes el más barato.</p>
-    <h2>Lo que no influye</h2><p>La comisión. La calculadora no tiene ese dato, y las listas se ordenan por precio, firmeza o nombre, según elijas. Más en el <a href={u('/aviso-de-afiliados/')}>aviso de afiliados</a>.</p>
-    <h2>Lo que esto no es</h2><p>No es un consejo médico ni sustituye a tumbarte en el colchón. Si algo está mal, <a href={u('/contacto/')}>dínoslo</a> y lo corregimos.</p>
-  </div>
+<Base
+  titulo="Cómo elegimos"
+  descripcion="Qué productos aparecen, de dónde sacamos los datos, cómo funcionan las reglas de la calculadora y qué no hacemos."
+>
+  <section class="seccion">
+    <div class="contenedor texto">
+      <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="/">Inicio</a></li><li>Cómo elegimos</li></ol></nav>
+      <h1>Cómo elegimos</h1>
+      <p>Esta página explica qué incluimos, de dónde sacamos los datos y qué no hacemos.</p>
+
+      <h2>Qué aparece en la web</h2>
+      <p>Modelos de colchón y canapé que se venden en España, de marcas con web oficial. Empezamos por Flex, Pikolin y Emma. Si una marca no tiene una web que podamos consultar, no mostramos sus datos como verificados.</p>
+
+      <h2>De dónde sale la información</h2>
+      <ol>
+        <li><strong>La web oficial de la marca:</strong> es la fuente preferida para el tipo, la apertura, las medidas y el precio.</li>
+        <li><strong>Listados de tiendas:</strong> los usamos solo para identificar el nombre de un modelo. No copiamos sus precios ni sus opiniones.</li>
+        <li><strong>Guías y artículos de divulgación:</strong> para las reglas de medidas, firmeza y tipos de colchón. Están citados en cada página.</li>
+      </ol>
+      <p>Cada ficha indica cuándo localizamos el dato y si está pendiente de comprobar en la web oficial.</p>
+
+      <h2>Qué pasa si no podemos consultar una web</h2>
+      <p>Si una web oficial no se puede consultar desde nuestro entorno de trabajo, no la saltamos ni buscamos atajos. El dato queda como «Consultar en la tienda» y la ficha se marca como pendiente.</p>
+
+      <h2>Cómo funciona la calculadora</h2>
+      <p>Usa reglas sencillas que puedes leer: medidas del paso libre, firmeza según peso y postura, tipo de colchón según varios criterios y apertura del canapé según el espacio libre. Están explicadas en la <a href="/calculadora/#reglas">calculadora</a>, con sus fuentes. Lo que es criterio propio de esta web está dicho.</p>
+
+      <h2>Qué no hacemos</h2>
+      <ul>
+        <li>No damos puntuaciones ni opiniones de productos.</li>
+        <li>No decimos que hemos probado un producto que no hemos probado.</li>
+        <li>No cambiamos el orden de los resultados por comisiones.</li>
+        <li>No damos consejos médicos.</li>
+      </ul>
+
+      <h2>Cómo actualizamos</h2>
+      <p>Revisamos las fichas cuando cambian los datos oficiales. Si ves un dato equivocado, escríbenos desde la página de <a href="/contacto/">contacto</a>.</p>
+    </div>
+  </section>
 </Base>

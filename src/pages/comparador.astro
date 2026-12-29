@@ -1,44 +1,177 @@
 ---
-import Base from '../layouts/Base.astro'; import { u } from '../lib/util.mjs'; import colchones from '../data/colchones.json'; import canapes from '../data/canapes.json'; import { enlaceDe } from '../data/afiliados.mjs';
-const J = (l, c) => l.map((p) => ({ ...p, clase: c, ruta: u(`/${c === 'c' ? 'colchones' : 'canapes'}/${p.id}/`), ...enlaceDe(p) }));
+import Base from '../layouts/Base.astro';
+import productos from '../datos/productos.json';
+import afiliados from '../datos/afiliados.json';
+import { enlaceProducto, fichaRuta, precioTexto, fechaEspanola, ETIQUETA_TIPO, ETIQUETA_APERTURA } from '../lib/productos.js';
+
+// Los datos del comparador se preparan al construir la web. Los enlaces de afiliado solo aparecen si hay programas activos.
+const items = productos.map((p) => {
+  const e = enlaceProducto(p, afiliados.programas);
+  return {
+    id: p.id,
+    nombre: p.nombre,
+    marca: p.marca,
+    categoriaTexto: p.categoria === 'colchon' ? 'Colchón' : 'Canapé',
+    tipoTexto: p.tipo ? ETIQUETA_TIPO[p.tipo] : 'Sin clasificar',
+    aperturaTexto: p.categoria === 'canape' ? (p.apertura ? ETIQUETA_APERTURA[p.apertura] : 'Sin confirmar') : 'No aplica',
+    medidas: p.medidas ?? null,
+    altura: p.altura ?? null,
+    firmeza: p.firmeza ?? null,
+    precioTexto: precioTexto(p),
+    fechaTexto: fechaEspanola(p.fechaConsulta),
+    ficha: fichaRuta(p),
+    href: e.href,
+    afiliado: e.afiliado,
+  };
+});
 ---
-<Base titulo="Comparador de colchones y canapés" descripcion="Pon hasta tres colchones o canapés uno al lado del otro: firmeza, altura, tipo, hueco útil y precio en tu medida." imagen="comparacion" migas={[['Comparador']]}>
-  <section class="w" style="padding-block:1.2rem 5rem"><h1>Comparador</h1><p class="entr">Elige hasta tres modelos. Se recuerdan en este navegador mientras los comparas.</p>
-    <div class="op" style="margin:1.4rem 0" role="group" aria-label="Qué comparar"><label><input type="radio" name="clase" value="c" id="k-c" checked /><span>Colchones</span></label><label><input type="radio" name="clase" value="k" id="k-k" /><span>Canapés</span></label></div>
-    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))" id="sel">
-      {[1, 2, 3].map((i) => <label class="campo"><span>Modelo {i}</span><select id={`m${i}`}></select></label>)}
-      <label class="campo"><span>Medida</span><select id="med"></select></label>
+<Base
+  titulo="Comparador"
+  descripcion="Compara hasta tres colchones o canapés lado a lado: tipo, apertura, medidas, precio y enlace oficial. Lo que no está comprobado dice «Consultar en la tienda»."
+>
+  <section class="seccion">
+    <div class="contenedor">
+      <nav class="migas" aria-label="Ruta de navegación">
+        <ol>
+          <li><a href="/">Inicio</a></li>
+          <li>Comparador</li>
+        </ol>
+      </nav>
+      <header class="encabezado">
+        <h1>Comparador</h1>
+        <p>Elige hasta tres productos y compáralos lado a lado. La selección queda en la dirección de la página, así que puedes compartirla.</p>
+      </header>
+
+      <fieldset>
+        <legend>Elige hasta tres productos</legend>
+        <div class="lista-checks" id="lista-checks"></div>
+        <p class="dato" id="estado-comparador" aria-live="polite"></p>
+      </fieldset>
+
+      <div id="tabla-comparador" class="tabla-contenedor"></div>
+
+      <div class="aviso">
+        <p>No mostramos precios: varían según la medida y la promoción. Las medidas, la altura y la firmeza aparecen cuando la ficha oficial las indica; si no, dice «Consultar en la tienda».</p>
+      </div>
     </div>
-    <div id="tabla" style="margin-top:2rem"></div>
-    <p class="ay" id="pie">Precios de la fecha indicada. Pueden haber cambiado.</p>
-    <p><button class="b s" type="button" id="limpiar">Vaciar</button></p>
   </section>
-  <script type="application/json" id="prod" set:html={JSON.stringify([...J(colchones, 'c'), ...J(canapes, 'k')]).replace(/</g, '\\u003c')} />
+
+  <script type="application/json" id="datos-comparador" is:inline set:html={JSON.stringify(items)}></script>
+
   <script>
-    import { leer, guardar } from '../lib/comparar.js'; import { MEDIDAS } from '../lib/calculo.mjs'; import { dibujoColchon, dibujoCanape } from '../lib/dibujos.mjs'; import { TIPOS, APERTURAS, firmeza, NC, euros, medida, litros, fecha } from '../lib/etiquetas.mjs';
-    const $ = (i) => document.getElementById(i), P = JSON.parse($('prod').textContent), S = ['m1', 'm2', 'm3'].map($), por = (id) => P.find((p) => p.id === id);
-    const el = (t, a = {}, ...h) => { const n = document.createElement(t); for (const [k, v] of Object.entries(a)) k === 'html' ? (n.innerHTML = v) : n.setAttribute(k, v); n.append(...h); return n; };
-    const clase = () => ($('k-c').checked ? 'c' : 'k');
-    function opciones(ids) {
-      const ps = P.filter((p) => p.clase === clase()).sort((a, b) => (a.marca + a.nombre).localeCompare(b.marca + b.nombre, 'es'));
-      S.forEach((s, i) => { s.replaceChildren(el('option', { value: '' }, 'Ninguno'), ...ps.map((p) => el('option', { value: p.id }, `${p.marca} ${p.nombre}`))); s.value = ids[i] || ''; });
-      const antes = $('med').value || '150x190'; $('med').replaceChildren(...MEDIDAS.filter((m) => ps.some((p) => p.precios[m])).map((m) => el('option', { value: m }, `${medida(m)} cm`))); $('med').value = antes;
+    const items = JSON.parse(document.getElementById('datos-comparador').textContent);
+    const MAX = 3;
+    const lista = document.getElementById('lista-checks');
+    const estado = document.getElementById('estado-comparador');
+    const tabla = document.getElementById('tabla-comparador');
+    const params = new URLSearchParams(location.search);
+    let seleccion = (params.get('ids') || '')
+      .split(',')
+      .filter((id, i, arr) => id && arr.indexOf(id) === i && items.some((it) => it.id === id))
+      .slice(0, MAX);
+
+    const enlace = (href, texto, afiliado = false) => {
+      const a = document.createElement('a');
+      a.href = href;
+      a.textContent = texto;
+      if (afiliado) a.rel = 'sponsored';
+      return a;
+    };
+
+    const parrafo = (texto) => {
+      const p = document.createElement('p');
+      p.className = 'dato';
+      p.textContent = texto;
+      return p;
+    };
+
+    function pintarLista() {
+      lista.replaceChildren(
+        ...items.map((it) => {
+          const label = document.createElement('label');
+          const input = document.createElement('input');
+          input.type = 'checkbox';
+          input.value = it.id;
+          input.checked = seleccion.includes(it.id);
+          input.disabled = !input.checked && seleccion.length >= MAX;
+          input.addEventListener('change', () => {
+            seleccion = input.checked ? [...seleccion, it.id].slice(0, MAX) : seleccion.filter((id) => id !== it.id);
+            actualizar();
+          });
+          const texto = document.createElement('span');
+          texto.textContent = it.nombre;
+          const detalle = document.createElement('small');
+          detalle.textContent = `${it.marca} · ${it.categoriaTexto} · ${it.tipoTexto}`;
+          texto.append(detalle);
+          label.append(input, texto);
+          return label;
+        }),
+      );
     }
-    function pintar() {
-      const ids = [...new Set(S.map((s) => s.value).filter(Boolean))], ps = ids.map(por), m = $('med').value, c = clase();
-      const otros = leer().filter((i) => por(i) && por(i).clase !== c); guardar(ids.length ? ids : otros);
-      if (!ps.length) { $('tabla').replaceChildren(el('div', { class: 'aviso' }, el('p', {}, 'Elige al menos un modelo en las listas de arriba.'))); return; }
-      const filas = c === 'c' ? [['Precio', (p) => euros(p.precios[m])], ['Tipo', (p) => TIPOS[p.tipo]], ['Firmeza', (p) => firmeza(p.firmeza)], ['Altura', (p) => (p.altura ? `${p.altura} cm` : NC)], ['Pasa calor', (p) => (p.fresco ? 'Funda fresca o buena ventilación, según la marca' : ['continuo', 'ensacado', 'hibrido'].includes(p.tipo) ? 'Núcleo de muelles' : 'Núcleo de espuma, más cálido')], ['Llega enrollado', (p) => (p.enrollado ? 'Sí' : NC)], ['Prueba o devolución', (p) => p.prueba || '30 días en su web'], ['Garantía', (p) => p.garantia || '3 años']]
-        : [['Precio', (p) => euros(p.precios[m])], ['Apertura', (p) => APERTURAS[p.apertura]], ['Tapa', (p) => (p.tapa === 'doble' ? 'Doble' : 'Única')], ['Altura exterior', (p) => (p.altura ? `${p.altura} cm` : NC)], ['Altura útil', (p) => (p.util ? `${p.util} cm` : NC)], ['Hueco, cálculo nuestro', (p) => (p.util ? `Unos ${litros(m, p.util)} litros` : NC)], ['Patas', (p) => (p.patas ? 'Sí' : 'No')], ['Montaje', (p) => (p.montaje === false ? 'No incluido' : 'Incluido, según la marca')]];
-      filas.push(['Consultado', (p) => fecha(p.consultado)]);
-      const t = el('table', { class: 'tcomp' }, el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Modelo'), ...ps.map((p) => el('th', { scope: 'col' }, el('div', { class: 'dib', html: c === 'c' ? dibujoColchon(p) : dibujoCanape(p) }), el('span', { class: 'marca' }, p.marca), el('br'), el('a', { href: p.ruta }, p.nombre))))), el('tbody', {}, ...filas.map(([n, fn]) => el('tr', {}, el('th', { scope: 'row' }, n), ...ps.map((p) => el('td', {}, fn(p))))), el('tr', {}, el('th', { scope: 'row' }, 'Tienda'), ...ps.map((p) => { const td = el('td', {}, el('a', { class: 'b l', href: p.href, target: '_blank', rel: p.afiliado ? 'sponsored noopener' : 'noopener', style: 'padding-inline:1em' }, `Ver en ${p.marca}`)); if (p.afiliado) td.append(el('small', { style: 'display:block' }, 'Publicidad. Podemos recibir una comisión.')); return td; }))));
-      $('tabla').replaceChildren(el('div', { class: 'scroll', tabindex: '0', role: 'region', 'aria-label': 'Comparación' }, t));
+
+    function pintarTabla() {
+      if (!seleccion.length) {
+        tabla.replaceChildren(parrafo('Todavía no has elegido productos. Marca uno o más en la lista de arriba.'));
+        return;
+      }
+      const sel = seleccion.map((id) => items.find((it) => it.id === id));
+      const filas = [
+        ['Tipo de producto', (it) => it.categoriaTexto],
+        ['Marca', (it) => it.marca],
+        ['Tipo', (it) => it.tipoTexto],
+        ['Apertura', (it) => it.aperturaTexto],
+        ['Medidas', (it) => it.medidas || 'Consultar en la tienda'],
+        ['Altura', (it) => it.altura || 'Consultar en la tienda'],
+        ['Firmeza', (it) => it.firmeza || 'Consultar en la tienda'],
+        ['Precio', (it) => it.precioTexto],
+        ['Localizado el', (it) => it.fechaTexto],
+        ['Ficha', (it) => enlace(it.ficha, 'Ver ficha')],
+        ['Web oficial', (it) => enlace(it.href, `Web oficial de ${it.marca}`, it.afiliado)],
+      ];
+      const table = document.createElement('table');
+      table.className = 'tabla comparador-tabla';
+      const thead = document.createElement('thead');
+      const cabecera = document.createElement('tr');
+      const primera = document.createElement('th');
+      primera.scope = 'col';
+      primera.textContent = 'Dato';
+      cabecera.append(primera);
+      sel.forEach((it) => {
+        const th = document.createElement('th');
+        th.scope = 'col';
+        th.textContent = it.nombre;
+        cabecera.append(th);
+      });
+      thead.append(cabecera);
+      table.append(thead);
+      const tbody = document.createElement('tbody');
+      filas.forEach(([titulo, valorDe]) => {
+        const tr = document.createElement('tr');
+        const th = document.createElement('th');
+        th.scope = 'row';
+        th.textContent = titulo;
+        tr.append(th);
+        sel.forEach((it) => {
+          const td = document.createElement('td');
+          const valor = valorDe(it);
+          if (typeof valor === 'string') td.textContent = valor;
+          else td.append(valor);
+          tr.append(td);
+        });
+        tbody.append(tr);
+      });
+      table.append(tbody);
+      tabla.replaceChildren(table);
     }
-    const v = leer().filter(por); if (v.length && por(v[0]).clase === 'k') $('k-k').checked = true;
-    const mismos = v.filter((i) => por(i).clase === clase());
-    opciones(mismos); if (v.length > mismos.length) $('pie').textContent = 'Los colchones y los canapés se comparan por separado: cambia arriba para ver los otros. Los precios pueden haber cambiado.';
-    if (mismos.length) pintar(); else { $('tabla').replaceChildren(el('div', { class: 'aviso' }, el('p', {}, 'Elige al menos un modelo en las listas de arriba.'))); }
-    [...S, $('med')].forEach((s) => s.addEventListener('change', pintar)); ['k-c', 'k-k'].forEach((i) => $(i).addEventListener('change', () => { opciones([]); $('tabla').replaceChildren(el('div', { class: 'aviso' }, el('p', {}, 'Elige al menos un modelo en las listas de arriba.'))); }));
-    $('limpiar').addEventListener('click', () => { S.forEach((s) => (s.value = '')); guardar([]); pintar(); });
+
+    function actualizar() {
+      pintarLista();
+      pintarTabla();
+      estado.textContent =
+        seleccion.length >= MAX ? 'Has llegado al máximo de tres productos.' : `Puedes elegir ${MAX - seleccion.length} más.`;
+      history.replaceState(null, '', seleccion.length ? `${location.pathname}?ids=${seleccion.join(',')}` : location.pathname);
+    }
+
+    actualizar();
   </script>
 </Base>

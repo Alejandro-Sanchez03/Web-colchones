@@ -1,9 +1,0 @@
----
-import { enlaceDe } from '../data/afiliados.mjs';
-const { p, texto } = Astro.props;
-const e = enlaceDe(p);
----
-<div>
-  <a class="b l" style="width:100%" href={e.href} target="_blank" rel={e.afiliado ? 'sponsored noopener' : 'noopener'}>{texto || `Ver en ${p.marca}`}<span aria-hidden="true">↗</span></a>
-  {e.afiliado && <p class="ay"><strong>Publicidad.</strong> Si compras desde este enlace podemos recibir una comisión. Tú pagas lo mismo.</p>}
-</div>

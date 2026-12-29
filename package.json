@@ -1,22 +1,20 @@
 {
-  "name": "web-colchones",
-  "type": "module",
-  "version": "1.0.0",
+  "name": "descanso-completo-web",
+  "version": "0.1.0",
   "private": true,
+  "description": "Web de afiliados para elegir colchón y canapé en España (vista previa, oculta a buscadores).",
+  "type": "module",
   "scripts": {
-    "dev": "astro dev",
+    "dev": "astro dev --host 127.0.0.1 --port 4321",
     "build": "astro build",
-    "preview": "astro preview",
-    "test": "node --test pruebas/*.test.mjs"
+    "preview": "astro preview --host 127.0.0.1 --port 4321",
+    "test": "node --test tests/calculadora.test.mjs",
+    "test:web": "node tests/web.cjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
-    "@fontsource-variable/figtree": "^6.0.0",
     "@fontsource-variable/fraunces": "^6.0.2",
+    "@fontsource-variable/nunito": "^6.0.1",
     "astro": "^7.5.4"
-  },
-  "devDependencies": {
-    "puppeteer-core": "^26.3.0",
-    "sharp": "^0.35.6"
   }
 }

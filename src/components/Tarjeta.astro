@@ -1,6 +1,0 @@
----
-import Foto from './Foto.astro';
-import { u } from '../lib/util.mjs';
-const { a, nivel = 'h3' } = Astro.props; const H = nivel;
----
-<a href={u(`/blog/${a.id}/`)}><Foto n={a.data.imagen} alt="" sizes="(max-width:700px) 92vw, 380px" /><H>{a.data.corto}</H><p>{a.data.descripcion}</p></a>

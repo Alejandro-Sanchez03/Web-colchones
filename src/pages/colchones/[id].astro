@@ -1,5 +1,78 @@
 ---
-import Detalle from '../../components/Detalle.astro'; import datos from '../../data/colchones.json';
-export function getStaticPaths() { return datos.map((p) => ({ params: { id: p.id }, props: { p } })); }
+import Base from '../../layouts/Base.astro';
+import IlustracionColchon from '../../components/IlustracionColchon.astro';
+import AvisoAfiliado from '../../components/AvisoAfiliado.astro';
+import productos from '../../datos/productos.json';
+import afiliados from '../../datos/afiliados.json';
+import { enlaceProducto, precioTexto, fechaEspanola, ETIQUETA_TIPO } from '../../lib/productos.js';
+
+export function getStaticPaths() {
+  return productos
+    .filter((p) => p.categoria === 'colchon')
+    .map((p) => ({ params: { id: p.id }, props: { producto: p } }));
+}
+
+const { producto: p } = Astro.props;
+const enlace = enlaceProducto(p, afiliados.programas);
+const tipoTexto = p.tipo ? ETIQUETA_TIPO[p.tipo] : 'Sin clasificar: aún no lo hemos podido confirmar';
+const descripcion = `Ficha de ${p.nombre} (${p.marca}): tipo de colchón y enlace a la web oficial. Medidas y precio: consultar en la tienda.`;
 ---
-<Detalle p={Astro.props.p} clase="colchon" todos={datos} />
+<Base titulo={p.nombre} descripcion={descripcion}>
+  <section class="seccion">
+    <div class="contenedor">
+      <nav class="migas" aria-label="Ruta de navegación">
+        <ol>
+          <li><a href="/">Inicio</a></li>
+          <li><a href="/colchones/">Colchones</a></li>
+          <li>{p.nombre}</li>
+        </ol>
+      </nav>
+
+      <header class="encabezado ficha-cabecera">
+        <p class="tarjeta__marca">{p.marca} · Colchón</p>
+        <h1>{p.nombre}</h1>
+        <p>Tipo: {tipoTexto}.</p>
+      </header>
+
+      <div class="aviso">
+        {p.estado === 'pendiente_verificacion' ? (
+          <p><strong>Pendiente de comprobar.</strong> Esta ficha aún no está verificada en la web oficial de la marca. Lo que no sabemos aparece como «Consultar en la tienda».</p>
+        ) : (
+          <p><strong>Datos de la web oficial.</strong> Tomados de la web de la marca el {fechaEspanola(p.fechaConsulta)}. Pueden cambiar: confirma medidas y precio en la tienda. Lo que no sabemos aparece como «Consultar en la tienda».</p>
+        )}
+      </div>
+
+      <div class="calc">
+        <div>
+          <IlustracionColchon tipo={p.tipo} />
+        </div>
+        <div>
+          <div class="tabla-contenedor">
+            <table class="tabla">
+              <tbody>
+                <tr><th scope="row">Tipo</th><td>{tipoTexto}</td></tr>
+                <tr><th scope="row">Medidas</th><td>{p.medidas ?? 'Consultar en la tienda'}</td></tr>
+                <tr><th scope="row">Altura</th><td>{p.altura ?? 'Consultar en la tienda'}</td></tr>
+                <tr><th scope="row">Firmeza</th><td>{p.firmeza ?? 'Consultar en la tienda'}</td></tr>
+                <tr><th scope="row">Precio</th><td>{precioTexto(p)}</td></tr>
+                <tr><th scope="row">Localizado el</th><td>{fechaEspanola(p.fechaConsulta)}</td></tr>
+                <tr>
+                  <th scope="row">Web oficial</th>
+                  <td>
+                    <a href={enlace.href} rel={enlace.afiliado ? 'sponsored' : undefined}>Ir a la web oficial de {p.marca}</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <AvisoAfiliado afiliado={enlace.afiliado} />
+          <p class="dato">Sobre el tipo: {p.tipoFuente}</p>
+          <p class="acciones">
+            <a class="boton" href="/calculadora/">Comprobar si encaja en mi habitación</a>
+            <a class="boton boton--sec" href={`/comparador/?ids=${p.id}`}>Añadir al comparador</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

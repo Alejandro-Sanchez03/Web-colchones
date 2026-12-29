@@ -1,25 +1,20 @@
 ---
 titulo: "Política de cookies"
-descripcion: "Esta web no usa cookies de seguimiento. Aquí explicamos lo poco que guarda."
+descripcion: "Esta web no instala cookies de seguimiento. Qué pasaría si en el futuro se añaden y cómo gestionarlas en tu navegador."
 ---
-> Borrador. Revísalo si añades estadísticas, anuncios o vídeos de otras webs.
 
-## No usamos cookies de seguimiento
+## Qué son las cookies
 
-Por eso no verás un aviso pidiendo que las aceptes.
+Son pequeños archivos que un sitio web guarda en tu navegador.
 
-## Almacenamiento necesario
+## Qué usa esta web
 
-| Nombre | Para qué | Cuánto dura |
-|---|---|---|
-| comparador | Recordar los productos que marcas para comparar | Hasta que los quites o borres los datos del navegador |
+Esta web no instala cookies propias ni de terceros para seguimiento. La calculadora no guarda tus datos en el navegador.
 
-Es un dato técnico, lo crea una acción tuya y no sale de tu dispositivo.
+## Si en el futuro se usan cookies
 
-## En las webs de las tiendas
+Si añadimos cookies de analítica o de publicidad, pediremos tu consentimiento antes de instalarlas y actualizaremos esta página.
 
-Cuando pulsas un enlace pasas a otra web, con sus propias cookies. Si es un enlace de afiliado, la red puede guardar una para atribuir la compra.
+## Cómo gestionar las cookies
 
-## Cómo borrarlas
-
-Desde los ajustes de privacidad de tu navegador puedes ver y borrar lo que guarda cada web.
+Puedes configurar tu navegador para bloquear o borrar las cookies. Consulta la ayuda de tu navegador para saber cómo.

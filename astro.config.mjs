@@ -1,10 +1,13 @@
+// Configuración de Astro. El ajuste para ocultar la web a Google está en src/datos/sitio.json.
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { web } from './src/config.mjs';
+import { readFileSync } from 'node:fs';
+
+const sitio = JSON.parse(readFileSync(new URL('./src/datos/sitio.json', import.meta.url), 'utf8'));
+
 export default defineConfig({
-  site: process.env.SITIO || web.url,
-  base: process.env.BASE || '/',
+  site: sitio.urlPublica || 'http://127.0.0.1:4321',
   trailingSlash: 'always',
-  integrations: web.visibleEnGoogle ? [sitemap({ filter: (p) => !p.includes('/404') })] : [],
-  devToolbar: { enabled: false },
+  integrations: sitio.ocultarDeGoogle ? [] : [sitemap()],
+  build: { format: 'directory' },
 });

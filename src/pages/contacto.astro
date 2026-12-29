@@ -1,8 +1,37 @@
 ---
-import Base from '../layouts/Base.astro'; import { web } from '../config.mjs'; import { u } from '../lib/util.mjs'; const ok = web.correo.includes('@');
+import Base from '../layouts/Base.astro';
+import sitio from '../datos/sitio.json';
+
+const correoPendiente = sitio.correo.includes('COMPLETAR');
 ---
-<Base titulo="Contacto" descripcion="Escríbenos si has visto un error, un precio que ha cambiado o quieres sugerir un tema." migas={[['Contacto']]}>
-  <div class="est prosa" style="padding-block:1.2rem 5rem"><h1>Contacto</h1><p class="entr">¿Has visto un precio antiguo, un dato mal o un tema que falta? Cuéntanoslo.</p>
-    <div class="resp"><b>Correo</b><p>{ok ? <a href={`mailto:${web.correo}`}>{web.correo}</a> : web.correo}</p></div>
-    <h2>Antes de escribir</h2><ul><li>No vendemos productos. Para un pedido, una entrega o una garantía, habla con la tienda donde compraste.</li><li>Si es una duda general, quizá esté en las <a href={u('/preguntas-frecuentes/')}>preguntas frecuentes</a>.</li><li>No nos envíes datos de salud ni de pago.</li></ul></div>
+<Base
+  titulo="Contacto"
+  descripcion="Cómo escribir a la web para corregir un dato, preguntar sobre las reglas de la calculadora o pedir la retirada de un contenido."
+>
+  <section class="seccion">
+    <div class="contenedor texto">
+      <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="/">Inicio</a></li><li>Contacto</li></ol></nav>
+      <h1>Contacto</h1>
+      <p>Escríbenos para corregir un dato, preguntar sobre las reglas de la calculadora o pedir la retirada de un contenido.</p>
+
+      <div class="bloque">
+        <h2>Correo</h2>
+        {
+          correoPendiente ? (
+            <p>[COMPLETAR: correo de contacto]</p>
+          ) : (
+            <p><a href={`mailto:${sitio.correo}`}>{sitio.correo}</a></p>
+          )
+        }
+        <p class="dato">Esta web todavía no tiene formulario de contacto. No te pediremos contraseñas ni datos bancarios.</p>
+      </div>
+
+      <h2>Qué puedes pedirnos</h2>
+      <ul>
+        <li>Corregir un precio, una medida o un tipo que esté mal.</li>
+        <li>Retirar un contenido que te afecte.</li>
+        <li>Preguntas sobre las reglas de la calculadora.</li>
+      </ul>
+    </div>
+  </section>
 </Base>

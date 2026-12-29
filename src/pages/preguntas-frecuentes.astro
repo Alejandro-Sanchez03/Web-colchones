@@ -1,6 +1,74 @@
 ---
-import Base from '../layouts/Base.astro'; import { faq } from '../data/faq.mjs'; import { u } from '../lib/util.mjs';
+import Base from '../layouts/Base.astro';
+
+const preguntas = [
+  {
+    p: '¿Es gratis la calculadora?',
+    r: 'Sí. No pedimos registro ni datos personales.',
+  },
+  {
+    p: '¿Guardáis mis medidas o mi peso?',
+    r: 'No. La calculadora funciona en tu navegador y no envía ni guarda los datos que introduces. Si compartes un resultado, el enlace solo incluye el resultado y las medidas de la habitación y la cama.',
+  },
+  {
+    p: '¿Por qué pone «Consultar en la tienda»?',
+    r: 'Porque ese dato todavía no lo hemos comprobado en la web oficial. Preferimos no poner una cifra que no sabemos si es correcta.',
+  },
+  {
+    p: '¿Ganáis dinero con los enlaces?',
+    r: 'Por ahora no hay programas de afiliación activos. Cuando los haya, los enlaces irán marcados y lo explicaremos en el aviso de afiliados. Las comisiones nunca cambian el orden de los resultados.',
+  },
+  {
+    p: '¿La firmeza es igual en todas las marcas?',
+    r: 'No. Cada marca usa sus propias etiquetas de firmeza. La calculadora da una escala de 1 a 10 que solo sirve para orientarte.',
+  },
+  {
+    p: '¿Puedo fiarme de la recomendación?',
+    r: 'Es orientativa. Usa la ficha técnica del fabricante y, si tienes dudas, pregunta en la tienda antes de comprar.',
+  },
+  {
+    p: '¿Es un consejo médico?',
+    r: 'No. Si tienes dolor o alguna necesidad de salud, consulta a tu médico o fisioterapeuta.',
+  },
+  {
+    p: '¿Qué pasa si la cama no cabe?',
+    r: 'La calculadora te lo dice y te pide revisar las medidas, con el cabecero y con los pies incluidos. Si no cabe ni girada, tendrás que elegir una medida más pequeña.',
+  },
+  {
+    p: '¿Dónde compro?',
+    r: 'La web no vende productos. Compra en las tiendas o en las webs oficiales de las marcas, usando los enlaces «Web oficial» de cada ficha.',
+  },
+];
+
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: preguntas.map((x) => ({
+      '@type': 'Question',
+      name: x.p,
+      acceptedAnswer: { '@type': 'Answer', text: x.r },
+    })),
+  },
+];
 ---
-<Base titulo="Preguntas frecuentes sobre colchones y canapés" descripcion="Espacio alrededor de la cama, firmeza, moho, escaleras, devoluciones y cómo funciona esta web. Respuestas cortas." migas={[['Preguntas frecuentes']]} ld={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }]}>
-  <section class="est" style="padding-block:1.2rem 5rem"><h1>Preguntas frecuentes</h1><div class="preg">{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div><p style="margin-top:2rem">¿No está la tuya? Mira el <a href={u('/blog/')}>blog</a> o <a href={u('/contacto/')}>escríbenos</a>.</p></section>
+<Base
+  titulo="Preguntas frecuentes"
+  descripcion="Respuestas cortas sobre la calculadora, los datos que mostramos, las comisiones y los límites de la información de esta web."
+  jsonld={jsonld}
+>
+  <section class="seccion">
+    <div class="contenedor texto">
+      <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="/">Inicio</a></li><li>Preguntas frecuentes</li></ol></nav>
+      <h1>Preguntas frecuentes</h1>
+      {
+        preguntas.map((x) => (
+          <details>
+            <summary>{x.p}</summary>
+            <p>{x.r}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
 </Base>

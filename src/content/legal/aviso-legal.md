@@ -1,36 +1,35 @@
 ---
 titulo: "Aviso legal"
-descripcion: "Quién está detrás de la web y en qué condiciones se puede usar."
+descripcion: "Datos del titular de la web, condiciones de uso y responsabilidad sobre la información orientativa."
 ---
-> Borrador. Antes de publicar, completa los datos marcados y pide a un profesional que lo revise.
 
 ## Titular
 
-- **Responsable:** {{titular.nombre}}
-- **NIF:** {{titular.nif}}
-- **Domicilio:** {{titular.domicilio}}
-- **Correo:** {{web.correo}}
+- Nombre o razón social: [COMPLETAR]
+- NIF o CIF: [COMPLETAR]
+- Domicilio: [COMPLETAR]
+- Correo de contacto: [COMPLETAR]
 
-## Para qué sirve esta web
+## Objeto de la web
 
-{{web.nombre}} ofrece información sobre colchones y canapés, una calculadora y enlaces a tiendas de terceros. Aquí no se vende nada. La compra, el pago, la entrega y la garantía dependen de la tienda a la que vayas.
+Esta web ofrece información orientativa sobre colchones y canapés y una calculadora. No vende productos. Las compras se hacen en las webs de las tiendas o de las marcas.
 
-## Precios y datos de productos
+## Condiciones de uso
 
-Los precios y características proceden de las webs de las marcas y llevan la fecha de consulta. Pueden cambiar en cualquier momento. Vale siempre lo que indique la tienda.
+Puedes usar la calculadora y leer el contenido libremente. No garantizamos que la información esté completa ni actualizada: los precios, las medidas y las características cambian. Confírmalos siempre en la tienda o en la web oficial de la marca.
 
-## La calculadora
+## Enlaces de afiliado
 
-Los resultados son orientativos. Se basan en medidas generales y no sustituyen a medir tu habitación, leer la ficha del producto ni probar el colchón. No son un consejo médico.
+Algunos enlaces pueden ser de afiliado. Lo explicamos en el [aviso de afiliados](/aviso-afiliados/).
 
-## Marcas e imágenes
+## Responsabilidad
 
-Las marcas citadas pertenecen a sus dueños y se nombran solo para informar. Las ilustraciones, las escenas en 3D y los vídeos son propios y no muestran productos reales.
+No somos responsables de las decisiones de compra que tomes a partir de la información orientativa de esta web, ni de la actuación de las tiendas o de los fabricantes a los que enlazamos.
 
-## Uso de los contenidos
+## Propiedad intelectual
 
-Puedes enlazar y citar los contenidos indicando la fuente. Para copiar textos o imágenes completos, pide permiso.
+Los textos, el diseño y las ilustraciones son de esta web, salvo que se indique otra cosa. Las marcas citadas pertenecen a sus titulares y las citamos solo para identificar productos.
 
-## Ley aplicable
+## Legislación aplicable
 
-Se aplica la ley española. Si eres consumidor, puedes acudir a los juzgados de tu domicilio.
+[COMPLETAR: ley aplicable y tribunales competentes. Pendiente de revisión por un profesional.]

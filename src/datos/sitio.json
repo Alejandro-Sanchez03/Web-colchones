@@ -1,0 +1,12 @@
+{
+  "_ayuda": "Datos generales de la web. Para cambiar el nombre, edita 'nombre'. 'ocultarDeGoogle': true oculta la web a Google (noindex, robots.txt y sin mapa del sitio). Ponlo en false solo cuando quieras que aparezca en buscadores.",
+  "nombre": "Descanso Completo",
+  "nombreProvisional": "Nombre provisional. No hemos comprobado si está libre ni registrado.",
+  "descripcion": "Elige colchón y canapé a la vez, según tu habitación, tu presupuesto y lo que necesitas guardar.",
+  "idioma": "es-ES",
+  "urlPublica": "",
+  "ocultarDeGoogle": true,
+  "titular": "[COMPLETAR]",
+  "correo": "[COMPLETAR]",
+  "fechaDatos": "2026-12-28"
+}

@@ -1,9 +1,0 @@
----
-import Base from '../layouts/Base.astro'; import Foto from '../components/Foto.astro';
-const l = [['dormitorio', 'Dormitorio con cama de matrimonio'], ['frontal', 'Canapé con apertura frontal'], ['lateral', 'Canapé con apertura lateral'], ['doble', 'Canapé de dos tapas'], ['almacenaje', 'Interior de un canapé'], ['pequena', 'Dormitorio pequeño'], ['medidas', 'Camas de 135 y 150'], ['escalera', 'Cajas junto a una escalera'], ['somier', 'Somier de láminas'], ['patas', 'Canapé con patas'], ['noche', 'Dormitorio de noche'], ['almohadas', 'Almohadas'], ['comparacion', 'Tres alturas de colchón'], ['capas-hibrido', 'Interior de un híbrido'], ['capas-ensacado', 'Interior de unos ensacados'], ['capas-continuo', 'Interior de hilo continuo'], ['capas-visco', 'Interior de un viscoelástico'], ['capas-espuma', 'Interior de uno de espuma']];
----
-<Base titulo="Imágenes y créditos" descripcion="Origen de las imágenes, los vídeos y las tipografías de esta web." migas={[['Imágenes y créditos']]}>
-  <section class="w" style="padding-block:1.2rem 5rem"><h1>Imágenes y créditos</h1><p class="entr">Todas las imágenes y los vídeos son escenas 3D y dibujos hechos para esta web. No hay fotos de marcas ni de otros autores, y ninguna muestra un producto real.</p>
-    <div class="tarj" style="margin:2rem 0">{l.map(([n, t]) => <figure style="margin:0"><Foto n={n} alt={t} sizes="380px" /><figcaption>{t}</figcaption></figure>)}</div>
-    <div class="prosa"><h2>Herramientas y tipografías</h2><ul><li>Escenas y vídeos: hechos con <a href="https://www.blender.org/">Blender</a>.</li><li>Tipografías: <a href="https://fonts.google.com/specimen/Fraunces">Fraunces</a> y <a href="https://fonts.google.com/specimen/Figtree">Figtree</a>, con licencia abierta SIL Open Font License 1.1.</li></ul></div></section>
-</Base>

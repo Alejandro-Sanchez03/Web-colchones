@@ -1,37 +1,32 @@
 ---
 titulo: "Política de privacidad"
-descripcion: "Qué datos se tratan en esta web, que son los mínimos."
+descripcion: "Qué datos trata esta web (casi ninguno), cómo funciona la calculadora en tu navegador y cómo ejercer tus derechos."
 ---
-> Borrador. Antes de publicar, completa los datos marcados y pide a un profesional que lo revise.
 
-## En pocas palabras
+## Quién es el responsable
 
-Esta web no pide registro, no tiene formularios que envíen datos y no usa herramientas de seguimiento.
+[COMPLETAR: nombre o razón social, NIF o CIF y correo de contacto, igual que en el aviso legal].
 
-## Responsable
+## Qué datos tratamos
 
-{{titular.nombre}}, NIF {{titular.nif}}. Contacto: {{web.correo}}.
+La calculadora funciona en tu navegador. Las medidas, el peso y las preferencias que introduces no se envían a ningún servidor y no se guardan.
 
-## Lo que escribes en la calculadora
+Si compartes un resultado, el enlace contiene solo el resultado y las medidas de la habitación y de la cama. Nunca incluye el peso, la postura, el calor ni el presupuesto.
 
-Las medidas, el peso, la postura y el presupuesto se procesan **en tu propio navegador**. No se envían ni se guardan en ningún sitio, y desaparecen al cerrar la página. El enlace para compartir incluye solo las medidas de la habitación, la cama y el número de personas.
+Si nos escribes por correo, trataremos los datos que nos envíes solo para responderte.
 
-## Lo que se guarda en tu dispositivo
+## Cookies y almacenamiento
 
-El comparador recuerda en tu navegador los productos que has marcado. Es una lista de nombres de productos, sin datos tuyos, y la puedes borrar desde el propio comparador.
+Esta web no usa cookies de seguimiento. Consulta la [política de cookies](/cookies/).
 
-## El alojamiento
+## Servicios de terceros
 
-La web se sirve desde {{titular.alojamiento}}. Como cualquier servidor, puede registrar de forma técnica la dirección IP y la hora de las visitas para funcionar y protegerse. La base legal es el interés legítimo en mantener la web segura.
-
-## Enlaces a tiendas
-
-Al pulsar un enlace a una tienda, sales de esta web y se aplica la política de privacidad de esa tienda. Si el enlace es de afiliado, la tienda o la red de afiliación pueden usar cookies propias para saber que llegas desde aquí.
-
-## Correo
-
-Si nos escribes, usaremos tu dirección solo para contestarte y borraremos el mensaje cuando deje de hacer falta.
+La web no carga vídeos de terceros ni servicios de analítica. Las tipografías se sirven desde nuestro propio servidor. Los enlaces a tiendas y marcas te llevan fuera de esta web, y en esas webs se aplica su propia política de privacidad.
 
 ## Tus derechos
 
-Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad en el correo de contacto. También puedes reclamar ante la [Agencia Española de Protección de Datos](https://www.aepd.es/).
+Puedes pedirnos acceso, rectificación, supresión, oposición o limitación sobre los datos que nos hayas enviado por correo. Escríbenos a [COMPLETAR: correo de contacto].
+
+## Cambios
+
+Si cambiamos esta política, lo indicaremos en esta página.

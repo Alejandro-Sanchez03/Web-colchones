@@ -1,6 +1,0 @@
----
-import Base from '../layouts/Base.astro'; import { getCollection } from 'astro:content'; import { preparar } from '../lib/md.mjs';
-export async function getStaticPaths() { return (await getCollection('legal')).map((a) => ({ params: { legal: a.id }, props: { a } })); }
-const { a } = Astro.props;
----
-<Base titulo={a.data.titulo} descripcion={a.data.descripcion} migas={[[a.data.titulo]]}><div class="est prosa" style="padding-block:1.2rem 5rem"><h1>{a.data.titulo}</h1><Fragment set:html={preparar(a.rendered.html)} /></div></Base>

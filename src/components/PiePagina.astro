@@ -1,0 +1,25 @@
+---
+import sitio from '../datos/sitio.json';
+const anio = new Date().getFullYear();
+---
+<footer class="pie">
+  <div class="contenedor pie__grid">
+    <div>
+      <p class="pie__marca">{sitio.nombre}</p>
+      <p>Orientación para elegir colchón y canapé a la vez. No es consejo médico. Los precios cambian: confírmalos siempre en la tienda.</p>
+    </div>
+    <nav aria-label="Ayuda y legal">
+      <ul>
+        <li><a href="/como-elegimos/">Cómo elegimos</a></li>
+        <li><a href="/sobre-la-web/">Sobre la web</a></li>
+        <li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li>
+        <li><a href="/contacto/">Contacto</a></li>
+        <li><a href="/aviso-legal/">Aviso legal</a></li>
+        <li><a href="/privacidad/">Privacidad</a></li>
+        <li><a href="/cookies/">Cookies</a></li>
+        <li><a href="/aviso-afiliados/">Aviso de afiliados</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="contenedor pie__copia">© {anio} {sitio.nombre}. Web en preparación.</p>
+</footer>

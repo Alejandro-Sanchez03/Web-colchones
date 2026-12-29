@@ -1,5 +1,0 @@
----
-import { firmeza } from '../lib/etiquetas.mjs';
-const { n } = Astro.props;
----
-{firmeza(n)}{n && <span class="firm" aria-hidden="true">{[1, 2, 3, 4, 5, 6].map((i) => <i class={i <= n ? 'on' : ''} />)}</span>}

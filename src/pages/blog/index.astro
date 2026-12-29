@@ -1,7 +1,39 @@
 ---
-import Base from '../../layouts/Base.astro'; import Tarjeta from '../../components/Tarjeta.astro'; import { getCollection } from 'astro:content';
-const a = (await getCollection('blog')).sort((x, y) => x.data.orden - y.data.orden);
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const entradas = (await getCollection('blog')).sort((a, b) => a.data.orden - b.data.orden);
 ---
-<Base titulo="Blog: guías para elegir colchón y canapé" descripcion="Guías cortas y con fuentes para elegir medida, firmeza, tipo de colchón y canapé sin equivocarte." imagen="almohadas" migas={[['Blog']]}>
-  <section class="w" style="padding-block:1.2rem 5rem"><h1>Guías para elegir</h1><p class="entr">Cada una empieza con la respuesta corta y termina con las fuentes.</p><div class="tarj" style="margin-top:2rem">{a.map((x) => <Tarjeta a={x} nivel="h2" />)}</div></section>
+<Base
+  titulo="Blog"
+  descripcion="Guías cortas para medir tu habitación, elegir firmeza, colchón y canapé, y resolver los problemas de espacio más comunes. Con fuentes en cada artículo."
+>
+  <section class="seccion">
+    <div class="contenedor">
+      <nav class="migas" aria-label="Ruta de navegación">
+        <ol>
+          <li><a href="/">Inicio</a></li>
+          <li>Blog</li>
+        </ol>
+      </nav>
+      <header class="encabezado">
+        <h1>Blog</h1>
+        <p>Artículos orientativos sobre medidas, firmeza, tipos de colchón y canapé. Cada artículo enumera sus fuentes al final. Si buscas una cifra concreta para tu caso, usa la <a href="/calculadora/">calculadora</a>.</p>
+      </header>
+
+      <div class="rejilla">
+        {
+          entradas.map((e) => (
+            <a class="tarjeta" href={`/blog/${e.id}/`}>
+              <h2>{e.data.titulo}</h2>
+              <p class="dato">{e.data.descripcion}</p>
+              <p class="nota-precio">
+                {e.data.fecha.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}
+              </p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
 </Base>

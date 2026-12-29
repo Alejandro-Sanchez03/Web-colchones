@@ -1,0 +1,31 @@
+---
+import { medidasTexto } from '../lib/productos.js';
+import AvisoAfiliado from './AvisoAfiliado.astro';
+import IlustracionColchon from './IlustracionColchon.astro';
+import IlustracionCanape from './IlustracionCanape.astro';
+import { fichaRuta, precioTexto, fechaEspanola, ETIQUETA_TIPO, ETIQUETA_APERTURA } from '../lib/productos.js';
+
+interface Props {
+  producto: any;
+  href: string;
+  afiliado: boolean;
+}
+const { producto: p, href, afiliado } = Astro.props;
+const esColchon = p.categoria === 'colchon';
+const tipoTexto = p.tipo ? ETIQUETA_TIPO[p.tipo] : 'Sin clasificar';
+const aperturaTexto = p.apertura ? ETIQUETA_APERTURA[p.apertura] : 'apertura sin confirmar';
+---
+<article class="tarjeta" data-filtrable data-tipo={p.tipo ?? 'sin'} data-marca={p.marca} data-apertura={p.apertura ?? 'sin'}>
+  {esColchon ? <IlustracionColchon tipo={p.tipo} /> : <IlustracionCanape apertura={p.apertura ?? null} />}
+  <p class="tarjeta__marca">{p.marca} · {esColchon ? 'Colchón' : 'Canapé'}</p>
+  <h3><a href={fichaRuta(p)}>{p.nombre}</a></h3>
+  <p class="dato">Tipo: {tipoTexto}{!esColchon && <>. {aperturaTexto.charAt(0).toUpperCase() + aperturaTexto.slice(1)}</>}.</p>
+  <p class="nota-precio">Medidas: {medidasTexto(p)}</p>
+  <p class="nota-precio">Precio: {precioTexto(p)}</p>
+  <p class="nota-precio">Localizado el {fechaEspanola(p.fechaConsulta)}. {p.estado === 'pendiente_verificacion' ? 'Pendiente de comprobar en la web oficial.' : 'Datos de la web oficial de la marca.'}</p>
+  <div class="tarjeta__pie">
+    <a class="boton boton--sec boton--pequeno" href={fichaRuta(p)}>Ver ficha</a>
+    <a class="boton boton--pequeno" href={href} rel={afiliado ? 'sponsored' : undefined}>Web oficial</a>
+  </div>
+  <AvisoAfiliado afiliado={afiliado} />
+</article>

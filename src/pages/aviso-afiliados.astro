@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEntry, render } from 'astro:content';
+import afiliados from '../datos/afiliados.json';
+import { hayProgramasActivos } from '../lib/productos.js';
+
+const entrada = await getEntry('legal', 'aviso-afiliados');
+const { Content } = await render(entrada);
+const hayActivos = hayProgramasActivos(afiliados.programas);
+const estado = (p) => (p.plantillaEnlace?.includes('{URL}') ? `Activo. Red: ${p.red}.` : `Todavía no activo. Red prevista: ${p.red}.`);
+---
+<Base titulo={entrada.data.titulo} descripcion={entrada.data.descripcion}>
+  <section class="seccion">
+    <div class="contenedor texto">
+      <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="/">Inicio</a></li><li>{entrada.data.titulo}</li></ol></nav>
+      <h1>{entrada.data.titulo}</h1>
+      <Content />
+
+      <section class="bloque" aria-labelledby="programas">
+        <h2 id="programas">Programas de afiliación</h2>
+        <ul>
+          {afiliados.programas.map((p) => (
+            <li><strong>{p.marca}:</strong> {estado(p)}</li>
+          ))}
+        </ul>
+        {
+          hayActivos ? (
+            <p>Los enlaces de afiliado de los programas activos llevan el aviso junto al botón «Web oficial».</p>
+          ) : (
+            <p>Ahora mismo <strong>no hay ningún programa activo</strong>, así que no ganamos comisiones y todos los enlaces van a la web oficial sin afiliación.</p>
+          )
+        }
+      </section>
+    </div>
+  </section>
+</Base>

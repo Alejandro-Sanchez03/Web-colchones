@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEntry, render } from 'astro:content';
+
+const entrada = await getEntry('legal', 'aviso-legal');
+const { Content } = await render(entrada);
+---
+<Base titulo={entrada.data.titulo} descripcion={entrada.data.descripcion}>
+  <section class="seccion">
+    <div class="contenedor texto">
+      <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="/">Inicio</a></li><li>{entrada.data.titulo}</li></ol></nav>
+      <h1>{entrada.data.titulo}</h1>
+      <Content />
+    </div>
+  </section>
+</Base>
