@@ -20,3 +20,6 @@ for (const f of recorrer(V)) {
   fs.writeFileSync(f, t);
 }
 console.log(recorrer(V).length, 'archivos en', V);
+// la vista previa privada no admite carpetas que empiecen por _
+fs.renameSync(`${V}/_astro`, `${V}/recursos`);
+for (const f of recorrer(V)) if (/\.(html|css|js)$/.test(f)) { const t = fs.readFileSync(f, 'utf8'); if (t.includes('_astro/')) fs.writeFileSync(f, t.replaceAll('_astro/', 'recursos/')); }
