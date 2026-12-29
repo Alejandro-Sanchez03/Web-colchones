@@ -48,6 +48,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 fieldset{border:0;padding:0;margin:0 0 1.8rem}legend{font:560 1.3rem 'Fraunces Variable',Georgia,serif;padding:0;margin-bottom:.8rem}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:420px){.g2.ap{grid-template-columns:1fr}}
 .op{display:flex;flex-wrap:wrap;gap:.6rem}.op label{position:relative;cursor:pointer}.op input{position:absolute;opacity:0;inset:0;width:100%;height:100%;min-height:0;cursor:pointer}.op span{display:flex;align-items:center;min-height:46px;padding:.4em 1.1em;border:1.5px solid #7d8b98;border-radius:99px;font-weight:550;line-height:1.25}.op input:checked+span{background:var(--noche);border-color:var(--noche);color:#fff}.op input:focus-visible+span{outline:3px solid var(--luz);outline-offset:3px}
+.g2.ap{margin-top:1rem}.sub+.g2.ap{margin-top:0}.sub[hidden]+.g2.ap{margin-top:1rem}
 .sub{font-weight:600;margin:1rem 0 .5rem}
 /* calculadora */
 .calc{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:start}

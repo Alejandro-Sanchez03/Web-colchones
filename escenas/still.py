@@ -32,10 +32,10 @@ def J(n):
         area((1.4,-1.6,2.6),(math.radians(35),math.radians(20),0),(1.6,1.6),110,(1,.94,.86)); cam((1.3,-2.6,1.55),(-.05,.9,.8),27)
     if n=='almohadas': room(); bed(contents=False); furniture(); cam((1.05,.15,1.05),(-.1,1.65,.72),36,dof=2.8)
     if n=='comparacion': 
-        studio('#dfe3d8')
+        studio('#8fa08c')
         for x,h,c in((-1.0,.2,'#a9bda8'),(0,.26,'#d9c3a0'),(1.0,.3,'#c98f6b')):
             box('m',(.86,.8,h),(x,.2,h/2),mat('cv','#f4f0e8',.95,.4,300,'weave',.3),.05,None,6); box('b',(.868,.808,h*.4),(x,.2,h*.42),mat('b'+c,c,.95,.6,300,'weave',.3),.045,None,6)
-        cam((.35,-3.1,1.25),(0,.1,.1),42)
+        cam((.5,-4.4,1.7),(0,.15,.12),46)
 for n in sys.argv[1:]:
     t=time.time(); reset(); S.W=1.5
     try:

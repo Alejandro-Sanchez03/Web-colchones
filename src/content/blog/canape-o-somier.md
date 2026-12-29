@@ -3,7 +3,7 @@ titulo: "Canapé o somier: qué base elegir para tu colchón"
 corto: "Canapé o somier"
 descripcion: "Almacenaje, ventilación, limpieza y precio: cuándo compensa un canapé abatible y cuándo es mejor un somier con patas."
 imagen: "somier"
-alt: "Colchón sobre un somier de láminas con patas metálicas"
+alt: "Somier de láminas con patas metálicas y cabecero"
 orden: 5
 fecha: "2026-12-29"
 respuesta: "Canapé si te falta sitio para guardar cosas y puedes abrirlo con comodidad. Somier si prefieres más ventilación, limpiar por debajo o vas a mudarte pronto."

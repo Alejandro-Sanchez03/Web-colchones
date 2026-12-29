@@ -14,7 +14,7 @@ En una habitación pequeña el canapé es tentador: gana un armario entero sin o
 
 ## Cuánto es «pequeña»
 
-¡HOLA! sitúa el dormitorio de matrimonio mínimo en 2,50 × 2,50 m sin contar armarios. Con esas medidas, una cama de 150 × 190 deja unos 47 cm a cada lado y unos 47 a los pies. Se puede entrar, pero no hay paso cómodo por ninguna parte.
+¡HOLA! sitúa el dormitorio de matrimonio mínimo en 2,50 × 2,50 m sin contar armarios. Con esas medidas, una cama de 150 × 190 deja unos 48 cm a cada lado y unos 47 a los pies. Se puede entrar, pero no hay paso cómodo por ninguna parte.
 
 ## Tres ejemplos con números
 

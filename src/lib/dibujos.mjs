@@ -69,7 +69,7 @@ export function plano(e, k = { apertura: 'frontal', tapa: 'unica' }, opts = {}) 
   for (let i = 0; i < n; i++) s += `<rect x="${x + bw / 2 + (n === 1 ? -pw / 2 : i ? 6 : -pw - 6)}" y="${cab + 12}" width="${pw}" height="36" rx="12" fill="#fff" stroke="#c9d0c3" stroke-width="2"/>`;
   s += `<path d="M${x + 3} ${cab + 66}h${bw - 6}v${base - 78}a9 9 0 0 1 -9 9h${-(bw - 24)}a9 9 0 0 1 -9 -9z" fill="#a9bda2"/>`;
   if (k && k.tapa === 'doble') s += `<path d="M${x + bw / 2} ${cab + 66}V${bl - 6}" stroke="#fff" stroke-width="3" stroke-dasharray="8 6"/>`;
-  for (const [mx, mw] of [[x - 44, izq], [x + bw + 4, der]]) if (mw >= 46) s += `<rect x="${mx}" y="3" width="40" height="36" rx="4" fill="#e0c9a6" stroke="#b9935f" stroke-width="1.5"/><circle cx="${mx + 20}" cy="21" r="10" fill="#ffc64d"/>`;
+  for (const [mx, mw] of [[x - 44, izq], [x + bw + 4, k && k.apertura === 'lateral' ? 0 : der]]) if (mw >= 46) s += `<rect x="${mx}" y="3" width="40" height="36" rx="4" fill="#e0c9a6" stroke="#b9935f" stroke-width="1.5"/><circle cx="${mx + 20}" cy="21" r="10" fill="#ffc64d"/>`;
   s += t(x + bw / 2, cab + base * 0.62, `${opts.medida || e.medida.replace('x', ' × ')}`, '#16283c');
   const yl = cab + base * 0.8, cL = (v) => (v >= 70 ? col.ok : v >= 60 ? col.justo : col.mal);
   for (const [v, a, b] of [[izq, 6, x - 6], [der, x + bw + 6, W - 6]]) if (v >= 18) s += flecha(a, yl, b, yl, cL(v)) + (v >= fs * 3.4 ? t((a + b) / 2, yl - fs * 0.5, cm(v), cL(v)) : t((a + b) / 2, yl - fs * 0.5, Math.round(v), cL(v)));

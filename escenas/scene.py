@@ -148,9 +148,9 @@ def bed(y_head=1.98,angle=0,side=False,made=True,hbox=.36,contents=True,fabric='
         sh=mat('duvet','#f7f3ec',.95,.25,180,sheen=.4); pm=mat('pil','#fbf8f3',.95,.25,180,sheen=.4); pc=mat('pilc','#8f9a86',.95,.5,300,'weave',.4); pt=mat('pilt','#c98f6b',.95,.5,300,'weave',.4)
         du=drape(W+.62,1.62,(0,yc-LN/2+.72,top+.09),[ma,box('floorcol',(4,4,.02),(0,yc,-.02),sh,0)],sh,cuts=80)
         th=drape(W+.5,.62,(0,yc-LN/2+.44,top+.2),[du],mat('throw','#b9805c',.98,.9,160,'weave',.5),cuts=80,th=.014)
-        for x in(-.37,.37): pillow((x,y_head-.33,top+.16),(math.radians(38),0,0),pm); 
-        for x in(-.35,.35): pillow((x,y_head-.50,top+.17),(math.radians(48),0,random.uniform(-.06,.06)),pc,.6,.42)
-        pillow((.02,y_head-.66,top+.15),(math.radians(52),0,.04),pt,.46,.32)
+        for x in(-.37,.37): pillow((x,y_head-.33,top+.16),(math.radians(38),0,0),pm,parent=e); 
+        for x in(-.35,.35): pillow((x,y_head-.50,top+.17),(math.radians(48),0,random.uniform(-.06,.06)),pc,.6,.42,parent=e)
+        pillow((.02,y_head-.66,top+.15),(math.radians(52),0,.04),pt,.46,.32,parent=e)
         for o in (du,th): par(o,e)
     e['side']=side; e['yc']=yc; e['z0']=z0
     pm2=mat('piston','#3a3a3a',.35); ps=[]
