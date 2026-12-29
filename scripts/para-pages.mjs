@@ -5,7 +5,7 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const base = `/${(process.argv[2] || '').replace(/^\/|\/$/g, '')}`;
-const origen = (process.argv[3] || '').replace(/\/$/, '');
+const origen = (process.argv[3] || '').replace(/\/$/, '').toLowerCase();
 if (base === '/') throw new Error('Falta la carpeta, por ejemplo /Web-colchones');
 
 const entradas = readdirSync('dist', { withFileTypes: true });
