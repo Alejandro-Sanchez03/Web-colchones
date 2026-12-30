@@ -1,0 +1,137 @@
+[
+  {
+    "id": "noche",
+    "anchos": [
+      640,
+      1080,
+      1920
+    ],
+    "ancho": 1920,
+    "alto": 2557,
+    "alt": "Dormitorio en penumbra: un edredón arrugado junto a una ventana por la que entra luz.",
+    "autor": "Viktoria Hall-Waldhauser",
+    "licencia": "CC0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Bedroom_window_(Unsplash).jpg",
+    "cambios": "Recortada y comprimida. Virada a tonos azules para simular la noche."
+  },
+  {
+    "id": "almohadas",
+    "anchos": [
+      480,
+      960,
+      1600
+    ],
+    "ancho": 1600,
+    "alto": 2397,
+    "alt": "Almohadas blancas apiladas contra un cabecero tapizado en verde y mostaza.",
+    "autor": "Shixart1985",
+    "licencia": "CC BY 2.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Modern_bedroom_design_featuring_colorful_headboard_and_plush_pillows_in_a_contemporary_setting.jpg",
+    "cambios": "Recortada y comprimida."
+  },
+  {
+    "id": "cama-turquesa",
+    "anchos": [
+      480,
+      960,
+      1600
+    ],
+    "ancho": 1600,
+    "alto": 1068,
+    "alt": "Cama con base tapizada gris y una manta turquesa, en un dormitorio luminoso.",
+    "autor": "Shixart1985",
+    "licencia": "CC BY 2.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Cozy_bedroom_with_a_large_bed_and_simple_decor_in_a_modern_home.jpg",
+    "cambios": "Recortada y comprimida."
+  },
+  {
+    "id": "dos-camas",
+    "anchos": [
+      480,
+      960,
+      1600
+    ],
+    "ancho": 1600,
+    "alto": 1068,
+    "alt": "Dos colchones juntos, vistos de frente, con lámparas a ambos lados.",
+    "autor": "Shixart1985",
+    "licencia": "CC BY 2.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Modern_double_bed_in_a_decorated_hotel_room.jpg",
+    "cambios": "Recortada y comprimida."
+  },
+  {
+    "id": "gato",
+    "anchos": [
+      480,
+      960,
+      1600
+    ],
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Gato dormido sobre una manta en una cama deshecha.",
+    "autor": "Linh Nguyen",
+    "licencia": "CC0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Catnap_(Unsplash).jpg",
+    "cambios": "Recortada y comprimida."
+  },
+  {
+    "id": "brazo",
+    "anchos": [
+      480,
+      960,
+      1600
+    ],
+    "ancho": 1600,
+    "alto": 1200,
+    "alt": "Persona descansando bajo un edredón estampado; solo se le ve el brazo.",
+    "autor": "Elizabeth Lies",
+    "licencia": "CC0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Stockholm,_Sweden_(Unsplash_PIQCA1ReSgU).jpg",
+    "cambios": "Recortada y comprimida."
+  },
+  {
+    "id": "cabecero",
+    "anchos": [
+      480,
+      960,
+      1600
+    ],
+    "ancho": 1600,
+    "alto": 1068,
+    "alt": "Dormitorio pequeño con un cabecero de madera en forma de montañas.",
+    "autor": "Shixart1985",
+    "licencia": "CC BY 2.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Modern_bedroom_design_with_wooden_mountain_headboard_in_cozy_space.jpg",
+    "cambios": "Recortada y comprimida."
+  },
+  {
+    "id": "cama-deshecha",
+    "anchos": [
+      480,
+      960,
+      1600
+    ],
+    "ancho": 1600,
+    "alto": 1280,
+    "alt": "Cama deshecha con mantas de punto, junto a una pared de madera.",
+    "autor": "Bekah Russom",
+    "licencia": "CC0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Bekah_Russom_2017-04-02_(Unsplash).jpg",
+    "cambios": "Recortada y comprimida."
+  },
+  {
+    "id": "manana",
+    "anchos": [
+      480,
+      960,
+      1600
+    ],
+    "ancho": 1600,
+    "alto": 1068,
+    "alt": "Dormitorio blanco con cortinas claras y luz de la mañana.",
+    "autor": "Shixart1985",
+    "licencia": "CC BY 2.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Cozy_bedroom_with_two_beds_window_and_wall_art_in_a_simple_setting.jpg",
+    "cambios": "Recortada y comprimida."
+  }
+]

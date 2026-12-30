@@ -10,8 +10,8 @@ if (base === '/') throw new Error('Falta la carpeta, por ejemplo /Web-colchones'
 
 const entradas = readdirSync('dist', { withFileTypes: true });
 const nombres = entradas.map((e) => e.name.replace(/[.]/g, '\\$&')).join('|');
-// Rutas de la web: tras comilla, &quot;, paréntesis de CSS o el origen público.
-const rutas = new RegExp(`(["'\`(]|&quot;)/(?=(?:${nombres})(?:[/"'\`)?#&]|$))`, 'g');
+// Rutas de la web: tras comilla, lista srcset («480w, »), &quot;, paréntesis de CSS o el origen público.
+const rutas = new RegExp(`(["'\`(]|&quot;|w, )/(?=(?:${nombres})(?:[/"'\`)?#&]|$))`, 'g');
 const archivos = readdirSync('dist', { recursive: true }).filter((f) => /\.(html|css|js)$/.test(f));
 for (const f of archivos) {
   const ruta = join('dist', f);

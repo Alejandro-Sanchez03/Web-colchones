@@ -1,0 +1,107 @@
+/* Menú, pie y colores comunes del diseño «de la noche a la mañana». */
+:root {
+  --noche: #0d1330;
+  --noche-2: #1a2150;
+  --malva: #4b3f78;
+  --alba: #f6c7b3;
+  --cielo: #f3f6fd;
+  --lampara: #ffc057;
+  --anil: #1c2464;
+  --anil-suave: #4a5080;
+  --titulos: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --cuerpo: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --borde-pagina: clamp(1.15rem, 5vw, 4.5rem);
+}
+html { scroll-padding-top: 5rem; }
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--noche);
+  color: #fff;
+  font-family: var(--cuerpo);
+}
+.barra__fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  padding: 0 var(--borde-pagina);
+}
+.barra__marca {
+  font-family: var(--titulos);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-decoration: none;
+  padding: 0.6rem 0;
+}
+.barra a:hover { color: var(--lampara); }
+.barra :focus-visible { outline-color: var(--lampara); }
+.barra__boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0 0.2rem 0 0.8rem;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: 600 1rem var(--cuerpo);
+  cursor: pointer;
+}
+.barra__menu { display: none; }
+.barra--abierta .barra__menu {
+  display: block;
+  position: absolute;
+  inset: 100% 0 auto;
+  background: var(--noche);
+  padding: 0.25rem var(--borde-pagina) 1.1rem;
+  box-shadow: 0 24px 40px rgb(5 8 25 / 0.45);
+}
+.barra__menu ul { list-style: none; margin: 0; padding: 0; }
+.barra--abierta ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.2rem; }
+.barra__menu a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  color: #dfe3fa;
+  text-decoration: none;
+  font-weight: 550;
+  font-size: 1.08rem;
+}
+.barra__menu a[aria-current] { color: var(--lampara); font-weight: 700; }
+.barra__menu a[aria-current]::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.55rem;
+  border-radius: 50%;
+  background: var(--lampara);
+}
+@media (min-width: 900px) {
+  .barra__boton { display: none; }
+  .barra__menu, .barra--abierta .barra__menu { display: block; position: static; padding: 0; background: none; box-shadow: none; }
+  .barra__menu ul, .barra--abierta ul { display: flex; gap: 1.9rem; }
+  .barra__menu a { font-size: 1rem; }
+}
+.base {
+  background: var(--noche);
+  color: #c9cfee;
+  font-family: var(--cuerpo);
+  font-size: 1rem;
+  padding: 3rem var(--borde-pagina) 1.4rem;
+}
+.base__fila { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; }
+.base__marca { grid-column: 1 / -1; max-width: 26rem; }
+.base__marca p:first-child { font: 700 1.5rem/1.1 var(--titulos); letter-spacing: -0.02em; color: #fff; margin-bottom: 0.6rem; }
+.base h2 { font: 700 1rem var(--cuerpo); color: #fff; margin: 0 0 0.3rem; }
+.base ul { list-style: none; margin: 0; padding: 0; }
+.base a { display: inline-flex; align-items: center; min-height: 40px; color: #c9cfee; text-decoration: none; }
+.base a:hover { color: #fff; text-decoration: underline; }
+.base__copia { margin: 2rem 0 0; font-size: 0.9rem; }
+@media (min-width: 800px) {
+  .base__fila { grid-template-columns: 2fr 1fr 1fr; }
+  .base__marca { grid-column: auto; }
+}

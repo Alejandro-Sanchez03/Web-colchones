@@ -190,7 +190,7 @@ const CASOS = [
   {
     nombre: 'Calor al dormir: el látex sale por delante de la espuma',
     valores: { calor: 'si' },
-    esperar: { colchon: 'Recomendado: Látex.', mensaje: 'No tenemos colchones comprobados de tipo látex' },
+    esperar: { colchon: 'Recomendado: Látex.', mensaje: 'No tenemos colchones de tipo látex en 150×190 cm' },
   },
   {
     nombre: 'Acceso estrecho con un hueco menor que la cama',
@@ -340,20 +340,26 @@ async function pruebaComparador(browser, base) {
   await ctx.close();
 }
 
-// 6. Vídeo de portada, animación de canapés y movimiento reducido.
+// 6. Portada, menú, animación de canapés y movimiento reducido.
 async function pruebaMedios(browser, base) {
   const ctx = await browser.newContext({ viewport: { width: 1366, height: 900 } });
   const page = await ctx.newPage();
   await page.goto(`${base}/`, { waitUntil: 'load' });
-  const video = page.locator('.video-fondo video');
-  registrar('portada: vídeo silenciado y en bucle', (await video.evaluate((v) => v.muted && v.loop)) === true);
-  await page.waitForTimeout(800);
-  registrar('portada: el vídeo se reproduce solo', (await video.evaluate((v) => v.currentTime)) > 0);
-  await page.getByRole('button', { name: 'Pausar vídeo' }).click();
-  registrar('portada: el botón pausa el vídeo', (await video.evaluate((v) => v.paused)) === true);
-  await page.getByRole('button', { name: 'Reanudar vídeo' }).click();
-  await page.waitForTimeout(300);
-  registrar('portada: el botón reanuda el vídeo', (await video.evaluate((v) => v.paused)) === false);
+  await page.getByRole('button', { name: '180×200' }).click();
+  const dato = await page.locator('.mide__dato').textContent();
+  registrar('portada: el dibujo calcula el espacio libre', dato.includes('120 cm') && dato.includes('100 cm'), dato);
+  registrar('portada: tres colchones con botón a la tienda', (await page.getByRole('link', { name: /^Ver precio en / }).count()) === 3);
+  registrar('portada: sin textos sobre el estado interno', !/vista previa|en preparación|error 403/i.test(await page.locator('body').textContent()));
+  await page.goto(`${base}/colchones/emma-original/`, { waitUntil: 'load' });
+  registrar('menú: una ficha marca su apartado', (await page.locator('#menu a[aria-current]').textContent()) === 'Colchones');
+  const movil = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await movil.goto(`${base}/`, { waitUntil: 'load' });
+  registrar('menú móvil: empieza cerrado', !(await movil.locator('#menu').isVisible()));
+  await movil.getByRole('button', { name: 'Menú' }).click();
+  registrar('menú móvil: se abre con seis apartados', (await movil.locator('#menu a:visible').count()) === 6);
+  await movil.keyboard.press('Escape');
+  registrar('menú móvil: se cierra con Escape', !(await movil.locator('#menu').isVisible()));
+  await movil.close();
   await page.goto(`${base}/canapes/flex-apertura-lateral/`, { waitUntil: 'load' });
   const figura = page.locator('figure[data-animar]');
   await figura.scrollIntoViewIfNeeded();

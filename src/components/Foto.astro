@@ -1,0 +1,21 @@
+---
+// Foto optimizada. Los datos (autor, licencia y texto alternativo) están en src/datos/fotos.json.
+import fotos from '../datos/fotos.json';
+interface Props { id: string; sizes?: string; prioridad?: boolean; class?: string; decorativa?: boolean }
+const { id, sizes = '100vw', prioridad = false, class: clase, decorativa = false } = Astro.props;
+const f = fotos.find((x) => x.id === id);
+if (!f) throw new Error(`Falta la foto «${id}» en src/datos/fotos.json`);
+const srcset = f.anchos.map((a) => `/fotos/${id}-${a}.webp ${a}w`).join(', ');
+---
+<img
+  class={clase}
+  src={`/fotos/${id}-${f.anchos[Math.min(1, f.anchos.length - 1)]}.webp`}
+  srcset={srcset}
+  sizes={sizes}
+  width={f.ancho}
+  height={f.alto}
+  alt={decorativa ? '' : f.alt}
+  loading={prioridad ? 'eager' : 'lazy'}
+  fetchpriority={prioridad ? 'high' : undefined}
+  decoding="async"
+/>

@@ -1,25 +1,23 @@
 ---
 import sitio from '../datos/sitio.json';
 const anio = new Date().getFullYear();
+const grupos = [
+  { titulo: 'La web', enlaces: [['/como-elegimos/', 'Cómo elegimos'], ['/sobre-la-web/', 'Sobre la web'], ['/preguntas-frecuentes/', 'Preguntas frecuentes'], ['/contacto/', 'Contacto']] },
+  { titulo: 'Legal', enlaces: [['/aviso-legal/', 'Aviso legal'], ['/privacidad/', 'Privacidad'], ['/cookies/', 'Cookies'], ['/aviso-afiliados/', 'Aviso de afiliados'], ['/creditos-fotos/', 'Créditos de las fotos']] },
+];
 ---
-<footer class="pie">
-  <div class="contenedor pie__grid">
-    <div>
-      <p class="pie__marca">{sitio.nombre}</p>
-      <p>Orientación para elegir colchón y canapé a la vez. No es consejo médico. Los precios cambian: confírmalos siempre en la tienda.</p>
+<footer class="base">
+  <div class="base__fila">
+    <div class="base__marca">
+      <p>{sitio.nombre}</p>
+      <p>Orientación para elegir colchón y canapé. No es consejo médico. Confirma siempre el precio en la tienda.</p>
     </div>
-    <nav aria-label="Ayuda y legal">
-      <ul>
-        <li><a href="/como-elegimos/">Cómo elegimos</a></li>
-        <li><a href="/sobre-la-web/">Sobre la web</a></li>
-        <li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li>
-        <li><a href="/contacto/">Contacto</a></li>
-        <li><a href="/aviso-legal/">Aviso legal</a></li>
-        <li><a href="/privacidad/">Privacidad</a></li>
-        <li><a href="/cookies/">Cookies</a></li>
-        <li><a href="/aviso-afiliados/">Aviso de afiliados</a></li>
-      </ul>
-    </nav>
+    {grupos.map((g) => (
+      <nav aria-label={g.titulo}>
+        <h2>{g.titulo}</h2>
+        <ul>{g.enlaces.map(([href, texto]) => <li><a href={href}>{texto}</a></li>)}</ul>
+      </nav>
+    ))}
   </div>
-  <p class="contenedor pie__copia">© {anio} {sitio.nombre}. Web en preparación.</p>
+  <p class="base__copia">© {anio} {sitio.nombre}</p>
 </footer>

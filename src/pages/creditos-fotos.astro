@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import fotos from '../datos/fotos.json';
+const licencias: Record<string, string> = {
+  CC0: 'https://creativecommons.org/publicdomain/zero/1.0/deed.es',
+  'CC BY 2.0': 'https://creativecommons.org/licenses/by/2.0/deed.es',
+};
+---
+<Base titulo="Créditos de las fotos" descripcion="Autores y licencias de las fotos de ambiente que usa esta web.">
+  <div class="contenedor">
+    <header class="encabezado">
+      <h1>Créditos de las fotos</h1>
+      <p>Son fotos de ambiente con licencia libre. No muestran los productos del catálogo.</p>
+    </header>
+    <ul>
+      {fotos.map((f) => (
+        <li>
+          <a href={f.enlace}>{f.alt}</a> Foto de {f.autor}, <a href={licencias[f.licencia]} rel="license">{f.licencia}</a>. {f.cambios}
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

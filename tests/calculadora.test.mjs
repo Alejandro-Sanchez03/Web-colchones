@@ -9,6 +9,7 @@ import {
   etiquetaFirmeza,
   resumenCompartible,
   codificarCompartir,
+  existeEnMedida,
   decodificarCompartir,
 } from '../src/lib/calculadora.js';
 import { dibujarPlano } from '../src/lib/dibujo.js';
@@ -162,7 +163,7 @@ test('9. Presupuesto muy bajo: avisa de que no hay precios comprobados y muestra
   assert.ok(res.avisos.some((t) => t.includes('Con presupuesto ajustado')));
   const conjuntos = elegirConjuntos(res, productos);
   assert.equal(conjuntos.conjuntos.length, 3);
-  for (const c of conjuntos.conjuntos) assert.ok(c.avisos.includes('Medidas y precio: Consultar en la tienda.'));
+  for (const c of conjuntos.conjuntos) assert.ok(c.avisos.includes('Precio: Consultar en la tienda.'));
 });
 
 test('10. La habitación mide lo mismo que la cama: sin paso y sin apertura', () => {
@@ -188,15 +189,16 @@ test('12. Rechaza datos fuera de rango con mensajes claros', () => {
   assert.ok(res.errores.some((t) => t.includes('peso de la persona 1')));
 });
 
-test('13. Sin colchón de tipo recomendado en el catálogo: usa el tipo alternativo y lo dice', () => {
+test('13. Recomienda muelles y no hay: ofrece híbridos comprobados y explica por qué', () => {
   const res = calcularResultado(
     entrada({ personas: 2, personasDatos: [{ peso: 55, postura: 'lateral' }, { peso: 105, postura: 'boca_arriba' }], guardar: 'ropa' }),
   );
   const conjuntos = elegirConjuntos(res, productos);
   assert.equal(conjuntos.conjuntos.length, 3);
   assert.equal(conjuntos.conjuntos[0].colchon.id, 'pikolin-galeon');
-  assert.match(conjuntos.mensajeColchon, /No tenemos colchones comprobados de tipo muelles\. Mostramos los de tipo híbrido/);
-  assert.equal(conjuntos.conjuntos[0].cama.id, 'flex-apertura-lateral');
+  assert.ok(conjuntos.conjuntos.every((c) => c.colchon.tipo === 'hibrido' && c.colchon.estado === 'verificado_web_oficial'));
+  assert.match(conjuntos.mensajeColchon, /muelles ensacados/);
+  assert.equal(conjuntos.conjuntos[0].cama.id, 'emma-canape-v2');
   assert.match(conjuntos.mensaje, /No tenemos arcones comprobados/);
 });
 
@@ -254,4 +256,43 @@ test('17. Las reglas de firmeza son coherentes (más peso, más firmeza) y las e
   assert.equal(etiquetaFirmeza(5), 'media');
   assert.equal(etiquetaFirmeza(6), 'media-firme');
   assert.equal(etiquetaFirmeza(8), 'firme');
+});
+
+const idsRecomendados = (cambios) => {
+  const c = elegirConjuntos(calcularResultado(entrada(cambios)), productos);
+  return { c, ids: c.colchonesSueltos.map((p) => p.id) };
+};
+
+test('18. Descarta los colchones que no existen en la medida de la cama', () => {
+  // 160×190 solo existe en Pikolin Galeón; 200×200, solo en los dos Emma.
+  assert.deepEqual(idsRecomendados({ camaAncho: 160, camaLargo: 190 }).ids, ['pikolin-galeon']);
+  assert.deepEqual(idsRecomendados({ camaAncho: 200, camaLargo: 200, habitacionAncho: 400 }).ids.sort(), ['emma-original', 'emma-original-elite']);
+});
+
+test('19. Ordena por la firmeza más parecida a la orientativa', () => {
+  const ligera = idsRecomendados({ personasDatos: [{ peso: 50, postura: 'boca_arriba' }] }).ids;
+  assert.equal(ligera[0], 'emma-original'); // orientativa media-blanda
+  const media = idsRecomendados({ personasDatos: [{ peso: 80, postura: 'boca_arriba' }] }).ids;
+  assert.equal(media.at(-1), 'emma-original'); // orientativa media: los dos «media» van delante
+  assert.equal(media.length, 3);
+});
+
+test('20. Una medida que no tiene ningún modelo comprobado: lo dice y no inventa', () => {
+  const { c, ids } = idsRecomendados({ camaAncho: 170, camaLargo: 210 });
+  assert.deepEqual(ids, []);
+  assert.match(c.mensajeColchon, /170×210 cm/);
+});
+
+test('21. Los canapés también se descartan por medida y los comprobados van primero', () => {
+  const con = elegirConjuntos(calcularResultado(entrada({ guardar: 'mucho' })), productos);
+  assert.equal(con.conjuntos[0].cama.id, 'emma-canape-v2');
+  assert.ok(con.conjuntos[0].avisos.some((t) => t.includes('existe en 150×190 cm')));
+  const sin = elegirConjuntos(calcularResultado(entrada({ guardar: 'mucho', camaAncho: 160, camaLargo: 200 })), productos);
+  assert.ok(sin.conjuntos.length > 0 && sin.conjuntos.every((c) => c.cama.id !== 'emma-canape-v2'));
+});
+
+test('22. Un modelo sin medidas conocidas no se da por disponible', () => {
+  assert.equal(existeEnMedida({ medidas: null }, { ancho: 150, largo: 190 }), null);
+  assert.equal(existeEnMedida({ medidas: '90×190, 150×190 cm' }, { ancho: 150, largo: 190 }), true);
+  assert.equal(existeEnMedida({ medidas: '90×190, 150×190 cm' }, { ancho: 150, largo: 200 }), false);
 });

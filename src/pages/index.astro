@@ -1,81 +1,151 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import VideoFondo from '../components/VideoFondo.astro';
+import Foto from '../components/Foto.astro';
+import AvisoAfiliado from '../components/AvisoAfiliado.astro';
 import sitio from '../datos/sitio.json';
+import productos from '../datos/productos.json';
+import afiliados from '../datos/afiliados.json';
+import { enlaceProducto, fichaRuta } from '../lib/productos.js';
+import { PUNTOS_FIRMEZA } from '../lib/calculadora.js';
+import '../styles/portada.css';
+
+const destacados = productos
+  .filter((p) => p.categoria === 'colchon' && p.estado === 'verificado_web_oficial')
+  .map((p) => ({ ...p, enlace: enlaceProducto(p, afiliados.programas), punto: PUNTOS_FIRMEZA[p.firmeza.toLowerCase()] }))
+  .sort((a, b) => a.punto - b.punto);
+const frases = {
+  'emma-original': 'Muelles ensacados con capas de espuma.',
+  'emma-original-elite': 'Capa de gel, espumas y muelles ensacados.',
+  'pikolin-galeon': 'Muelles ensacados con acolchado viscoelástico.',
+};
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime() || b.data.orden - a.data.orden)
+  .slice(0, 3);
+const fotoDe: Record<string, string> = { espalda: 'brazo', 'dormitorio-pequeno': 'cabecero', 'escaleras-ascensor': 'cama-deshecha' };
+const medidas = [[90, 190], [135, 190], [150, 190], [160, 200], [180, 200]];
+const inicial = 2;
 ---
 <Base
   titulo={sitio.nombre}
   descripcion="Calcula si la cama cabe, cuánto paso queda y qué colchón y canapé encajan en tu habitación. Gratis, sin registro y sin guardar tus datos."
 >
-  <div class="contenedor" style="padding-top: 1.2rem">
-    <VideoFondo>
-      <p class="etiqueta">Calculadora gratuita</p>
-      <h1>Colchón y canapé a la vez, con las medidas de tu habitación</h1>
-      <p>
-        Te decimos si la cama cabe, cuánto paso queda, qué firmeza orientativa necesitáis y qué tipo de colchón y de canapé encajan.
-        Todo se calcula en tu navegador.
-      </p>
-      <div class="hero-acciones">
-        <a class="boton boton--claro" href="/calculadora/">Abrir la calculadora</a>
-        <a class="boton boton--contorno-claro" href="/colchones/">Ver colchones</a>
+  <div class="portada">
+    <section class="noche">
+      <Foto id="noche" prioridad class="noche__foto" />
+      <div class="noche__texto">
+        <h1>El colchón que encaja contigo y con tu habitación</h1>
+        <p>Dinos cuánto mide el dormitorio y cómo duermes. Te diremos qué cama cabe y qué modelos mirar.</p>
+        <a class="luz" href="/calculadora/">Empezar la calculadora</a>
       </div>
-    </VideoFondo>
-  </div>
+    </section>
 
-  <section class="seccion">
-    <div class="contenedor">
-      <h2>Cómo funciona</h2>
-      <ol class="pasos">
-        <li>
-          <h3>Mide la habitación</h3>
-          <p>De pared a pared, y la cama que tienes o que quieres comprar.</p>
-        </li>
-        <li>
-          <h3>Cuéntanos cómo dormís</h3>
-          <p>Número de personas, peso, postura, si alguien pasa calor y qué quieres guardar debajo.</p>
-        </li>
-        <li>
-          <h3>Mira el plano y las opciones</h3>
-          <p>Plano a escala, firmeza orientativa, tipo de colchón y de canapé, y hasta tres conjuntos del catálogo.</p>
-        </li>
+    <section class="mide" data-mide>
+      <div class="mide__texto">
+        <h2>¿Cuánto sitio te deja la cama?</h2>
+        <p>Prueba con un dormitorio de 3 × 3 metros. Elige una medida:</p>
+        <div class="mide__medidas" role="group" aria-label="Medida de la cama en centímetros">
+          {medidas.map(([a, l], i) => (
+            <button type="button" aria-pressed={i === inicial ? 'true' : 'false'} data-ancho={a} data-largo={l}>{a}×{l}</button>
+          ))}
+        </div>
+        <p class="mide__dato" aria-live="polite">Quedan <strong data-lado>150 cm</strong> al lado y <strong data-pies>110 cm</strong> a los pies.</p>
+      </div>
+      <div class="cuarto" aria-hidden="true">
+        <div class="cuarto__cama" data-cama style="width:50%;height:63.33%">
+          <i></i><span data-rotulo>150×190</span>
+        </div>
+        <span class="cuarto__cota">300 cm</span>
+      </div>
+      <div class="mide__mas">
+        <p>La calculadora hace lo mismo con tu habitación. Además tiene en cuenta el peso, la postura, el calor y lo que quieres guardar, y te propone modelos que existen en esa medida.</p>
+        <a class="luz" href="/calculadora/">Calcular con mis medidas</a>
+      </div>
+    </section>
+
+    <section class="accesos" aria-labelledby="t-accesos">
+      <h2 id="t-accesos">¿Por dónde empiezas?</h2>
+      <div class="accesos__mosaico">
+        <a class="acceso acceso--colchones" href="/colchones/"><Foto id="almohadas" decorativa sizes="(min-width: 800px) 58vw, 100vw" /><span><strong>Colchones</strong>Compara firmeza, altura y medidas</span></a>
+        <a class="acceso acceso--canapes" href="/canapes/"><Foto id="cama-turquesa" decorativa sizes="(min-width: 800px) 42vw, 100vw" /><span><strong>Canapés</strong>Gana sitio debajo de la cama</span></a>
+        <a class="acceso acceso--comparador" href="/comparador/"><Foto id="dos-camas" decorativa sizes="(min-width: 800px) 42vw, 50vw" /><span><strong>Comparador</strong>Hasta tres, lado a lado</span></a>
+        <a class="acceso acceso--blog" href="/blog/"><Foto id="gato" decorativa sizes="(min-width: 800px) 58vw, 50vw" /><span><strong>Blog</strong>Guías para elegir bien</span></a>
+      </div>
+    </section>
+
+    <section class="modelos" aria-labelledby="t-modelos">
+      <div class="modelos__cabeza">
+        <h2 id="t-modelos">Tres colchones para empezar a comparar</h2>
+        <p>Firmeza, altura y materiales según la web oficial de cada marca, a 29/12/2026.</p>
+      </div>
+      <ol class="modelos__lista">
+        {destacados.map((p) => (
+          <li class="modelo">
+            <div class="modelo__nombre">
+              <h3><a href={fichaRuta(p)}>{p.nombre}</a></h3>
+              <p>{frases[p.id]}</p>
+            </div>
+            <div class="modelo__datos">
+              <div class="firmeza">
+                <p><span>Firmeza</span><strong>{p.firmeza}</strong></p>
+                <div class="firmeza__linea" aria-hidden="true"><i style={`left:${((p.punto - 3) / 4) * 100}%`}></i></div>
+                <p class="firmeza__extremos" aria-hidden="true"><span>Blanda</span><span>Firme</span></p>
+              </div>
+              <p class="modelo__altura"><span>Altura</span><strong>{p.altura}</strong></p>
+            </div>
+            <div class="modelo__accion">
+              <a class="tinta" href={p.enlace.href} rel={p.enlace.afiliado ? 'sponsored' : undefined}>Ver precio en {p.marca}</a>
+              <AvisoAfiliado afiliado={p.enlace.afiliado} />
+            </div>
+          </li>
+        ))}
       </ol>
-      <p class="acciones"><a class="boton" href="/calculadora/">Empezar ahora</a></p>
-    </div>
-  </section>
+      <p class="modelos__todos"><a href="/colchones/">Ver todos los colchones</a></p>
+    </section>
 
-  <section class="seccion seccion--arena">
-    <div class="contenedor">
-      <h2>Explora el catálogo</h2>
-      <p>Colchones y canapés que se venden en España, con su tipo y el enlace a la web oficial de la marca.</p>
-      <div class="rejilla rejilla--tres">
-        <a class="tarjeta" href="/colchones/">
-          <h3>Colchones</h3>
-          <p class="dato">Espuma viscoelástica, muelles, híbridos y látex.</p>
-        </a>
-        <a class="tarjeta" href="/canapes/">
-          <h3>Canapés</h3>
-          <p class="dato">Canapés con apertura, y la apertura confirmada cuando la tenemos.</p>
-        </a>
-        <a class="tarjeta" href="/comparador/">
-          <h3>Comparador</h3>
-          <p class="dato">Hasta tres productos lado a lado, con lo que aún no sabemos marcado como tal.</p>
-        </a>
+    <section class="lecturas" aria-labelledby="t-lecturas">
+      <h2 id="t-lecturas">Antes de comprar, lee esto</h2>
+      <div class="lecturas__lista">
+        {posts.map((e) => (
+          <article class="lectura">
+            <Foto id={fotoDe[e.id] ?? 'cama-deshecha'} decorativa sizes="(min-width: 800px) 50vw, 100vw" />
+            <div>
+              <h3><a href={`/blog/${e.id}/`}>{e.data.titulo}</a></h3>
+              <p>{e.data.descripcion}</p>
+            </div>
+          </article>
+        ))}
       </div>
-    </div>
-  </section>
+      <p><a href="/blog/">Ver todos los artículos</a></p>
+    </section>
 
-  <section class="seccion">
-    <div class="contenedor">
-      <div class="aviso">
-        <p><strong>Estado de la web:</strong> esta es una vista previa. Cuatro modelos tienen datos tomados de la web oficial de su marca. Los de Flex siguen pendientes porque su web no nos dejó consultarla. Lo que no sabemos aparece como «Consultar en la tienda».</p>
+    <section class="manana">
+      <Foto id="manana" decorativa class="manana__foto" />
+      <div class="manana__texto">
+        <h2>Buenos días. ¿Medimos tu habitación?</h2>
+        <p>Es gratis, sin registro, y tus datos no salen de tu dispositivo.</p>
+        <a class="tinta" href="/calculadora/">Abrir la calculadora</a>
       </div>
-      <h2>Lo que no hacemos</h2>
-      <ul>
-        <li>No inventamos precios, medidas, opiniones, notas ni descuentos.</li>
-        <li>No decimos que hemos probado productos que no hemos probado.</li>
-        <li>No damos consejos médicos. Si tienes dolor, consulta a tu médico o fisioterapeuta.</li>
-      </ul>
-      <p><a href="/como-elegimos/">Cómo elegimos los productos y las reglas</a></p>
-    </div>
-  </section>
+    </section>
+  </div>
 </Base>
+
+<script>
+  const caja = document.querySelector('[data-mide]');
+  if (caja) {
+    const q = (s: string) => caja.querySelector(s) as HTMLElement;
+    const botones = [...caja.querySelectorAll<HTMLButtonElement>('[data-ancho]')];
+    botones.forEach((b) =>
+      b.addEventListener('click', () => {
+        const a = Number(b.dataset.ancho);
+        const l = Number(b.dataset.largo);
+        botones.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        q('[data-cama]').style.width = `${a / 3}%`;
+        q('[data-cama]').style.height = `${l / 3}%`;
+        q('[data-rotulo]').textContent = `${a}×${l}`;
+        q('[data-lado]').textContent = `${300 - a} cm`;
+        q('[data-pies]').textContent = `${300 - l} cm`;
+      }),
+    );
+  }
+</script>

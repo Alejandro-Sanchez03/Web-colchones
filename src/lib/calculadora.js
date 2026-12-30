@@ -279,6 +279,7 @@ export function calcularResultado(entrada) {
   return {
     ok: true,
     cabe: true,
+    cama: { ancho: entrada.camaAncho, largo: entrada.camaLargo },
     orientacion,
     paso,
     pie,
@@ -298,6 +299,30 @@ function puntuarApertura(producto, res) {
 
 const ETIQUETA_TIPO_CANAPE = { abatible: 'abatible', arcon: 'arcón con cajones', somier: 'somier' };
 
+// Punto de la escala orientativa (1 a 10) que corresponde a cada etiqueta de firmeza de las marcas.
+export const PUNTOS_FIRMEZA = { blanda: 3, 'media-blanda': 4, media: 5, 'media-firme': 6, firme: 7 };
+
+// true: la ficha oficial incluye esa medida. false: no la incluye. null: no sabemos sus medidas.
+export function existeEnMedida(producto, cama) {
+  if (!producto.medidas) return null;
+  return producto.medidas.replace(/\s*cm$/, '').split(/,\s*/).includes(`${cama.ancho}×${cama.largo}`);
+}
+
+export function distanciaFirmeza(producto, objetivo) {
+  const puntos = PUNTOS_FIRMEZA[(producto.firmeza || '').toLowerCase()];
+  return puntos === undefined ? Infinity : Math.abs(puntos - objetivo);
+}
+
+const comprobado = (p) => p.estado === 'verificado_web_oficial';
+
+// Quita los que no existen en la medida. Primero los comprobados; dentro de ellos, la firmeza más parecida.
+export function ordenarColchones(lista, res) {
+  const d = new Map(lista.map((p) => [p, distanciaFirmeza(p, res.firmeza.valor)]));
+  return lista
+    .filter((p) => existeEnMedida(p, res.cama) !== false)
+    .sort((x, y) => comprobado(y) - comprobado(x) || (d.get(x) === d.get(y) ? 0 : d.get(x) - d.get(y)));
+}
+
 // Conjuntos: un colchón del catálogo con un canapé del catálogo. Solo usa tipos ya comprobados en las fichas.
 export function elegirConjuntos(res, productos) {
   const vacio = { conjuntos: [], colchonesSueltos: [], mensaje: null, mensajeColchon: null };
@@ -306,13 +331,23 @@ export function elegirConjuntos(res, productos) {
   const colchones = productos.filter((p) => p.categoria === 'colchon' && p.tipo);
   const canapes = productos.filter((p) => p.categoria === 'canape' && p.tipo);
 
-  let cols = colchones.filter((p) => p.tipo === res.colchon.principal);
+  const { principal, alternativa } = res.colchon;
+  const medida = `${res.cama.ancho}×${res.cama.largo} cm`;
+  const nombreTipo = (tipo) => ETIQUETA_TIPO_COLCHON[tipo].toLowerCase();
+  const deTipo = (tipo) => ordenarColchones(colchones.filter((p) => p.tipo === tipo), res);
+  let cols = deTipo(principal);
   let mensajeColchon = null;
+  if (!cols.length && principal === 'muelles') {
+    cols = deTipo('hibrido').filter(comprobado);
+    if (cols.length) {
+      mensajeColchon = 'No tenemos colchones comprobados que sean solo de muelles. Te mostramos híbridos comprobados: llevan una capa de muelles ensacados y, encima, capas de espuma o gel.';
+    }
+  }
   if (!cols.length) {
-    cols = colchones.filter((p) => p.tipo === res.colchon.alternativa);
+    cols = deTipo(alternativa);
     mensajeColchon = cols.length
-      ? `No tenemos colchones comprobados de tipo ${ETIQUETA_TIPO_COLCHON[res.colchon.principal].toLowerCase()}. Mostramos los de tipo ${ETIQUETA_TIPO_COLCHON[res.colchon.alternativa].toLowerCase()}.`
-      : `No tenemos colchones comprobados de tipo ${ETIQUETA_TIPO_COLCHON[res.colchon.principal].toLowerCase()} ni de otro tipo que encaje.`;
+      ? `No tenemos colchones de tipo ${nombreTipo(principal)} en ${medida}. Mostramos los de tipo ${nombreTipo(alternativa)}.`
+      : `No tenemos colchones de tipo ${nombreTipo(principal)} ni ${nombreTipo(alternativa)} en ${medida}. Prueba con otra medida de cama.`;
   }
 
   let camas = [];
@@ -329,7 +364,12 @@ export function elegirConjuntos(res, productos) {
     }
     if (!camas.length) mensaje = `No tenemos canapés comprobados de tipo ${ETIQUETA_TIPO_CANAPE[res.canape.tipo]}.`;
   }
-  camas = [...camas].sort((x, y) => puntuarApertura(y, res) - puntuarApertura(x, res));
+  if (camas.length) {
+    camas = camas
+      .filter((p) => existeEnMedida(p, res.cama) !== false)
+      .sort((x, y) => comprobado(y) - comprobado(x) || puntuarApertura(y, res) - puntuarApertura(x, res));
+    if (!camas.length) mensaje = `No tenemos canapés en ${medida}.`;
+  }
 
   const pares = [];
   const total = Math.min(3, Math.max(cols.length, camas.length));
@@ -348,7 +388,12 @@ export function elegirConjuntos(res, productos) {
     else if (res.canape.apertura && cama.apertura === res.canape.apertura) textoApertura = `Apertura ${cama.apertura}: la que mejor cabe en tu habitación.`;
     else textoApertura = `Apertura ${cama.apertura}: no es la que mejor cabe. Revisa el espacio antes de decidir.`;
     razones.push(`Canapé: ${ETIQUETA_TIPO_CANAPE[cama.tipo]}. ${textoApertura}`);
-    return { id, colchon, cama, razones, avisos: ['Medidas y precio: Consultar en la tienda.'] };
+    if (colchon.firmeza) razones.push(`Firmeza ${colchon.firmeza.toLowerCase()} según la marca. La orientativa para ti es ${res.firmeza.etiqueta}.`);
+    const avisos = [colchon, cama].map((p) =>
+      existeEnMedida(p, res.cama) ? `${p.nombre}: existe en ${medida} según la web oficial.` : `${p.nombre}: confirma en la tienda que existe en ${medida}.`,
+    );
+    avisos.push('Precio: Consultar en la tienda.');
+    return { id, colchon, cama, razones, avisos };
   });
 
   return {

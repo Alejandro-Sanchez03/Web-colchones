@@ -98,4 +98,20 @@ Enlaces oficiales usados:
 - Vídeo de portada (`public/media/hero.mp4` y `hero.webm`) y su imagen de reserva (`hero-poster.jpg`): creados para esta web con un script propio. Sin música, sin personas y sin material de terceros.
 - Imagen para compartir (`public/og/default.png`): diseño propio con el nombre provisional.
 - Ilustraciones de colchones y canapés: dibujos propios. No representan modelos concretos ni se presentan como el producto.
-- No hay fotos de marcas ni de terceros. No hay vídeos de YouTube ni iframes externos.
+- No hay fotos de marcas. No hay vídeos de YouTube ni iframes externos.
+
+## Fotos de ambiente
+
+Todas permiten uso comercial. Se descargaron de Wikimedia Commons el 30/12/2026, porque las páginas de Unsplash y Pexels bloquean las consultas automáticas. Las que tienen licencia CC0 salieron de Unsplash. Ninguna muestra un producto del catálogo. Los autores se citan también en la página «Créditos de las fotos» de la web.
+
+| Archivo | Autor | Licencia | Enlace | Cambios |
+|---|---|---|---|---|
+| `noche` | Viktoria Hall-Waldhauser | CC0 | https://commons.wikimedia.org/wiki/File:Bedroom_window_(Unsplash).jpg | Recortada y comprimida. Virada a tonos azules para simular la noche. |
+| `almohadas` | Shixart1985 | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Modern_bedroom_design_featuring_colorful_headboard_and_plush_pillows_in_a_contemporary_setting.jpg | Recortada y comprimida. |
+| `cama-turquesa` | Shixart1985 | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Cozy_bedroom_with_a_large_bed_and_simple_decor_in_a_modern_home.jpg | Recortada y comprimida. |
+| `dos-camas` | Shixart1985 | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Modern_double_bed_in_a_decorated_hotel_room.jpg | Recortada y comprimida. |
+| `gato` | Linh Nguyen | CC0 | https://commons.wikimedia.org/wiki/File:Catnap_(Unsplash).jpg | Recortada y comprimida. |
+| `brazo` | Elizabeth Lies | CC0 | https://commons.wikimedia.org/wiki/File:Stockholm,_Sweden_(Unsplash_PIQCA1ReSgU).jpg | Recortada y comprimida. |
+| `cabecero` | Shixart1985 | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Modern_bedroom_design_with_wooden_mountain_headboard_in_cozy_space.jpg | Recortada y comprimida. |
+| `cama-deshecha` | Bekah Russom | CC0 | https://commons.wikimedia.org/wiki/File:Bekah_Russom_2017-04-02_(Unsplash).jpg | Recortada y comprimida. |
+| `manana` | Shixart1985 | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Cozy_bedroom_with_two_beds_window_and_wall_art_in_a_simple_setting.jpg | Recortada y comprimida. |
