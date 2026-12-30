@@ -1,0 +1,15 @@
+---
+// Un artículo dentro de una lista.
+import Foto from './Foto.astro';
+import { minutosLectura } from '../lib/blog.js';
+interface Props { entrada: any; sizes?: string }
+const { entrada: e, sizes = '(min-width: 800px) 45vw, 90vw' } = Astro.props;
+---
+<article class="nota">
+  <Foto id={e.data.foto} decorativa sizes={sizes} />
+  <div>
+    <h3><a href={`/blog/${e.id}/`}>{e.data.titulo}</a></h3>
+    <p class="resumen">{e.data.descripcion}</p>
+    <p>{minutosLectura(e.body)} min de lectura</p>
+  </div>
+</article>

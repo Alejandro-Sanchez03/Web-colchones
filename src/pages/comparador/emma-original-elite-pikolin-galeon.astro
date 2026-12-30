@@ -1,0 +1,81 @@
+---
+import '../../styles/catalogo.css';
+import Base from '../../layouts/Base.astro';
+import Cabezal from '../../components/Cabezal.astro';
+import BotonTienda from '../../components/BotonTienda.astro';
+import productos from '../../datos/productos.json';
+import { fichaRuta, fechaEspanola } from '../../lib/productos.js';
+
+const tres: any[] = ['emma-original', 'emma-original-elite', 'pikolin-galeon'].map((id) => productos.find((p) => p.id === id));
+const NO = 'No consta';
+const lista = (p: any) => (p.medidas as string).replace(/ cm$/, '').split(', ');
+const orden = (m: string) => { const [a, b] = m.split('×').map(Number); return a * 1000 + b; };
+const medidas = [...new Set(tres.flatMap(lista))].sort((a, b) => orden(a) - orden(b));
+const filas: [string, (p: any) => string, boolean?][] = [
+  ['Firmeza, según la marca', (p) => p.firmeza ?? NO, true],
+  ['Altura', (p) => p.altura ?? NO, true],
+  ['Medidas disponibles', (p) => `${lista(p).length}`, true],
+  ['Prueba en casa', (p) => p.condiciones.prueba, true],
+  ['Garantía de la marca', (p) => p.condiciones.garantia, true],
+  ['Envío', (p) => p.condiciones.envio],
+  ['Devolución', (p) => p.condiciones.devolucion],
+  ['Por dentro', (p) => p.resumen],
+];
+const fecha = fechaEspanola(tres[0].condiciones.fecha);
+---
+<Base
+  titulo="Emma Original, Elite+ o Pikolin Galeón"
+  descripcion="Comparativa de Emma Original, Emma Original Elite+ y Pikolin Galeón: firmeza, altura, medidas, prueba, garantía y envío según las webs oficiales."
+>
+  <Cabezal tono="alba" titulo="Emma Original, Elite+ o Pikolin Galeón" ruta={[['/comparador/', 'Comparador']]}>
+    <Fragment slot="miga">Comparativa</Fragment>
+    <p>Los tres llevan muelles ensacados y espuma. Cambian la firmeza, la altura y, sobre todo, lo que pasa si no te convence.</p>
+  </Cabezal>
+  <div class="zona" style="padding-top:1.5rem">
+    <table class="duelo">
+      <thead>
+        <tr><th scope="col"><span class="visually-hidden">Dato</span></th>{tres.map((p) => <th scope="col"><a href={fichaRuta(p)}>{p.nombre.replace(' Seaqual', '')}</a></th>)}</tr>
+      </thead>
+      <tbody>
+        {filas.map(([titulo, valor, grande]) => (
+          <tr>
+            <th scope="row">{titulo}</th>
+            {tres.map((p) => { const v = valor(p); return <td class:list={[{ grande, no: v === NO }]}>{v}</td>; })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="dato" style="margin:1.4rem 0 2rem">Datos de las webs de Emma y Pikolin, consultadas el {fecha}. «{NO}» quiere decir que no lo encontramos en la ficha ni en las páginas de garantía y envíos. Confirma las condiciones antes de pagar.</p>
+    <div class="botonera">
+      {tres.map((p) => <div><h2 style="font-size:1.3rem;margin:.6rem 0">{p.nombre}</h2><BotonTienda producto={p} conNombre /></div>)}
+    </div>
+  </div>
+
+  <section class="zona">
+    <h2>En qué fijarte</h2>
+    <div class="texto">
+      <h3>Si quieres probarlo en casa</h3>
+      <p>Emma da 100 noches para sus dos modelos, con recogida gratuita. En Pikolin no vimos noches de prueba, pero sí 30 días naturales para devolverlo. Pikolin puede cobrar 10 € por acondicionar el colchón.</p>
+      <h3>Si la cama es alta o baja</h3>
+      <p>Hay 3 cm entre el más bajo, de 25 cm, y el más alto, de 28 cm. Súmalos a la altura de tu canapé o somier y piensa si te sentarás con comodidad.</p>
+      <h3>Si buscas un tacto más mullido</h3>
+      <p>La ficha de Emma llama «media-blanda» a la firmeza del Original, y «media» a la del Elite+. En su guía general, en cambio, dice que el Original es «media». Los nombres de firmeza de dos marcas distintas no se pueden comparar directamente.</p>
+      <h3>Si tu cama tiene una medida poco común</h3>
+      <p>El Galeón es el que más medidas ofrece. Mira la tabla: el Elite+, por ejemplo, no aparece en 140 cm de ancho.</p>
+    </div>
+  </section>
+
+  <section class="zona" style="padding-top:0">
+    <h2 style="margin-top:0">Qué medidas tiene cada uno</h2>
+    <table class="tallas">
+      <thead><tr><th scope="col">Medida (cm)</th>{tres.map((p) => <th scope="col">{p.nombre.replace('Emma ', '').replace('Pikolin ', '').replace(' Seaqual', '')}</th>)}</tr></thead>
+      <tbody>
+        {medidas.map((m) => (
+          <tr><th scope="row">{m}</th>{tres.map((p) => { const si = lista(p).includes(m); return <td><i class={si ? '' : 'vacia'} aria-hidden="true" /><span class="visually-hidden">{si ? 'Sí' : 'No aparece'}</span></td>; })}</tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="dato" style="margin-top:1rem">Fuentes: fichas oficiales de <a href={tres[0].fuenteOficial}>Emma Original</a>, <a href={tres[1].fuenteOficial}>Emma Original Elite+</a> y <a href={tres[2].fuenteOficial}>Pikolin Galeón</a>, <a href="https://www.emma-colchon.es/100-noches-prueba/">prueba de Emma</a> y <a href="https://www.pikolin.com/es/politica-envios">envíos y devoluciones de Pikolin</a>.</p>
+    <p class="acciones"><a class="tinta" href="/calculadora/">Ver qué medida cabe en mi habitación</a></p>
+  </section>
+</Base>

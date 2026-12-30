@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   calcularResultado,
+  puntuarColchon,
   elegirConjuntos,
   firmezaBasePorPeso,
   etiquetaFirmeza,
@@ -13,6 +14,7 @@ import {
   decodificarCompartir,
 } from '../src/lib/calculadora.js';
 import { dibujarPlano } from '../src/lib/dibujo.js';
+import { minutosLectura, relacionados } from '../src/lib/blog.js';
 
 const productos = JSON.parse(readFileSync(new URL('../src/datos/productos.json', import.meta.url), 'utf8'));
 
@@ -80,7 +82,7 @@ test('4. La cama no cabe ni girada', () => {
   assert.match(res.mensaje, /no cabe/);
 });
 
-test('5. Dos personas con pesos y posturas muy distintas: aconseja muelles ensacados', () => {
+test('5. Dos personas con pesos y posturas muy distintas: híbrido de muelles ensacados', () => {
   const res = calcularResultado(
     entrada({
       habitacionLargo: 300,
@@ -96,7 +98,7 @@ test('5. Dos personas con pesos y posturas muy distintas: aconseja muelles ensac
   );
   assert.equal(res.firmeza.aconsejaMuelles, true);
   assert.ok(res.firmeza.diferencia >= 2);
-  assert.equal(res.colchon.principal, 'muelles');
+  assert.equal(res.colchon.principal, 'hibrido');
   assert.equal(res.canape.tipo, 'arcon');
   assert.equal(res.canape.apertura, 'lateral');
 });
@@ -112,7 +114,7 @@ test('6. Acceso estrecho y hueco menor que la cama: colchón enrollable y canap�
   assert.ok(res.avisos.some((t) => t.includes('pide el canapé en piezas o desmontable')));
 });
 
-test('7. Calor, dos personas y mucho almacenaje: muelles con apertura lateral', () => {
+test('7. Calor, dos personas y mucho almacenaje: híbrido con apertura lateral', () => {
   const res = calcularResultado(
     entrada({
       habitacionLargo: 300,
@@ -131,8 +133,8 @@ test('7. Calor, dos personas y mucho almacenaje: muelles con apertura lateral', 
   );
   assert.equal(res.orientacion, 'a_lo_largo');
   assert.equal(res.paso, 170);
-  assert.equal(res.colchon.principal, 'muelles');
-  assert.equal(res.colchon.alternativa, 'hibrido');
+  assert.equal(res.colchon.principal, 'hibrido');
+  assert.equal(res.colchon.alternativa, 'muelles');
   assert.equal(res.canape.tipo, 'abatible');
   assert.equal(res.canape.apertura, 'lateral');
 });
@@ -193,6 +195,7 @@ test('13. Recomienda muelles y no hay: ofrece híbridos comprobados y explica po
   const res = calcularResultado(
     entrada({ personas: 2, personasDatos: [{ peso: 55, postura: 'lateral' }, { peso: 105, postura: 'boca_arriba' }], guardar: 'ropa' }),
   );
+  res.colchon.principal = 'muelles';
   const conjuntos = elegirConjuntos(res, productos);
   assert.equal(conjuntos.conjuntos.length, 3);
   assert.equal(conjuntos.conjuntos[0].colchon.id, 'pikolin-galeon');
@@ -295,4 +298,25 @@ test('22. Un modelo sin medidas conocidas no se da por disponible', () => {
   assert.equal(existeEnMedida({ medidas: null }, { ancho: 150, largo: 190 }), null);
   assert.equal(existeEnMedida({ medidas: '90×190, 150×190 cm' }, { ancho: 150, largo: 190 }), true);
   assert.equal(existeEnMedida({ medidas: '90×190, 150×190 cm' }, { ancho: 150, largo: 200 }), false);
+});
+
+test('23. Dos personas: la espuma es la que más suma, como dice Sleep Foundation', () => {
+  const p = puntuarColchon({ personas: 2, calor: false, pesoMaximo: 70, acceso: 'normal', diferenciaFuerte: false }).puntos;
+  assert.ok(p.viscoelastica > p.hibrido && p.hibrido > p.muelles && p.muelles > p.latex);
+});
+
+test('24. Los productos con datos de la marca llevan sus condiciones con fecha y sin textos internos', () => {
+  for (const p of productos) {
+    assert.doesNotMatch(JSON.stringify(p), /error 403|nuestro entorno/i, p.id);
+    if (p.estado === 'verificado_web_oficial') assert.match(p.condiciones.fecha, /^\d{4}-\d{2}-\d{2}$/, p.id);
+    else assert.equal(p.condiciones, undefined, p.id);
+  }
+});
+
+test('25. Blog: tiempo de lectura y relacionados', () => {
+  assert.equal(minutosLectura('palabra '.repeat(200)), 1);
+  assert.equal(minutosLectura('palabra '.repeat(201)), 2);
+  const e = (id, categoria, orden) => ({ id, data: { categoria, orden } });
+  const a = e('a', 'Medidas', 1);
+  assert.deepEqual(relacionados(a, [a, e('b', 'Canapés', 2), e('c', 'Medidas', 9), e('d', 'Canapés', 3)]).map((x) => x.id), ['c', 'b', 'd']);
 });

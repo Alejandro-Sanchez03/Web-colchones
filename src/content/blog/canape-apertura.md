@@ -1,31 +1,56 @@
 ---
-titulo: "Antes de comprar un canapé con apertura: mide el espacio que necesita"
-descripcion: "Cómo medir el espacio que necesita un canapé para abrirse, el criterio de 60 cm de esta web y los errores más habituales al planificarlo."
+titulo: "Apertura lateral o frontal: por dónde debe abrirse tu canapé"
+descripcion: "Mira dónde está la pared, dónde está la mesilla y por dónde llegas tú. La respuesta suele salir sola."
 fecha: 2026-12-28
-orden: 8
+actualizado: 2026-12-30
+orden: 13
+categoria: "Canapés"
+foto: "mantas"
+enlace:
+  frase: "Mira qué lado de tu cama queda más libre."
+  texto: "Ver el plano"
+  url: "/calculadora/"
 fuentes:
+  - texto: "¡Hola!: ideas de almacenaje para dormitorios pequeños"
+    url: "https://www.hola.com/decoracion/20260226885983/laura-martinez-interiorista-ideas-almacenaje-dormitorios-pequenos/"
+  - texto: "Emma: canapé abatible V2"
+    url: "https://www.emma-colchon.es/camas/canape-abatible-emma-v2/"
   - texto: "Cedreo: errores al diseñar un dormitorio"
     url: "https://cedreo.com/es/blog/errores-al-disenar-un-dormitorio/"
-  - texto: "El Español: guía para comprar un canapé"
-    url: "https://www.elespanol.com/imprescindibles/20260616/guia-comprar-canape-perfecto-capacidad-materiales-consejos-elegir/1003744287486_0.html"
 ---
 
-Un canapé con apertura es cómodo solo si tiene sitio para abrirse. Mide antes de elegir.
+Un canapé abatible se abre levantando la tapa, con el colchón encima. La pregunta es desde qué lado tiras.
 
-## Mide el espacio de apertura
+## Apertura frontal
 
-Un canapé abatible se abre por un lado o por los pies. Si la cama está pegada a la pared, el espacio útil es el que queda libre al otro lado o a los pies, y el que ocupa la tapa al abrirse.
+La tapa se levanta desde los pies y las bisagras quedan en la zona del cabecero.
 
-## El criterio de 60 cm
+- **Va bien si** tienes sitio a los pies y la cama está entre dos mesillas.
+- **Va mal si** a los pies hay un armario, una cómoda o la pared.
 
-Como criterio propio, esta web considera que hacen falta al menos 60 cm libres por el lado o por los pies por donde se abre. Cada modelo tiene su distancia exacta, así que confírmala en la ficha del fabricante antes de comprar.
+## Apertura lateral
 
-## Errores habituales
+La tapa se levanta desde un costado.
 
-- Olvidar la mesita o el armario que queda justo al lado de la apertura.
-- Medir solo la cama y no el espacio que necesita la tapa.
-- Suponer que la apertura frontal cabe porque hay sitio de sobra a un lado.
+- **Va bien si** la cama está arrimada a una pared por el otro lado, o si la habitación es estrecha y larga.
+- **Va mal si** la mesilla está en ese costado y no quieres apartarla cada vez.
 
-## Qué hacer si no hay espacio
+Antes de pedirla, pregunta si puedes elegir el lado. Si el canapé llega con la apertura contra la pared, no hay arreglo.
 
-Valora un arcón con cajones, una base fija o recolocar la cama. La [calculadora](/calculadora/) te dice qué opción encaja mejor según tu habitación y lo que quieras guardar.
+## Cuánto sitio necesitas
+
+La tapa sube hacia arriba, así que el mueble no necesita suelo libre como un cajón. Quien lo necesita eres tú, para ponerte delante, tirar y agacharte a buscar algo.
+
+En la calculadora contamos con **60 cm**. Es un criterio propio, no una norma. La interiorista Laura Martínez defiende que un abatible no requiere espacio adicional alrededor; con menos de 60 cm se puede abrir, pero cuesta más llegar al fondo.
+
+## Mira también hacia arriba
+
+Con la tapa levantada, el colchón queda inclinado y ocupa altura. Revisa tres cosas:
+
+1. Una lámpara que cuelgue sobre la cama.
+2. Una balda o un cabecero alto con el que choque.
+3. El techo inclinado, si es una buhardilla.
+
+## Si la ficha no lo dice
+
+Pasa más de lo que parece. En la ficha del [canapé Emma V2](/canapes/emma-canape-v2/), por ejemplo, no encontramos por qué lado se abre. Pregúntalo por escrito antes de comprar y guarda la respuesta.

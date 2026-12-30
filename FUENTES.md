@@ -1,41 +1,28 @@
 # Fuentes, fechas y estado de los datos
 
-Última revisión del contenido: 29 de diciembre de 2026.
+Última revisión: 30 de diciembre de 2026.
 
 ## Estado en pocas palabras
 
-- Tres colchones y un canapé tienen datos tomados de la web oficial de su marca, consultada el 29/12/2026: Pikolin Galeón Seaqual, Emma Original, Emma Original Elite+ y el canapé abatible Emma V2. Mostramos su tipo, firmeza, altura (cuando la ficha la indica) y sus medidas oficiales.
-- Los seis modelos de Flex siguen pendientes de comprobar. Su web oficial devolvió un error 403 al consultarla desde nuestro entorno. No se ha intentado saltarlo. Sus datos salen de listados de tiendas.
-- No mostramos precios. Las fichas oficiales los dan según la medida y las promociones, y no pudimos fijar con seguridad un precio por modelo. Lo que no sabemos aparece como «Consultar en la tienda».
-- Las reglas de la calculadora y los artículos del blog se apoyan en guías leídas como resúmenes de búsqueda. Sleep Foundation, OCU, Rtings y Hola no se pudieron abrir. Antes de publicar hay que abrir cada fuente y comprobar la cifra o la frase citada.
+- Tres colchones y un canapé tienen datos de la web oficial de su marca, consultada el 30/12/2026.
+- Los seis modelos de Flex siguen pendientes. Su web respondió con un error 403 a las consultas automáticas y no se ha intentado saltarlo. Van al final de los listados, como «Por confirmar».
+- No mostramos precios: cambian según la medida y la promoción.
+- Todas las fuentes de la calculadora y del blog se abrieron y leyeron el 30/12/2026.
 
-## Qué se hizo el 29/12/2026
-
-- Se pidió cambiar la red de la sesión al entorno personal «colchones», que permite los dominios de las marcas. Se aprobó y la sesión lo usó desde entonces.
-- Se consultaron la portada y la categoría de colchones de Pikolin, y la ficha de Galeón. Se consultaron las páginas de colchones y camas de Emma, su mapa de sitio público y las fichas de Original, Elite+ y el canapé V2.
-- Revisamos los robots.txt de ambas marcas. Pikolin bloquea rutas con parámetros y archivos ocultos; Emma permite el acceso. Las páginas que abrimos no están bloqueadas por ellas.
-- Flex: solo hicimos dos peticiones a su portada, que respondió 403. No abrimos sus fichas.
-- Retiramos del catálogo tres modelos que no podemos mostrar como oficiales:
-  - Pikolin Sigeo: no aparece en la categoría de colchones de Pikolin.
-  - Emma Hybrid Premium: no aparece en el mapa de sitio de Emma. Solo se menciona en una comparativa.
-  - Pikolin Sensium Adapt-Tech: es un colchón articulado, pensado para bases articuladas. La calculadora no pregunta qué base tiene el usuario, así que no lo recomendaría. Lo sustituimos por Galeón, que no es articulado.
-- Sustituimos el canapé «Relax Musa 32», que no aparece en la web oficial de Emma, por el canapé oficial Emma V2.
-- Emma Original se clasificaba como muelles. Su ficha dice que combina muelles ensacados con espumas, así que ahora es híbrido.
-
-## Productos (estado a 29/12/2026)
+## Productos
 
 | Producto | Marca | Tipo | Firmeza · altura | Fuente | Estado |
 |---|---|---|---|---|---|
-| Pikolin Galeón Seaqual | Pikolin | Híbrido (muelles ensacados y viscoelástica) | Media · 28 cm | Ficha oficial de Pikolin | Verificado 29/12/2026 |
-| Emma Original | Emma | Híbrido (muelles ensacados y espumas) | Media-blanda · 25 cm | Ficha oficial de Emma | Verificado 29/12/2026 |
-| Emma Original Elite+ | Emma | Híbrido (gel, espumas y muelles ensacados) | Media · 27 cm | Ficha oficial de Emma | Verificado 29/12/2026 |
+| Pikolin Galeón Seaqual | Pikolin | Híbrido (muelles ensacados y viscoelástica) | Media · 28 cm | Ficha oficial de Pikolin | Verificado 30/12/2026 |
+| Emma Original | Emma | Híbrido (muelles ensacados y espumas) | Media-blanda · 25 cm | Ficha oficial de Emma | Verificado 30/12/2026 |
+| Emma Original Elite+ | Emma | Híbrido (gel, espumas y muelles ensacados) | Media · 27 cm | Ficha oficial de Emma | Verificado 30/12/2026 |
 | Canapé abatible Emma V2 | Emma | Abatible (SmartLift) | — | Ficha oficial de Emma | Verificado; apertura sin confirmar |
-| Flex Nube | Flex | Espuma viscoelástica (según listados) | — | flex.es (403) | Pendiente |
-| Flex Multielástic Visco | Flex | Espuma viscoelástica (según listados) | — | flex.es (403) | Pendiente |
-| Canapé abatible Flex Madera 25 | Flex | Abatible (según listados) | — | flex.es (403) | Pendiente |
-| Canapé abatible Flex Madera 19 | Flex | Abatible (según listados) | — | flex.es (403) | Pendiente |
-| Canapé abatible Flex con apertura lateral | Flex | Abatible (según listados) | Lateral (según el nombre del listado) | flex.es (403) | Pendiente |
-| Canapé abatible Flex tejido 3D | Flex | Abatible (según listados) | — | flex.es (403) | Pendiente |
+| Flex Nube | Flex | Espuma viscoelástica (según listados) | — | Pendiente de la web de Flex | Pendiente |
+| Flex Multielástic Visco | Flex | Espuma viscoelástica (según listados) | — | Pendiente de la web de Flex | Pendiente |
+| Canapé abatible Flex Madera 25 | Flex | Abatible (según listados) | — | Pendiente de la web de Flex | Pendiente |
+| Canapé abatible Flex Madera 19 | Flex | Abatible (según listados) | — | Pendiente de la web de Flex | Pendiente |
+| Canapé abatible Flex con apertura lateral | Flex | Abatible (según listados) | Lateral (según el nombre del listado) | Pendiente de la web de Flex | Pendiente |
+| Canapé abatible Flex tejido 3D | Flex | Abatible (según listados) | — | Pendiente de la web de Flex | Pendiente |
 
 Medidas oficiales: están en el campo `medidas` de `src/datos/productos.json` y salen de los nombres de variante de cada ficha oficial.
 
@@ -46,46 +33,67 @@ Enlaces oficiales usados:
 - Canapé abatible Emma V2: https://www.emma-colchon.es/camas/canape-abatible-emma-v2/
 - Flex (pendiente): https://www.flex.es/
 
+
+## Condiciones de la comparativa (30/12/2026)
+
+| Dato | Emma Original y Elite+ | Pikolin Galeón |
+|---|---|---|
+| Prueba | 100 noches (https://www.emma-colchon.es/100-noches-prueba/) | No consta |
+| Garantía de la marca | 10 años (fichas de producto) | No consta: su página de garantía no da la duración |
+| Envío y devolución | Gratuitos; de 1 a 3 semanas (fichas y página de envíos) | https://www.pikolin.com/es/politica-envios |
+
+- Emma llama «media-blanda» a la firmeza del Original en su ficha y «media» en su guía general. Mostramos la de la ficha y avisamos de la diferencia.
+- Pikolin entrega los colchones enrollados Seaqual por envío exprés, que no llega a Canarias.
+
 ## Reglas de la calculadora
 
-| Regla | Base | Qué es |
-|---|---|---|
-| Paso libre de 80 cm en zonas de paso | Guía de accesibilidad de Grupo Puma (PDF): fija 80 cm como ancho mínimo de una zona de paso | Fuente (resumen de búsqueda) |
-| Niveles de paso: cómodo (80 cm o más), justo (60–79 cm), estrecho (menos de 60 cm) | Guías de decoración consultadas: entre 56 y 90 cm, con 60 cm como cifra más repetida. Hola: 60–80 cm junto a la cama en habitaciones pequeñas. Decowood: 60–90 cm | Los umbrales son criterio propio |
-| Firmeza según el peso: hasta 59 kg, de blanda a media-blanda; de 59 a 104 kg, de media-blanda a media-firme; desde 104 kg, de media-firme a firme | Sleep Foundation: tabla por peso (menos de 130 lb, de 130 a 230 lb y más de 230 lb) | Fuente; el paso a kilos y la escala de 1 a 10 son propios |
-| Postura: de lado, algo más blando; boca abajo, algo más firme | Sleep Foundation (resumen de búsqueda) | Fuente; el ajuste de un punto es propio |
-| Diferencia de firmeza de 2 puntos o más entre dos personas: muelles | National Mattress y Mattress Stores Los Angeles (resultados de búsqueda) | Criterio propio inspirado en esas guías |
-| Calor: la espuma viscoelástica retiene más calor; el látex y los híbridos suelen ser más transpirables | Amerisleep y Rtings (resúmenes de búsqueda) | Fuente (resumen) |
-| Peso de 100 kg o más: suma al híbrido y al látex, resta a los muelles tradicionales | — | Criterio propio, sin contrastar |
-| Acceso estrecho: colchón enrollable (espuma o látex); con un hueco menor que la cama, canapé en piezas o desmontable | Itemfits (escaleras y ascensor) y Colchón Exprés (colchones enrollados) | Criterio propio basado en esas guías |
-| Canapé según lo que se guarda: base fija si no se guarda nada, arcón para ropa, abatible para mucho volumen | El Español: guía para comprar un canapé (orientación general) | Criterio propio |
-| Apertura: el lado con más espacio, con al menos 60 cm | — | Criterio propio: confirmar en la ficha del fabricante |
-| Presupuesto: solo avisa, no cambia la recomendación | — | Criterio propio |
-| Escala de firmeza: cada marca usa sus propias etiquetas | — | Aviso propio, sin fuente |
+| Regla | Base |
+|---|---|
+| Paso: cómodo (80 cm o más), justo (60–79), estrecho (menos de 60) | Decowood: 60–90 cm. ¡Hola!: 50 cm como mínimo. Los niveles son criterio propio |
+| Firmeza según el peso | Tabla de Sleep Foundation; el paso a kilos y los valores intermedios son propios |
+| Postura: de lado, más blando; boca abajo, más firme | Sleep Foundation y OCU; el ajuste de un punto es propio |
+| Dos personas: suma más la espuma, luego muelles ensacados e híbrido; resta el látex | Sleep Foundation (movimiento) |
+| Diferencia de 2 puntos o más: muelles ensacados o híbrido | Sleep Foundation (muelles que se mueven por separado); el límite es propio |
+| Calor: resta la espuma; suman látex, híbrido y muelles | Sleep Foundation y OCU |
+| Peso de 100 kg o más: híbrido y látex | Criterio propio |
+| Acceso estrecho: colchón enrollado | Colchón Exprés; Emma y Pikolin enrollan modelos con muelles ensacados |
+| Apertura del canapé: 60 cm para ponerse delante | Criterio propio. Una interiorista citada por ¡Hola! dice que no hace falta espacio adicional |
+| Presupuesto: solo avisa | Criterio propio |
 
-## Fuentes de cada artículo del blog
+**Cambio del 30/12/2026.** Antes, dos personas sumaban puntos a los muelles más que a la espuma. Sleep Foundation dice lo contrario, así que se corrigió.
 
-- **Cómo medir tu habitación:** Cedreo («cuánto mide una habitación normal»); Hola («medidas mínimas de una habitación con muebles básicos»); Coohom («medidas de una cama de 90»).
-- **Paso libre junto a la cama:** Coohom; Decowood (guía de medidas, PDF); Grupo Puma (guía de accesibilidad, PDF).
-- **Firmeza del colchón:** Sleep Foundation (firmeza); OCU (firmeza de los colchones).
-- **Tipos de colchón:** Sleep Foundation (tipos de colchón); Rtings (tipos de colchón).
-- **Colchón para dos personas:** National Mattress (aislamiento del movimiento en pareja); Mattress Stores Los Angeles (muelles ensacados y pareja).
-- **Calor al dormir:** Amerisleep (espuma frente a látex); Rtings (tipos de colchón).
-- **Tipos de canapé:** El Español (guía para comprar un canapé); Colchón Exprés (somier y productos para todos).
-- **Apertura del canapé:** Cedreo (errores al diseñar un dormitorio); El Español (guía para comprar un canapé).
-- **Colchón enrollado:** Colchón Exprés (colchones al vacío y enrollados); Colchón Exprés (ventajas de comprar un colchón enrollado).
-- **Escaleras y ascensor:** Itemfits (colchón por escaleras); Itemfits (colchón por ascensor).
-- **Dormitorio pequeño:** Cedreo (errores al diseñar un dormitorio); Hola (ideas de almacenaje para dormitorios pequeños).
-- **Espalda:** OCU (mejor colchón para el dolor de espalda); El Debate (qué colchón es mejor para nuestra espalda).
+## Fuentes de cada artículo
 
-## Pendiente de comprobar antes de publicar
+- **Cómo medir tu habitación antes de comprar una cama** [Decowood: guía de medidas de muebles (PDF)](https://media.decowood.com/web/pdf/measurement_guide_es.pdf); [¡Hola!: medidas mínimas de cada estancia de una casa](https://www.hola.com/decoracion/20230307227316/medidas-minimas-habitacion-mueble-basicos-am/); [Cedreo: errores al diseñar un dormitorio](https://cedreo.com/es/blog/errores-al-disenar-un-dormitorio/).
+- **Cuánto espacio dejar alrededor de la cama** [Decowood: guía de medidas de muebles (PDF)](https://media.decowood.com/web/pdf/measurement_guide_es.pdf); [¡Hola!: medidas mínimas de cada estancia de una casa](https://www.hola.com/decoracion/20230307227316/medidas-minimas-habitacion-mueble-basicos-am/); [¡Hola!: ideas de almacenaje para dormitorios pequeños](https://www.hola.com/decoracion/20260226885983/laura-martinez-interiorista-ideas-almacenaje-dormitorios-pequenos/).
+- **135, 150 o 160: qué ancho de cama elegir** [¡Hola!: medidas mínimas de cada estancia de una casa](https://www.hola.com/decoracion/20230307227316/medidas-minimas-habitacion-mueble-basicos-am/); [Decowood: guía de medidas de muebles (PDF)](https://media.decowood.com/web/pdf/measurement_guide_es.pdf); [Pikolin: ficha del colchón Galeón](https://www.pikolin.com/es/colchones/colchon-viscoelastico-de-muelles-ensacados-firmeza-media-y-tejido-seaqual-galeon-cm11801); [Emma: ficha del colchón Original](https://www.emma-colchon.es/colchones/colchon-emma-original/original/).
+- **Colchón de 150×190: para quién es y qué habitación necesita** [¡Hola!: medidas mínimas de cada estancia de una casa](https://www.hola.com/decoracion/20230307227316/medidas-minimas-habitacion-mueble-basicos-am/); [Decowood: guía de medidas de muebles (PDF)](https://media.decowood.com/web/pdf/measurement_guide_es.pdf); [Emma: ficha del colchón Original](https://www.emma-colchon.es/colchones/colchon-emma-original/original/); [Pikolin: ficha del colchón Galeón](https://www.pikolin.com/es/colchones/colchon-viscoelastico-de-muelles-ensacados-firmeza-media-y-tejido-seaqual-galeon-cm11801).
+- **Dormitorio pequeño: seis errores que quitan espacio** [Cedreo: errores al diseñar un dormitorio](https://cedreo.com/es/blog/errores-al-disenar-un-dormitorio/); [¡Hola!: ideas de almacenaje para dormitorios pequeños](https://www.hola.com/decoracion/20260226885983/laura-martinez-interiorista-ideas-almacenaje-dormitorios-pequenos/); [¡Hola!: medidas mínimas de cada estancia de una casa](https://www.hola.com/decoracion/20230307227316/medidas-minimas-habitacion-mueble-basicos-am/).
+- **Firmeza del colchón: por qué «media» no significa lo mismo en dos marcas** [OCU: firmeza de los colchones](https://www.ocu.org/vivienda-y-energia/colchones/noticias/colchones-firmeza); [Sleep Foundation: firmeza del colchón según el peso y la postura (en inglés)](https://www.sleepfoundation.org/mattress-guidance/mattress-firmness); [OCU: cuál es el mejor colchón para la espalda](https://www.ocu.org/vivienda-y-energia/colchones/consejos/mejor-colchon-dolor-espalda).
+- **Espuma, muelles, híbrido o látex: qué cambia de verdad** [Sleep Foundation: tipos de colchón (en inglés)](https://www.sleepfoundation.org/mattress-information/mattress-types); [Amerisleep: espuma viscoelástica frente a látex (en inglés; es un fabricante)](https://amerisleep.com/blog/memory-foam-vs-latex/); [OCU: firmeza de los colchones](https://www.ocu.org/vivienda-y-energia/colchones/noticias/colchones-firmeza).
+- **Si tu pareja se mueve y te despierta: qué colchón lo nota menos** [Sleep Foundation: tipos de colchón (en inglés)](https://www.sleepfoundation.org/mattress-information/mattress-types); [Sleep Foundation: firmeza del colchón según el peso y la postura (en inglés)](https://www.sleepfoundation.org/mattress-guidance/mattress-firmness); [Pikolin: ficha del colchón Galeón](https://www.pikolin.com/es/colchones/colchon-viscoelastico-de-muelles-ensacados-firmeza-media-y-tejido-seaqual-galeon-cm11801).
+- **Colchón para dos cuando pesáis muy distinto** [Sleep Foundation: firmeza del colchón según el peso y la postura (en inglés)](https://www.sleepfoundation.org/mattress-guidance/mattress-firmness); [Sleep Foundation: tipos de colchón (en inglés)](https://www.sleepfoundation.org/mattress-information/mattress-types); [OCU: firmeza de los colchones](https://www.ocu.org/vivienda-y-energia/colchones/noticias/colchones-firmeza).
+- **Emma Original o Elite+: en qué se diferencian** [Emma: ficha del colchón Original](https://www.emma-colchon.es/colchones/colchon-emma-original/original/); [Emma: ficha del colchón Original Elite+](https://www.emma-colchon.es/colchones/colchon-emma-original-elite/); [Emma: 100 noches de prueba](https://www.emma-colchon.es/100-noches-prueba/).
+- **Colchón enrollado: qué esperar cuando abras la caja** [Emma: ficha del colchón Original](https://www.emma-colchon.es/colchones/colchon-emma-original/original/); [Emma: preguntas frecuentes sobre sus colchones](https://www.emma-colchon.es/colchones/); [Colchón Exprés: colchones al vacío (es una tienda)](https://www.colchonexpres.com/blog/colchones-al-vacio); [Colchón Exprés: ventajas de un colchón enrollado (es una tienda)](https://www.colchonexpres.com/blog/ventajas-comprar-colchon-enrollado/amp); [Pikolin: ficha del colchón Galeón](https://www.pikolin.com/es/colchones/colchon-viscoelastico-de-muelles-ensacados-firmeza-media-y-tejido-seaqual-galeon-cm11801); [Pikolin: envíos y devoluciones](https://www.pikolin.com/es/politica-envios).
+- **Canapé abatible, cama con cajones o base fija: cuál te conviene** [¡Hola!: ideas de almacenaje para dormitorios pequeños](https://www.hola.com/decoracion/20260226885983/laura-martinez-interiorista-ideas-almacenaje-dormitorios-pequenos/); [Emma: canapé abatible V2](https://www.emma-colchon.es/camas/canape-abatible-emma-v2/); [El Español: guía para comprar un canapé (con enlaces comerciales)](https://www.elespanol.com/imprescindibles/20260616/guia-comprar-canape-perfecto-capacidad-materiales-consejos-elegir/1003744287486_0.html).
+- **Apertura lateral o frontal: por dónde debe abrirse tu canapé** [¡Hola!: ideas de almacenaje para dormitorios pequeños](https://www.hola.com/decoracion/20260226885983/laura-martinez-interiorista-ideas-almacenaje-dormitorios-pequenos/); [Emma: canapé abatible V2](https://www.emma-colchon.es/camas/canape-abatible-emma-v2/); [Cedreo: errores al diseñar un dormitorio](https://cedreo.com/es/blog/errores-al-disenar-un-dormitorio/).
+- **Canapé abatible: siete medidas antes de comprarlo** [Decowood: guía de medidas de muebles (PDF)](https://media.decowood.com/web/pdf/measurement_guide_es.pdf); [Emma: canapé abatible V2](https://www.emma-colchon.es/camas/canape-abatible-emma-v2/); [El Español: guía para comprar un canapé (con enlaces comerciales)](https://www.elespanol.com/imprescindibles/20260616/guia-comprar-canape-perfecto-capacidad-materiales-consejos-elegir/1003744287486_0.html); [Pikolin: envíos y devoluciones](https://www.pikolin.com/es/politica-envios).
+- **Subir un colchón por una escalera estrecha o un ascensor pequeño** [Colchón Exprés: colchones al vacío (es una tienda)](https://www.colchonexpres.com/blog/colchones-al-vacio); [Colchón Exprés: ventajas de un colchón enrollado (es una tienda)](https://www.colchonexpres.com/blog/ventajas-comprar-colchon-enrollado/amp); [Pikolin: envíos y devoluciones](https://www.pikolin.com/es/politica-envios).
+- **Pasar calor en la cama: qué parte es culpa del colchón** [Sleep Foundation: tipos de colchón (en inglés)](https://www.sleepfoundation.org/mattress-information/mattress-types); [Sleep Foundation: firmeza del colchón según el peso y la postura (en inglés)](https://www.sleepfoundation.org/mattress-guidance/mattress-firmness); [Amerisleep: espuma viscoelástica frente a látex (en inglés; es un fabricante)](https://amerisleep.com/blog/memory-foam-vs-latex/); [OCU: firmeza de los colchones](https://www.ocu.org/vivienda-y-energia/colchones/noticias/colchones-firmeza).
+- **Dolor de espalda y colchón: qué se puede decir y qué no** [OCU: cuál es el mejor colchón para la espalda](https://www.ocu.org/vivienda-y-energia/colchones/consejos/mejor-colchon-dolor-espalda); [OCU: firmeza de los colchones](https://www.ocu.org/vivienda-y-energia/colchones/noticias/colchones-firmeza); [Sleep Foundation: firmeza del colchón según el peso y la postura (en inglés)](https://www.sleepfoundation.org/mattress-guidance/mattress-firmness).
+- **Prueba, devolución y garantía: qué mirar antes de pagar un colchón** [BOE: Ley General para la Defensa de los Consumidores y Usuarios](https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555); [Emma: 100 noches de prueba](https://www.emma-colchon.es/100-noches-prueba/); [Pikolin: envíos y devoluciones](https://www.pikolin.com/es/politica-envios); [Emma: ficha del colchón Original](https://www.emma-colchon.es/colchones/colchon-emma-original/original/).
 
-1. Flex: abrir su web oficial cuando permita el acceso y comprobar sus seis modelos (tipo, medidas, altura y firmeza).
-2. Canapé Emma V2: confirmar si se abre por un lado o por los pies. La ficha no lo indica.
-3. Precios: no se muestran. Si se quieren mostrar, hay que comprobarlos por medida, con su fecha y con el aviso de que pueden cambiar.
-4. Abrir las fuentes del blog y de la calculadora y comprobar lo citado.
-5. Revisión legal y fiscal de los textos. Son plantillas, no asesoramiento.
-6. Comprobar que «Descanso Completo» no esté registrado como marca. No se ha buscado en registros oficiales, y el nombre es provisional.
+## Fuentes retiradas
+
+No se pudieron leer, así que ya no se citan: Coohom, Itemfits, National Mattress, Mattress Stores Los Angeles, la guía de Grupo Puma y Rtings (de pago). También se retiró una página de Cedreo que ahora muestra datos de Estados Unidos.
+
+## Pendiente
+
+1. Flex: comprobar a mano sus seis modelos en su web.
+2. Canapé Emma V2: confirmar por qué lado se abre.
+3. Garantía y periodo de prueba de Pikolin.
+4. Revisión legal y fiscal de los textos. Son plantillas, no asesoramiento.
+5. Comprobar que «Descanso Completo» no esté registrado como marca. El nombre es provisional.
 
 ## Afiliación (estado)
 
@@ -95,7 +103,6 @@ Enlaces oficiales usados:
 
 ## Medios
 
-- Vídeo de portada (`public/media/hero.mp4` y `hero.webm`) y su imagen de reserva (`hero-poster.jpg`): creados para esta web con un script propio. Sin música, sin personas y sin material de terceros.
 - Imagen para compartir (`public/og/default.png`): diseño propio con el nombre provisional.
 - Ilustraciones de colchones y canapés: dibujos propios. No representan modelos concretos ni se presentan como el producto.
 - No hay fotos de marcas. No hay vídeos de YouTube ni iframes externos.
@@ -115,3 +122,17 @@ Todas permiten uso comercial. Se descargaron de Wikimedia Commons el 30/12/2026,
 | `cabecero` | Shixart1985 | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Modern_bedroom_design_with_wooden_mountain_headboard_in_cozy_space.jpg | Recortada y comprimida. |
 | `cama-deshecha` | Bekah Russom | CC0 | https://commons.wikimedia.org/wiki/File:Bekah_Russom_2017-04-02_(Unsplash).jpg | Recortada y comprimida. |
 | `manana` | Shixart1985 | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Cozy_bedroom_with_two_beds_window_and_wall_art_in_a_simple_setting.jpg | Recortada y comprimida. |
+| `vacia` | Bleekman | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Bleekman_zimmer.jpg | Reducida y comprimida. |
+| `mantas` | Kelly Sikkema | CC0 | https://commons.wikimedia.org/wiki/File:Kelly_Sikkema_2016-03-09_(Unsplash).jpg | Reducida y comprimida. |
+| `furgoneta` | Mattes | Dominio público | https://commons.wikimedia.org/wiki/File:Bozen_1_(354).JPG | Reducida y comprimida. |
+| `gato-gris` | Tom Thai | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Brown_Tabby_Scottish_Fold_(2009;_cropped_2024).jpg | Reducida y comprimida. |
+| `edredon` | Jason Trbovich | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Early_morning_(rest_your_head_remix)_(27978908915).jpg | Reducida y comprimida. |
+| `laminas` | Øyvind Holmstad | CC0 | https://commons.wikimedia.org/wiki/File:Fjellg%C3%A5rd_-7.JPG | Reducida y comprimida. |
+| `mesilla` | Ajay Suresh | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Bed_%26_Nightstand_(49875912823).jpg | Reducida y comprimida. |
+| `dormitorio-gris` | Ajay Suresh | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Full_Bedroom_Set_(49875913003).jpg | Reducida y comprimida. |
+| `colchon-solo` | Masahiko OHKUBO | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:History_of_Mattresses.jpg | Reducida y comprimida. |
+| `latex` | Pfaerrich | Dominio público | https://commons.wikimedia.org/wiki/File:Latexkern.jpg | Reducida y comprimida. |
+| `abuhardillado` | Shixart1985 | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Modern_bedroom_design_in_a_stylish_hotel_room_featuring_geometric_patterns_and_soft_linens.jpg | Reducida y comprimida. |
+| `cama-azul` | Benoît Prieur | CC0 | https://commons.wikimedia.org/wiki/File:Un_lit_-_h%C3%B4tel_Les_Nomades_(Beaune).jpg | Reducida y comprimida. |
+| `cuarto-amplio` | Andy Li | CC0 | https://commons.wikimedia.org/wiki/File:Room_with_1_Queen_Bed_-_Sonder_Rose_(Rotterdam)_2024-12-01.jpg | Reducida y comprimida. |
+| `cortinas` | Shixart1985 | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Cozy_modern_bedroom_with_plush_pillows_and_elegant_drapes_in_bright_daylight.jpg | Reducida y comprimida. |

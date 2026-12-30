@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Cabezal from '../components/Cabezal.astro';
 import sitio from '../datos/sitio.json';
 
 const correoPendiente = sitio.correo.includes('COMPLETAR');
@@ -8,10 +9,8 @@ const correoPendiente = sitio.correo.includes('COMPLETAR');
   titulo="Contacto"
   descripcion="Cómo escribir a la web para corregir un dato, preguntar sobre las reglas de la calculadora o pedir la retirada de un contenido."
 >
-  <section class="seccion">
-    <div class="contenedor texto">
-      <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="/">Inicio</a></li><li>Contacto</li></ol></nav>
-      <h1>Contacto</h1>
+  <Cabezal tono="sereno" titulo="Contacto" />
+  <div class="zona"><div class="texto">
       <p>Escríbenos para corregir un dato, preguntar sobre las reglas de la calculadora o pedir la retirada de un contenido.</p>
 
       <div class="bloque">
@@ -32,6 +31,5 @@ const correoPendiente = sitio.correo.includes('COMPLETAR');
         <li>Retirar un contenido que te afecte.</li>
         <li>Preguntas sobre las reglas de la calculadora.</li>
       </ul>
-    </div>
-  </section>
+  </div></div>
 </Base>

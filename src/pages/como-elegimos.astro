@@ -1,14 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
+import Cabezal from '../components/Cabezal.astro';
 ---
 <Base
   titulo="Cómo elegimos"
   descripcion="Qué productos aparecen, de dónde sacamos los datos, cómo funcionan las reglas de la calculadora y qué no hacemos."
 >
-  <section class="seccion">
-    <div class="contenedor texto">
-      <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="/">Inicio</a></li><li>Cómo elegimos</li></ol></nav>
-      <h1>Cómo elegimos</h1>
+  <Cabezal tono="sereno" titulo="Cómo elegimos" />
+  <div class="zona"><div class="texto">
       <p>Esta página explica qué incluimos, de dónde sacamos los datos y qué no hacemos.</p>
 
       <h2>Qué aparece en la web</h2>
@@ -20,10 +19,10 @@ import Base from '../layouts/Base.astro';
         <li><strong>Listados de tiendas:</strong> los usamos solo para identificar el nombre de un modelo. No copiamos sus precios ni sus opiniones.</li>
         <li><strong>Guías y artículos de divulgación:</strong> para las reglas de medidas, firmeza y tipos de colchón. Están citados en cada página.</li>
       </ol>
-      <p>Cada ficha indica cuándo localizamos el dato y si está pendiente de comprobar en la web oficial.</p>
+      <p>Cada ficha indica la fecha en que lo consultamos.</p>
 
-      <h2>Qué pasa si no podemos consultar una web</h2>
-      <p>Si una web oficial no se puede consultar desde nuestro entorno de trabajo, no la saltamos ni buscamos atajos. El dato queda como «Consultar en la tienda» y la ficha se marca como pendiente.</p>
+      <h2>Qué pasa si falta un dato</h2>
+      <p>Si no encontramos un dato en la web de la marca, no lo adivinamos. En su lugar verás «Consultar en la tienda» o «No consta». Los modelos por confirmar van siempre después de los que tienen datos de la marca.</p>
 
       <h2>Cómo funciona la calculadora</h2>
       <p>Usa reglas sencillas que puedes leer: medidas del paso libre, firmeza según peso y postura, tipo de colchón según varios criterios y apertura del canapé según el espacio libre. Están explicadas en la <a href="/calculadora/#reglas">calculadora</a>, con sus fuentes. Lo que es criterio propio de esta web está dicho.</p>
@@ -38,6 +37,5 @@ import Base from '../layouts/Base.astro';
 
       <h2>Cómo actualizamos</h2>
       <p>Revisamos las fichas cuando cambian los datos oficiales. Si ves un dato equivocado, escríbenos desde la página de <a href="/contacto/">contacto</a>.</p>
-    </div>
-  </section>
+  </div></div>
 </Base>

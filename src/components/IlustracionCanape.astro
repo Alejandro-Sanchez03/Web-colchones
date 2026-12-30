@@ -17,24 +17,24 @@ const marca = apertura ?? 'sin-confirmar';
 ---
 <figure class="ilustra ilustra--canape" data-apertura={marca} data-animar={animar ? '' : undefined}>
   <svg viewBox="0 0 240 150" role="img" aria-label={`Ilustración orientativa: ${descripcion}`}>
-    <line x1="10" y1="132" x2="230" y2="132" stroke="#2a2623" stroke-width="2" />
-    <rect x="30" y="100" width="180" height="28" rx="4" fill="#c9b79c" stroke="#2a2623" stroke-width="1.5" />
+    <line x1="10" y1="132" x2="230" y2="132" stroke="#1c2464" stroke-width="2" />
+    <rect x="30" y="100" width="180" height="28" rx="4" fill="#bcc6f5" stroke="#1c2464" stroke-width="1.5" />
     {apertura === 'cajones' && (
-      <rect class="cajon" x="50" y="104" width="140" height="20" rx="3" fill="#fffdf8" stroke="#1f4f4a" stroke-width="1.5" />
+      <rect class="cajon" x="50" y="104" width="140" height="20" rx="3" fill="#ffffff" stroke="#1c2464" stroke-width="1.5" />
     )}
     {apertura === 'frontal' && (
-      <rect class="tapa" x="30" y="78" width="180" height="20" rx="4" fill="#fffdf8" stroke="#1f4f4a" stroke-width="2" />
+      <rect class="tapa" x="30" y="78" width="180" height="20" rx="4" fill="#ffffff" stroke="#1c2464" stroke-width="2" />
     )}
     {apertura === 'lateral' && (
-      <rect class="tapa" x="60" y="78" width="120" height="20" rx="4" fill="#fffdf8" stroke="#1f4f4a" stroke-width="2" />
+      <rect class="tapa" x="60" y="78" width="120" height="20" rx="4" fill="#ffffff" stroke="#1c2464" stroke-width="2" />
     )}
     {!apertura && (
-      <rect x="30" y="78" width="180" height="22" rx="4" fill="none" stroke="#1f4f4a" stroke-width="2" stroke-dasharray="6 4" />
+      <rect x="30" y="78" width="180" height="22" rx="4" fill="none" stroke="#1c2464" stroke-width="2" stroke-dasharray="6 4" />
     )}
   </svg>
   <figcaption>{descripcion} Ilustración orientativa, no es el modelo concreto.</figcaption>
-  {animar && (
-    <button type="button" class="boton boton--sec boton--pequeno ilustra__boton" data-repetir>Ver de nuevo</button>
+  {animar && apertura && (
+    <button type="button" class="borde corto ilustra__boton" data-repetir>Ver de nuevo</button>
   )}
 </figure>
 

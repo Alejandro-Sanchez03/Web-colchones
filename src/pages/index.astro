@@ -22,7 +22,6 @@ const frases = {
 const posts = (await getCollection('blog'))
   .sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime() || b.data.orden - a.data.orden)
   .slice(0, 3);
-const fotoDe: Record<string, string> = { espalda: 'brazo', 'dormitorio-pequeno': 'cabecero', 'escaleras-ascensor': 'cama-deshecha' };
 const medidas = [[90, 190], [135, 190], [150, 190], [160, 200], [180, 200]];
 const inicial = 2;
 ---
@@ -76,7 +75,7 @@ const inicial = 2;
     <section class="modelos" aria-labelledby="t-modelos">
       <div class="modelos__cabeza">
         <h2 id="t-modelos">Tres colchones para empezar a comparar</h2>
-        <p>Firmeza, altura y materiales según la web oficial de cada marca, a 29/12/2026.</p>
+        <p>Firmeza, altura y materiales según la web oficial de cada marca, a 30/12/2026.</p>
       </div>
       <ol class="modelos__lista">
         {destacados.map((p) => (
@@ -100,6 +99,7 @@ const inicial = 2;
           </li>
         ))}
       </ol>
+      <p class="modelos__todos"><a href="/comparador/emma-original-elite-pikolin-galeon/">Comparar prueba, garantía y envío de los tres</a></p>
       <p class="modelos__todos"><a href="/colchones/">Ver todos los colchones</a></p>
     </section>
 
@@ -108,7 +108,7 @@ const inicial = 2;
       <div class="lecturas__lista">
         {posts.map((e) => (
           <article class="lectura">
-            <Foto id={fotoDe[e.id] ?? 'cama-deshecha'} decorativa sizes="(min-width: 800px) 50vw, 100vw" />
+            <Foto id={e.data.foto} decorativa sizes="(min-width: 800px) 50vw, 100vw" />
             <div>
               <h3><a href={`/blog/${e.id}/`}>{e.data.titulo}</a></h3>
               <p>{e.data.descripcion}</p>

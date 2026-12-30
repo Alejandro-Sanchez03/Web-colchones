@@ -1,0 +1,67 @@
+/* La revista. */
+.destacado { position: relative; display: grid; align-items: end; min-height: 30rem; margin: 0 calc(var(--borde-pagina) * 0.5); border-radius: 24px; overflow: hidden; color: #fff; background: var(--noche); }
+.destacado img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.destacado::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(13 19 48 / 0.96) 12%, rgb(13 19 48 / 0.7) 45%, transparent 80%); }
+.destacado > div { position: relative; z-index: 1; padding: clamp(1.3rem, 4vw, 3rem); max-width: 48rem; }
+.destacado h2 { font-size: clamp(2rem, 7vw, 3.8rem); margin: 0.4rem 0 0.6rem; }
+.destacado a { color: inherit; text-decoration: none; }
+.destacado h2 a::after { content: ''; position: absolute; inset: -100vh 0 0; }
+.destacado:hover h2 a { text-decoration: underline; text-decoration-thickness: 3px; }
+.destacado p { margin: 0; }
+.temas { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; padding: 1.4rem var(--borde-pagina) 0; margin: 0; list-style: none; }
+.temas a { display: inline-flex; min-height: 44px; align-items: center; font: 700 1.25rem var(--titulos); }
+.tema { padding: clamp(2rem, 5vw, 3.6rem) var(--borde-pagina) 0; scroll-margin-top: 4rem; }
+.tema h2 { margin: 0 0 1.4rem; font-size: clamp(2.2rem, 8vw, 4rem); }
+.tema__rejilla { display: grid; gap: 1.6rem 4vw; }
+.nota { position: relative; display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; align-items: start; }
+.nota img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; }
+.nota h3 { font-size: 1.25rem; margin: 0 0 0.35rem; line-height: 1.14; }
+.nota h3 a { color: inherit; text-decoration: none; }
+.nota h3 a::after { content: ''; position: absolute; inset: 0; }
+.nota:hover h3 a { text-decoration: underline; text-decoration-thickness: 2px; }
+.nota p { margin: 0; color: var(--anil-suave); font-size: 1rem; }
+.nota .resumen { display: none; }
+@media (max-width: 799px) { .nota:first-child { grid-template-columns: 1fr; } .nota:first-child img { aspect-ratio: 3 / 2; } .nota:first-child h3 { font-size: 1.7rem; } .nota:first-child .resumen { display: block; margin-bottom: 0.3rem; } }
+@media (min-width: 800px) {
+  .tema__rejilla { grid-template-rows: repeat(4, auto) 1fr; grid-template-columns: 1.25fr 1fr; align-items: start; }
+  .tema .nota:first-child { grid-row: 1 / span 5; grid-template-columns: 1fr; }
+  .tema .nota:first-child img { aspect-ratio: 4 / 3; border-radius: 20px; }
+  .tema .nota:first-child h3 { font-size: 2.1rem; }
+  .tema .nota:first-child .resumen { display: block; margin-bottom: 0.4rem; }
+  .tema:nth-of-type(even) .tema__rejilla { grid-template-columns: 1fr 1.25fr; }
+  .tema:nth-of-type(even) .nota:first-child { grid-column: 2; }
+  .tema:nth-of-type(even) .nota:not(:first-child) { grid-column: 1; }
+  .nota { grid-template-columns: 9rem 1fr; }
+  .nota img { aspect-ratio: 1; }
+}
+/* Artículo */
+.articulo__cabeza { padding: 1.4rem var(--borde-pagina) 0; max-width: 64rem; margin: 0 auto; }
+.articulo__cabeza h1 { margin: 0.4rem 0 0.8rem; font-size: clamp(2.3rem, 8.5vw, 4.4rem); }
+.articulo__cabeza .entradilla { font-size: 1.25rem; max-width: 42rem; margin: 0 0 0.8rem; }
+.articulo__foto { margin: 1.6rem auto 0; max-width: 78rem; }
+.articulo__foto img { width: 100%; height: clamp(16rem, 48vw, 36rem); object-fit: cover; }
+.articulo__foto figcaption { font-size: 0.95rem; color: var(--anil-suave); padding: 0.5rem var(--borde-pagina) 0; }
+@media (min-width: 1250px) { .articulo__foto img { border-radius: 24px; } }
+.articulo__cuerpo { display: grid; gap: 1.6rem; padding: 2rem var(--borde-pagina) 1rem; max-width: 74rem; margin: 0 auto; }
+.articulo__cuerpo .texto { font-size: 1.125rem; line-height: 1.68; }
+.articulo__cuerpo .texto h2 { font-size: clamp(1.55rem, 5vw, 2.1rem); scroll-margin-top: 5rem; margin-top: 1.7em; }
+.articulo__cuerpo .texto table { width: 100%; border-collapse: collapse; margin: 1.4rem 0; font-variant-numeric: tabular-nums; line-height: 1.4; }
+.articulo__cuerpo .texto th, .articulo__cuerpo .texto td { text-align: left; padding: 0.7rem 0.6rem 0.7rem 0; border-bottom: 1px solid var(--linea); vertical-align: top; }
+.articulo__cuerpo .texto thead th { border-bottom: 2px solid var(--anil); }
+.indice h2 { font-size: 1.15rem; margin: 0 0 0.4rem; }
+.indice ol { list-style: none; padding: 0; margin: 0; }
+.indice a { display: block; padding: 0.45rem 0; line-height: 1.3; }
+@media (min-width: 1000px) { .articulo__cuerpo { grid-template-columns: 15rem minmax(0, 44rem); gap: 5rem; } .indice { position: sticky; top: 6rem; align-self: start; } }
+.util { background: var(--anil); color: #fff; border-radius: 20px; padding: 1.6rem; margin: 2.4rem 0; }
+.util p { margin: 0 0 1rem; font: 700 1.5rem/1.2 var(--titulos); }
+.fuentes { margin-top: 2.4rem; font-size: 1rem; }
+.articulo__cuerpo .texto .fuentes h2 { font-size: 1.35rem; margin-top: 0; }
+.relacionados { padding: 2.5rem var(--borde-pagina) 3.5rem; }
+.relacionados__lista { display: grid; gap: 1.6rem 3vw; }
+@media (min-width: 800px) { .relacionados__lista { grid-template-columns: repeat(3, 1fr); } .relacionados .nota { grid-template-columns: 1fr; } .relacionados .nota img { aspect-ratio: 3 / 2; } }
+/* Tablas anchas: se deslizan dentro de su hueco, nunca ensanchan la página. */
+.articulo__cuerpo > * { min-width: 0; }
+@media (max-width: 599px) {
+  .articulo__cuerpo table { display: block; overflow-x: auto; font-size: 1rem; }
+  .articulo__cuerpo th, .articulo__cuerpo td { padding-right: 0.7rem; }
+}

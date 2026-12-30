@@ -1,23 +1,32 @@
 ---
 import Base from '../layouts/Base.astro';
+import Cabezal from '../components/Cabezal.astro';
+import Foto from '../components/Foto.astro';
 import fotos from '../datos/fotos.json';
 const licencias: Record<string, string> = {
   CC0: 'https://creativecommons.org/publicdomain/zero/1.0/deed.es',
   'CC BY 2.0': 'https://creativecommons.org/licenses/by/2.0/deed.es',
+  'CC BY 3.0': 'https://creativecommons.org/licenses/by/3.0/deed.es',
 };
 ---
 <Base titulo="Créditos de las fotos" descripcion="Autores y licencias de las fotos de ambiente que usa esta web.">
-  <div class="contenedor">
-    <header class="encabezado">
-      <h1>Créditos de las fotos</h1>
-      <p>Son fotos de ambiente con licencia libre. No muestran los productos del catálogo.</p>
-    </header>
-    <ul>
+  <Cabezal tono="sereno" titulo="Créditos de las fotos">
+    <p>Son fotos de ambiente con licencia libre. Ninguna muestra un producto del catálogo.</p>
+  </Cabezal>
+  <div class="zona">
+    <ul class="creditos">
       {fotos.map((f) => (
         <li>
-          <a href={f.enlace}>{f.alt}</a> Foto de {f.autor}, <a href={licencias[f.licencia]} rel="license">{f.licencia}</a>. {f.cambios}
+          <Foto id={f.id} sizes="(min-width: 800px) 22vw, 45vw" />
+          <p><a href={f.enlace}>{f.autor}</a><br />{licencias[f.licencia] ? <a href={licencias[f.licencia]} rel="license">{f.licencia}</a> : f.licencia}. {f.cambios}</p>
         </li>
       ))}
     </ul>
   </div>
 </Base>
+<style>
+  .creditos { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem 1rem; }
+  .creditos :global(img) { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+  .creditos p { margin: 0.5rem 0 0; font-size: 0.95rem; line-height: 1.45; overflow-wrap: anywhere; }
+  @media (min-width: 800px) { .creditos { grid-template-columns: repeat(4, 1fr); } }
+</style>

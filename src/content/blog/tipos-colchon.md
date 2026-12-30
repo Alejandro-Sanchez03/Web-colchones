@@ -1,33 +1,61 @@
 ---
-titulo: "Espuma, látex, muelles o híbrido: cómo elegir según tu caso"
-descripcion: "Las cuatro familias de colchón (espuma viscoelástica, muelles ensacados, híbrido y látex), sus diferencias y qué mirar en la ficha técnica."
+titulo: "Espuma, muelles, híbrido o látex: qué cambia de verdad"
+descripcion: "Calor, rebote, movimiento y peso. Una tabla para compararlos y a quién le va bien cada uno."
 fecha: 2026-12-28
-orden: 4
+actualizado: 2026-12-30
+orden: 7
+categoria: "Colchones"
+foto: "latex"
+enlace:
+  frase: "Pon en orden lo que más te importa."
+  texto: "Ver qué tipo encaja conmigo"
+  url: "/calculadora/"
 fuentes:
-  - texto: "Sleep Foundation: tipos de colchón"
+  - texto: "Sleep Foundation: tipos de colchón (en inglés)"
     url: "https://www.sleepfoundation.org/mattress-information/mattress-types"
-  - texto: "Rtings: tipos de colchón"
-    url: "https://www.rtings.com/mattress/learn/mattress-types"
+  - texto: "Amerisleep: espuma viscoelástica frente a látex (en inglés; es un fabricante)"
+    url: "https://amerisleep.com/blog/memory-foam-vs-latex/"
+  - texto: "OCU: firmeza de los colchones"
+    url: "https://www.ocu.org/vivienda-y-energia/colchones/noticias/colchones-firmeza"
 ---
 
-Hay cuatro familias de colchón que encuentras en casi todas las tiendas. Cada una tiene sus ventajas y sus límites.
+Por fuera son casi iguales. La diferencia está en el núcleo y en las capas de arriba.
 
-## Las cuatro familias
+## Los cuatro tipos en una tabla
 
-- **Espuma viscoelástica:** se amolda al cuerpo. Suele retener más calor.
-- **Muelles ensacados:** cada muelle va en su propia funda y se mueve por separado, lo que suele aislar mejor el movimiento entre dos personas.
-- **Híbrido:** combina muelles con capas de espuma o de látex.
-- **Látex:** suele ser más elástico y transpirable que la espuma compacta.
+Resumimos lo que dice Sleep Foundation de cada familia en general. Un modelo concreto puede comportarse distinto.
 
-## No hay un tipo mejor para todos
+| Tipo | Puntos fuertes | Puntos débiles |
+|---|---|---|
+| Espuma | Reparte la presión, aísla el movimiento, no hace ruido | Retiene calor, bordes más blandos, poco rebote |
+| Muelles | Frescos, con rebote, suelen costar menos | Transmiten más movimiento, reparten peor la presión |
+| Híbrido | Equilibrado y fresco | Pesa más y suele costar más |
+| Látex | Rebote, frescura, duración | Pesa mucho, transmite algo de movimiento, precio alto |
 
-La calculadora usa criterios sencillos: calor, número de personas, peso, facilidad para subir el colchón y algunos más. Suma puntos a cada tipo y da el que más tiene como recomendación, con la alternativa siguiente. Es una orientación, no una verdad absoluta.
+## Espuma viscoelástica
+
+Se moldea con el peso y el calor del cuerpo, y vuelve despacio a su forma. A mucha gente le gusta esa sensación de abrazo. Otra se siente atrapada, sobre todo si se mueve mucho.
+
+## Muelles: los ensacados son otra cosa
+
+En los muelles clásicos, los alambres están unidos entre sí. Si uno baja, tira de los de al lado. En los **ensacados**, cada muelle va en su funda de tela y se mueve por separado. Por eso se adaptan mejor y transmiten menos el movimiento.
+
+Cuando leas «colchón de muelles» en una ficha, busca esa palabra.
+
+## Híbrido
+
+Lleva un núcleo de muelles, casi siempre ensacados, y encima varias capas gruesas de espuma, látex o gel. Intenta quedarse con lo bueno de los dos.
+
+Los tres colchones con datos oficiales de nuestro catálogo son de este tipo. Las marcas no siempre lo llaman así: Pikolin describe el Galeón como «viscoelástico de muelles ensacados».
+
+## Látex
+
+Es elástico y te devuelve el empuje, así que cuesta menos girarse. Los agujeros que lo atraviesan ayudan a que circule el aire. Antes de comprarlo, pregunta si es natural, sintético o una mezcla, porque Sleep Foundation advierte de que el sintético dura menos.
 
 ## Qué mirar en la ficha
 
-- El tipo de núcleo y de capas de confort.
-- La altura del colchón, sobre todo si combinas con un canapé.
-- Si se puede enrollar o no.
-- La garantía y las condiciones de devolución.
-
-Puedes probar tu caso en la [calculadora](/calculadora/).
+1. El núcleo: si es de muelles, que diga si son ensacados.
+2. El grosor y el material de las capas de arriba.
+3. La altura total, para sumarla a la del canapé.
+4. Si llega enrollado o en una pieza.
+5. La prueba, la devolución y la garantía.

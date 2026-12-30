@@ -47,7 +47,4 @@ const actual = (href: string) => (ruta === href ? 'page' : href !== '/' && ruta.
   document.addEventListener('click', (e) => {
     if (!barra.contains(e.target as Node)) poner(false);
   });
-  const mirar = () => barra.classList.toggle('barra--solida', window.scrollY > 24);
-  mirar();
-  window.addEventListener('scroll', mirar, { passive: true });
 </script>

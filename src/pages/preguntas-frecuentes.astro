@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Cabezal from '../components/Cabezal.astro';
 
 const preguntas = [
   {
@@ -12,7 +13,7 @@ const preguntas = [
   },
   {
     p: '¿Por qué pone «Consultar en la tienda»?',
-    r: 'Porque ese dato todavía no lo hemos comprobado en la web oficial. Preferimos no poner una cifra que no sabemos si es correcta.',
+    r: 'Porque no lo hemos encontrado en la web de la marca o, en el caso del precio, porque cambia según la medida y la promoción. Preferimos no poner una cifra que quizá no sea correcta.',
   },
   {
     p: '¿Ganáis dinero con los enlaces?',
@@ -36,7 +37,7 @@ const preguntas = [
   },
   {
     p: '¿Dónde compro?',
-    r: 'La web no vende productos. Compra en las tiendas o en las webs oficiales de las marcas, usando los enlaces «Web oficial» de cada ficha.',
+    r: 'La web no vende productos. Compra en las tiendas o en las webs oficiales de las marcas, con el botón «Ver precio» de cada ficha.',
   },
 ];
 
@@ -57,10 +58,8 @@ const jsonld = [
   descripcion="Respuestas cortas sobre la calculadora, los datos que mostramos, las comisiones y los límites de la información de esta web."
   jsonld={jsonld}
 >
-  <section class="seccion">
-    <div class="contenedor texto">
-      <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="/">Inicio</a></li><li>Preguntas frecuentes</li></ol></nav>
-      <h1>Preguntas frecuentes</h1>
+  <Cabezal tono="sereno" titulo="Preguntas frecuentes" />
+  <div class="zona"><div class="texto">
       {
         preguntas.map((x) => (
           <details>
@@ -69,6 +68,5 @@ const jsonld = [
           </details>
         ))
       }
-    </div>
-  </section>
+  </div></div>
 </Base>

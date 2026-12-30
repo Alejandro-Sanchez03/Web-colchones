@@ -123,13 +123,14 @@ export function puntuarColchon({ personas, calor, pesoMaximo, acceso, diferencia
     sumar('muelles', 1, 'Pasáis calor: los muelles dejan circular más aire que la espuma compacta.');
   }
   if (personas === 2) {
-    sumar('muelles', 2, 'Dormís dos personas: los muelles ensacados suelen aislar mejor el movimiento.');
-    sumar('viscoelastica', 1, 'Dormís dos personas: la espuma viscoelástica también aísla bien el movimiento.');
-    sumar('hibrido', 1, 'Dormís dos personas: los híbridos combinan muelles y espuma para reducir el movimiento.');
+    sumar('viscoelastica', 2, 'Dormís dos personas: la espuma viscoelástica es la que menos transmite el movimiento.');
+    sumar('muelles', 1, 'Dormís dos personas: los muelles ensacados transmiten menos movimiento que los muelles unidos entre sí.');
+    sumar('hibrido', 1, 'Dormís dos personas: los híbridos con muelles ensacados reducen el movimiento, aunque menos que la espuma.');
     sumar('latex', -1, 'Dormís dos personas: el látex transmite algo más de movimiento que la espuma.');
   }
   if (diferenciaFuerte) {
-    sumar('muelles', 2, 'Hay bastante diferencia de peso o de postura entre vosotros: los muelles ensacados dan un apoyo más independiente.');
+    sumar('hibrido', 2, 'Hay bastante diferencia de peso o de postura entre vosotros: los muelles ensacados del híbrido ceden cada uno por su cuenta.');
+    sumar('muelles', 2, 'Hay bastante diferencia de peso o de postura entre vosotros: los muelles ensacados ceden cada uno por su cuenta.');
   }
   if (pesoMaximo >= 100) {
     sumar('hibrido', 1, 'Peso alto: el híbrido combina muelles y soporte de espuma.');
@@ -139,8 +140,8 @@ export function puntuarColchon({ personas, calor, pesoMaximo, acceso, diferencia
   if (acceso === 'estrecho') {
     sumar('viscoelastica', 2, 'Acceso estrecho: la espuma se puede enrollar o comprimir para subirla.');
     sumar('latex', 1, 'Acceso estrecho: algunos látex también se enrollan (confirmar en la ficha del modelo).');
-    sumar('muelles', -2, 'Acceso estrecho: los muelles normalmente no se pueden enrollar.');
-    sumar('hibrido', -1, 'Acceso estrecho: los híbridos con muelles suelen subirse en una sola pieza.');
+    sumar('hibrido', 0, 'Acceso estrecho: algunos híbridos de muelles ensacados llegan enrollados. Compruébalo en la ficha.');
+    sumar('muelles', -2, 'Acceso estrecho: muchos colchones de muelles llegan en una sola pieza.');
   }
 
   const orden = [...ORDEN_DESEMPATE].sort(
@@ -196,7 +197,7 @@ export function recomendarCanape({ guardar, paso, pie }) {
     apertura,
     sinEspacio,
     motivos: sinEspacio
-      ? [`Un canapé abatible necesita al menos ${REGLAS.aperturaMinima} cm libres al lado o a los pies por donde se abre. Aquí no hay espacio suficiente.`]
+      ? [`Para ponerte delante y usar un canapé abatible con comodidad contamos con ${REGLAS.aperturaMinima} cm libres al lado o a los pies. Aquí no hay ese espacio.`]
       : [`Se abre por el ${lugar}, donde tienes ${libre} cm libres.`],
   };
 }

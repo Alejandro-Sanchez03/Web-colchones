@@ -8,7 +8,7 @@
     "apertura": null,
     "fuenteOficial": "https://www.flex.es/",
     "identificadoEn": "https://www.leroymerlin.es/productos/pack-colchon-flex-nube-160x190-canape-abatible-flex-madera-25-gris-montaje-incluido-89399877.html",
-    "tipoFuente": "En listados de tienda aparece como «Nube Visco». Pendiente de confirmar en la web oficial. La web oficial de Flex devolvió un error 403 al consultarla desde nuestro entorno; sin comprobar.",
+    "tipoFuente": "En listados de tienda aparece como «Nube Visco». Pendiente de confirmar en la web oficial.",
     "fechaConsulta": "2026-12-28",
     "estado": "pendiente_verificacion",
     "medidas": null,
@@ -25,7 +25,7 @@
     "apertura": null,
     "fuenteOficial": "https://www.flex.es/",
     "identificadoEn": "https://www.carrefour.es/hogar-flex-multielastic-visco/F-1027Z13ezZ1are8/c",
-    "tipoFuente": "Listado de tienda con el nombre «Multielástic Visco». Pendiente de confirmar en la web oficial. La web oficial de Flex devolvió un error 403 al consultarla desde nuestro entorno; sin comprobar.",
+    "tipoFuente": "Listado de tienda con el nombre «Multielástic Visco». Pendiente de confirmar en la web oficial.",
     "fechaConsulta": "2026-12-28",
     "estado": "pendiente_verificacion",
     "medidas": null,
@@ -43,12 +43,30 @@
     "fuenteOficial": "https://www.pikolin.com/es/colchones/colchon-viscoelastico-de-muelles-ensacados-firmeza-media-y-tejido-seaqual-galeon-cm11801",
     "identificadoEn": "https://www.pikolin.com/es/colchones/colchon-viscoelastico-de-muelles-ensacados-firmeza-media-y-tejido-seaqual-galeon-cm11801",
     "tipoFuente": "Ficha oficial de Pikolin: colchón viscoelástico de muelles ensacados con tejido Seaqual. Firmeza media. La ficha indica una altura total de 28 cm.",
-    "fechaConsulta": "2026-12-29",
+    "fechaConsulta": "2026-12-30",
     "estado": "verificado_web_oficial",
     "medidas": "80×182, 80×190, 90×190, 90×200, 105×190, 105×200, 135×182, 135×190, 140×182, 140×190, 140×200, 150×190, 150×200, 160×190, 160×200, 180×190, 180×200 cm",
     "altura": "28 cm",
     "firmeza": "Media",
-    "precio": null
+    "precio": null,
+    "resumen": "Muelles ensacados con viscoelástica y un tejido hecho con poliéster reciclado. Llega enrollado y tiene más medidas que los otros dos.",
+    "capas": [
+      "Tejido Seaqual de poliéster reciclado",
+      "Viscoelástica Viscofoam",
+      "Fibra atérmica",
+      "Capa de poliéter",
+      "Poliéter de alta densidad",
+      "Muelles ensacados Adapt-Tech",
+      "Las mismas capas por debajo, en orden inverso"
+    ],
+    "condiciones": {
+      "prueba": "No consta",
+      "garantia": "No consta",
+      "envio": "Gratuito en Península y Baleares a partir de 35 €. Exprés, en 48/72 horas. No llega a Canarias",
+      "devolucion": "30 días naturales. Pikolin puede cobrar 10 € por acondicionarlo",
+      "nota": "El envío exprés se deja en el portal o a pie de calle, sin retirar el colchón usado. Un pedido exprés no se puede cancelar, pero sí devolver.",
+      "fecha": "2026-12-30"
+    }
   },
   {
     "id": "emma-original",
@@ -60,12 +78,30 @@
     "fuenteOficial": "https://www.emma-colchon.es/colchones/colchon-emma-original/original/",
     "identificadoEn": "https://www.emma-colchon.es/colchones/colchon-emma-original/",
     "tipoFuente": "Ficha oficial de Emma: combina muelles ensacados con espumas. Firmeza media-blanda y 25 cm de altura.",
-    "fechaConsulta": "2026-12-29",
+    "fechaConsulta": "2026-12-30",
     "estado": "verificado_web_oficial",
     "medidas": "90×190, 90×200, 135×190, 140×190, 140×200, 150×190, 150×200, 160×200, 180×200, 200×200 cm",
     "altura": "25 cm",
     "firmeza": "Media-blanda",
-    "precio": null
+    "precio": null,
+    "resumen": "Muelles ensacados en 5 zonas, dos capas de base y espuma viscoelástica encima. La funda se quita y se lava a 40 °C.",
+    "capas": [
+      "Funda extraíble, lavable a 40 °C",
+      "Espuma Airgocell, transpirable",
+      "Espuma viscoelástica MemoryAdapt",
+      "Capa de soporte SupportBase",
+      "Muelles ensacados en 5 zonas, con borde de espuma",
+      "Segunda capa SupportBase",
+      "Funda inferior antideslizante"
+    ],
+    "condiciones": {
+      "prueba": "100 noches",
+      "garantia": "10 años",
+      "envio": "Gratuito. De 1 a 3 semanas",
+      "devolucion": "Gratuita, con recogida en casa",
+      "nota": "La ficha del modelo indica firmeza «media-blanda». La guía general de colchones de Emma lo describe como «media».",
+      "fecha": "2026-12-30"
+    }
   },
   {
     "id": "emma-original-elite",
@@ -77,12 +113,30 @@
     "fuenteOficial": "https://www.emma-colchon.es/colchones/colchon-emma-original-elite/",
     "identificadoEn": "https://www.emma-colchon.es/colchones/colchon-emma-original-elite/",
     "tipoFuente": "Ficha oficial de Emma: capa superior de gel AirGrid, tres capas de espuma y una capa de muelles ensacados. Firmeza media y 27 cm de altura.",
-    "fechaConsulta": "2026-12-29",
+    "fechaConsulta": "2026-12-30",
     "estado": "verificado_web_oficial",
     "medidas": "90×190, 135×190, 150×190, 150×200, 160×200, 180×200, 200×200 cm",
     "altura": "27 cm",
     "firmeza": "Media",
-    "precio": null
+    "precio": null,
+    "resumen": "Lleva una rejilla de gel en la parte de arriba y muelles en 7 zonas. Es 2 cm más alto que el Original.",
+    "capas": [
+      "Funda con Purotex, lavable a 40 °C",
+      "Rejilla de gel AirGrid",
+      "Espuma Airgocell, transpirable",
+      "Espuma viscoelástica MemoryAdapt",
+      "Capa de soporte SupportBase",
+      "Muelles en 7 zonas, rodeados de espuma",
+      "Segunda capa SupportBase",
+      "Funda inferior antideslizante"
+    ],
+    "condiciones": {
+      "prueba": "100 noches",
+      "garantia": "10 años",
+      "envio": "Gratuito. De 1 a 3 semanas",
+      "devolucion": "Gratuita, con recogida en casa",
+      "fecha": "2026-12-30"
+    }
   },
   {
     "id": "emma-canape-v2",
@@ -94,12 +148,20 @@
     "fuenteOficial": "https://www.emma-colchon.es/camas/canape-abatible-emma-v2/",
     "identificadoEn": "https://www.emma-colchon.es/camas/canape-abatible-emma-v2/",
     "tipoFuente": "Ficha oficial de Emma: canapé abatible con sistema SmartLift, en acabado blanco o madera. La ficha no indica si se abre por un lado o por los pies: confirmar antes de comprar.",
-    "fechaConsulta": "2026-12-29",
+    "fechaConsulta": "2026-12-30",
     "estado": "verificado_web_oficial",
     "medidas": "135×190, 150×190, 150×200, 180×200, 200×200 cm",
     "altura": null,
     "firmeza": null,
-    "precio": null
+    "precio": null,
+    "resumen": "Tapa abatible con tejido transpirable y hasta 930 litros dentro. El montaje va incluido.",
+    "condiciones": {
+      "prueba": "30 noches",
+      "garantia": "3 años",
+      "envio": "Gratuito, con montaje. De 2 a 4 semanas",
+      "devolucion": "Gratuita dentro del periodo de prueba",
+      "fecha": "2026-12-30"
+    }
   },
   {
     "id": "flex-madera-25",
@@ -110,7 +172,7 @@
     "apertura": null,
     "fuenteOficial": "https://www.flex.es/",
     "identificadoEn": "https://www.elcorteingles.es/hogar/A46588013-canape-abatible-de-madera-con-2-tapas-25-flex/",
-    "tipoFuente": "Listado de tienda y mención de un canapé Flex de 25 en la web de Flex. Apertura sin confirmar. La web oficial de Flex devolvió un error 403 al consultarla desde nuestro entorno; sin comprobar.",
+    "tipoFuente": "Listado de tienda y mención de un canapé Flex de 25 en la web de Flex. Apertura sin confirmar.",
     "fechaConsulta": "2026-12-28",
     "estado": "pendiente_verificacion",
     "medidas": null,
@@ -127,7 +189,7 @@
     "apertura": null,
     "fuenteOficial": "https://www.flex.es/",
     "identificadoEn": "https://www.colchonexpres.com/canape-abatible-flex-madera-19-tapa-transpirable.html",
-    "tipoFuente": "Listado de tienda. Apertura sin confirmar. La web oficial de Flex devolvió un error 403 al consultarla desde nuestro entorno; sin comprobar.",
+    "tipoFuente": "Listado de tienda. Apertura sin confirmar.",
     "fechaConsulta": "2026-12-28",
     "estado": "pendiente_verificacion",
     "medidas": null,
@@ -144,7 +206,7 @@
     "apertura": "lateral",
     "fuenteOficial": "https://www.flex.es/",
     "identificadoEn": "https://www.colchonexpres.com/canape-abatible-flex-con-apertura-lateral.html",
-    "tipoFuente": "El nombre del listado indica apertura lateral. Confirmar en la ficha oficial. La web oficial de Flex devolvió un error 403 al consultarla desde nuestro entorno; sin comprobar.",
+    "tipoFuente": "El nombre del listado indica apertura lateral. Confirmar en la ficha oficial.",
     "fechaConsulta": "2026-12-28",
     "estado": "pendiente_verificacion",
     "medidas": null,
@@ -161,7 +223,7 @@
     "apertura": null,
     "fuenteOficial": "https://www.flex.es/",
     "identificadoEn": "https://www.elcorteingles.es/hogar/A18500610-canape-abatible-de-madera-tejido-3d-flex/",
-    "tipoFuente": "Listado de tienda. Apertura sin confirmar. La web oficial de Flex devolvió un error 403 al consultarla desde nuestro entorno; sin comprobar.",
+    "tipoFuente": "Listado de tienda. Apertura sin confirmar.",
     "fechaConsulta": "2026-12-28",
     "estado": "pendiente_verificacion",
     "medidas": null,

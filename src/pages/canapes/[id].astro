@@ -1,81 +1,77 @@
 ---
+import '../../styles/catalogo.css';
 import Base from '../../layouts/Base.astro';
 import IlustracionCanape from '../../components/IlustracionCanape.astro';
-import AvisoAfiliado from '../../components/AvisoAfiliado.astro';
+import BotonTienda from '../../components/BotonTienda.astro';
 import productos from '../../datos/productos.json';
-import afiliados from '../../datos/afiliados.json';
-import { enlaceProducto, precioTexto, fechaEspanola, ETIQUETA_TIPO, ETIQUETA_APERTURA } from '../../lib/productos.js';
+import { precioTexto, fechaEspanola, ETIQUETA_TIPO, ETIQUETA_APERTURA } from '../../lib/productos.js';
 
 export function getStaticPaths() {
-  return productos
-    .filter((p) => p.categoria === 'canape')
-    .map((p) => ({ params: { id: p.id }, props: { producto: p } }));
+  return productos.filter((p) => p.categoria === 'canape').map((p) => ({ params: { id: p.id }, props: { producto: p } }));
 }
-
-const { producto: p } = Astro.props;
-const enlace = enlaceProducto(p, afiliados.programas);
-const tipoTexto = p.tipo ? ETIQUETA_TIPO[p.tipo] : 'Sin clasificar';
-const aperturaTexto = p.apertura ? ETIQUETA_APERTURA[p.apertura] : 'Sin confirmar. Consulta la ficha oficial.';
-const cabeceraApertura = p.apertura ? ETIQUETA_APERTURA[p.apertura] + '.' : 'Apertura sin confirmar.';
-const descripcion = `Ficha de ${p.nombre} (${p.marca}): tipo de canapé, apertura y enlace a la web oficial. Medidas y precio: consultar en la tienda.`;
+const p: any = Astro.props.producto;
+const CONSULTAR = 'Consultar en la tienda';
+const comprobado = p.estado === 'verificado_web_oficial';
+const tipo = p.tipo ? ETIQUETA_TIPO[p.tipo] : 'Sin clasificar';
+const medidas: string[] = p.medidas ? p.medidas.replace(/ cm$/, '').split(', ') : [];
+const c = p.condiciones;
+const descripcion = `${p.nombre}, de ${p.marca}: tipo, ${p.categoria === 'colchon' ? 'firmeza, altura' : 'apertura'}, medidas y condiciones, con enlace a la tienda de la marca.`;
 ---
 <Base titulo={p.nombre} descripcion={descripcion}>
-  <section class="seccion">
-    <div class="contenedor">
+  <header class="cabezal cabezal--ficha">
+    <div class="cabezal__texto">
       <nav class="migas" aria-label="Ruta de navegación">
         <ol>
           <li><a href="/">Inicio</a></li>
           <li><a href="/canapes/">Canapés</a></li>
-          <li>{p.nombre}</li>
+          <li aria-current="page">{p.nombre}</li>
         </ol>
       </nav>
-
-      <header class="encabezado ficha-cabecera">
-        <p class="tarjeta__marca">{p.marca} · Canapé</p>
-        <h1>{p.nombre}</h1>
-        <p>Tipo: {tipoTexto}. {cabeceraApertura}</p>
-      </header>
-
-      <div class="aviso">
-        {p.estado === 'pendiente_verificacion' ? (
-          <p><strong>Pendiente de comprobar.</strong> Esta ficha aún no está verificada en la web oficial de la marca. Lo que no sabemos aparece como «Consultar en la tienda».</p>
-        ) : (
-          <p><strong>Datos de la web oficial.</strong> Tomados de la web de la marca el {fechaEspanola(p.fechaConsulta)}. Pueden cambiar: confirma medidas y precio en la tienda. Lo que no sabemos aparece como «Consultar en la tienda».</p>
-        )}
-      </div>
-
-      <div class="calc">
-        <div>
-          <IlustracionCanape apertura={p.apertura ?? null} animar={true} />
-          <p class="dato">La animación es orientativa. Muestra el tipo de apertura, no el diseño exacto del modelo.</p>
-        </div>
-        <div>
-          <div class="tabla-contenedor">
-            <table class="tabla">
-              <tbody>
-                <tr><th scope="row">Tipo</th><td>{tipoTexto}</td></tr>
-                <tr><th scope="row">Apertura</th><td>{aperturaTexto}</td></tr>
-                <tr><th scope="row">Medidas</th><td>{p.medidas ?? 'Consultar en la tienda'}</td></tr>
-                <tr><th scope="row">Altura</th><td>{p.altura ?? 'Consultar en la tienda'}</td></tr>
-                <tr><th scope="row">Precio</th><td>{precioTexto(p)}</td></tr>
-                <tr><th scope="row">Localizado el</th><td>{fechaEspanola(p.fechaConsulta)}</td></tr>
-                <tr>
-                  <th scope="row">Web oficial</th>
-                  <td>
-                    <a href={enlace.href} rel={enlace.afiliado ? 'sponsored' : undefined}>Ir a la web oficial de {p.marca}</a>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <AvisoAfiliado afiliado={enlace.afiliado} />
-          <p class="dato">Sobre el tipo y la apertura: {p.tipoFuente}</p>
-          <p class="acciones">
-            <a class="boton" href="/calculadora/">Comprobar si cabe en mi habitación</a>
-            <a class="boton boton--sec" href={`/comparador/?ids=${p.id}`}>Añadir al comparador</a>
-          </p>
-        </div>
-      </div>
+      <h1>{p.nombre}</h1>
+      <p>{p.resumen ?? `Aún no hemos podido confirmar los datos de este modelo con ${p.marca}. Míralos en su web antes de decidir.`}</p>
+      <dl class="rapido">
+        <div><dt>Tipo</dt><dd>{tipo}</dd></div>
+        <div><dt>Apertura</dt><dd>{p.apertura ? ETIQUETA_APERTURA[p.apertura].replace('Apertura ', '').replace(/^./, (l: string) => l.toUpperCase()) : 'Sin confirmar'}</dd></div>
+      </dl>
+      <BotonTienda producto={p} class="luz luz--grande" />
+      <p class="nota-boton">El precio cambia según la medida y la promoción del día.</p>
     </div>
-  </section>
+    <div>
+      <div class="pieza__dibujo ficha__dibujo"><IlustracionCanape apertura={p.apertura ?? null} animar={true} /></div>
+    </div>
+  </header>
+
+  <div class="zona ficha">
+    <section>
+      <h2>Datos del modelo</h2>
+      <table class="tabla">
+        <tbody>
+          <tr><th scope="row">Marca</th><td>{p.marca}</td></tr>
+          <tr><th scope="row">Tipo</th><td>{tipo}</td></tr>
+          <tr><th scope="row">Apertura</th><td>{p.apertura ? ETIQUETA_APERTURA[p.apertura] : 'Sin confirmar. Pregúntalo en la tienda antes de comprar.'}</td></tr>
+          <tr><th scope="row">Altura</th><td>{p.altura ?? CONSULTAR}</td></tr>
+          <tr><th scope="row">Medidas (cm)</th><td>{medidas.length ? <ul class="chips">{medidas.map((m) => <li>{m}</li>)}</ul> : CONSULTAR}</td></tr>
+          <tr><th scope="row">Precio</th><td>{precioTexto(p)}</td></tr>
+          {c && (
+            <Fragment>
+              <tr><th scope="row">Prueba</th><td>{c.prueba}</td></tr>
+              <tr><th scope="row">Garantía de la marca</th><td>{c.garantia}</td></tr>
+              <tr><th scope="row">Envío</th><td>{c.envio}</td></tr>
+              <tr><th scope="row">Devolución</th><td>{c.devolucion}</td></tr>
+            </Fragment>
+          )}
+        </tbody>
+      </table>
+      <p class="dato" style="margin-top:1rem">
+        {p.tipoFuente} {comprobado ? `Consultado el ${fechaEspanola(c?.fecha ?? p.fechaConsulta)}. Las condiciones pueden cambiar: confírmalas en la tienda.` : `Visto el ${fechaEspanola(p.fechaConsulta)}.`} {c?.nota}
+        {c?.garantia === 'No consta' && ' «No consta» quiere decir que no lo encontramos en su web.'}
+      </p>
+    </section>
+    <aside class="siguiente">
+      <h2>¿Podrás abrirlo?</h2>
+      <p>Escribe las medidas de tu habitación y verás el hueco que queda a cada lado de la cama.</p>
+      <a class="tinta" href="/calculadora/">Hacer el cálculo</a>
+      <a class="borde" href={`/comparador/?ids=${p.id}`}>Compararlo con otro</a>
+    </aside>
+  </div>
 </Base>

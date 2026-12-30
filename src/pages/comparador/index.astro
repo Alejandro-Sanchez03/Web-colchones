@@ -1,11 +1,14 @@
 ---
-import Base from '../layouts/Base.astro';
-import productos from '../datos/productos.json';
-import afiliados from '../datos/afiliados.json';
-import { enlaceProducto, fichaRuta, precioTexto, fechaEspanola, ETIQUETA_TIPO, ETIQUETA_APERTURA } from '../lib/productos.js';
+import '../../styles/catalogo.css';
+import Cabezal from '../../components/Cabezal.astro';
+import Base from '../../layouts/Base.astro';
+import productos from '../../datos/productos.json';
+import afiliados from '../../datos/afiliados.json';
+import { enlaceProducto, fichaRuta, precioTexto, fechaEspanola, ETIQUETA_TIPO, ETIQUETA_APERTURA } from '../../lib/productos.js';
 
 // Los datos del comparador se preparan al construir la web. Los enlaces de afiliado solo aparecen si hay programas activos.
-const items = productos.map((p) => {
+const enOrden = [...productos].sort((a, b) => Number(b.estado === 'verificado_web_oficial') - Number(a.estado === 'verificado_web_oficial'));
+const items = enOrden.map((p) => {
   const e = enlaceProducto(p, afiliados.programas);
   return {
     id: p.id,
@@ -29,30 +32,23 @@ const items = productos.map((p) => {
   titulo="Comparador"
   descripcion="Compara hasta tres colchones o canapés lado a lado: tipo, apertura, medidas, precio y enlace oficial. Lo que no está comprobado dice «Consultar en la tienda»."
 >
-  <section class="seccion">
-    <div class="contenedor">
-      <nav class="migas" aria-label="Ruta de navegación">
-        <ol>
-          <li><a href="/">Inicio</a></li>
-          <li>Comparador</li>
-        </ol>
-      </nav>
-      <header class="encabezado">
-        <h1>Comparador</h1>
-        <p>Elige hasta tres productos y compáralos lado a lado. La selección queda en la dirección de la página, así que puedes compartirla.</p>
-      </header>
-
-      <fieldset>
-        <legend>Elige hasta tres productos</legend>
-        <div class="lista-checks" id="lista-checks"></div>
-        <p class="dato" id="estado-comparador" aria-live="polite"></p>
-      </fieldset>
-
-      <div id="tabla-comparador" class="tabla-contenedor"></div>
-
-      <div class="aviso">
-        <p>No mostramos precios: varían según la medida y la promoción. Las medidas, la altura y la firmeza aparecen cuando la ficha oficial las indica; si no, dice «Consultar en la tienda».</p>
-      </div>
+  <Cabezal tono="alba" titulo="Uno al lado del otro" foto="dos-camas">
+    <Fragment slot="miga">Comparador</Fragment>
+    <p>Elige hasta tres colchones o canapés y mira en qué se diferencian. Puedes copiar la dirección de la página para compartirlo.</p>
+  </Cabezal>
+  <div class="zona">
+    <fieldset>
+      <legend>Elige hasta tres productos</legend>
+      <div class="lista-checks" id="lista-checks"></div>
+      <p class="dato" id="estado-comparador" aria-live="polite" style="margin-top:.8rem"></p>
+    </fieldset>
+    <div id="tabla-comparador" class="tabla-contenedor" tabindex="0" role="region" aria-label="Tabla comparativa"></div>
+  </div>
+  <section class="zona" style="padding-top:0">
+    <div class="enlace-duelo">
+      <h2>Emma Original, Elite+ y Pikolin Galeón</h2>
+      <p>La comparativa completa de los tres, con prueba, garantía y envío.</p>
+      <a class="luz" href="/comparador/emma-original-elite-pikolin-galeon/">Ver la comparativa</a>
     </div>
   </section>
 
@@ -124,9 +120,9 @@ const items = productos.map((p) => {
         ['Altura', (it) => it.altura || 'Consultar en la tienda'],
         ['Firmeza', (it) => it.firmeza || 'Consultar en la tienda'],
         ['Precio', (it) => it.precioTexto],
-        ['Localizado el', (it) => it.fechaTexto],
+        ['Datos consultados el', (it) => it.fechaTexto],
         ['Ficha', (it) => enlace(it.ficha, 'Ver ficha')],
-        ['Web oficial', (it) => enlace(it.href, `Web oficial de ${it.marca}`, it.afiliado)],
+        ['Tienda', (it) => enlace(it.href, `Ver precio en ${it.marca}`, it.afiliado)],
       ];
       const table = document.createElement('table');
       table.className = 'tabla comparador-tabla';
@@ -162,6 +158,11 @@ const items = productos.map((p) => {
       });
       table.append(tbody);
       tabla.replaceChildren(table);
+      if (sel.some((it) => it.afiliado)) {
+        const nota = parrafo('Los enlaces a la tienda son de afiliado. Si compras por aquí, podemos recibir una comisión sin coste para ti. Esto no cambia el orden ni los resultados.');
+        nota.className = 'aviso-afiliado';
+        tabla.append(nota);
+      }
     }
 
     function actualizar() {

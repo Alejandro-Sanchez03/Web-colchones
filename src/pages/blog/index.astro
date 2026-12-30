@@ -1,39 +1,34 @@
 ---
+import '../../styles/blog.css';
 import Base from '../../layouts/Base.astro';
+import Cabezal from '../../components/Cabezal.astro';
+import Foto from '../../components/Foto.astro';
+import Nota from '../../components/Nota.astro';
 import { getCollection } from 'astro:content';
+import { CATEGORIAS, minutosLectura } from '../../lib/blog.js';
 
 const entradas = (await getCollection('blog')).sort((a, b) => a.data.orden - b.data.orden);
+const destacado = entradas.find((e) => e.data.destacado) ?? entradas[0];
+const temas = CATEGORIAS.map((c) => ({ ...c, notas: entradas.filter((e) => e.data.categoria === c.nombre && e.id !== destacado.id) })).filter((c) => c.notas.length);
 ---
-<Base
-  titulo="Blog"
-  descripcion="Guías cortas para medir tu habitación, elegir firmeza, colchón y canapé, y resolver los problemas de espacio más comunes. Con fuentes en cada artículo."
->
-  <section class="seccion">
-    <div class="contenedor">
-      <nav class="migas" aria-label="Ruta de navegación">
-        <ol>
-          <li><a href="/">Inicio</a></li>
-          <li>Blog</li>
-        </ol>
-      </nav>
-      <header class="encabezado">
-        <h1>Blog</h1>
-        <p>Artículos orientativos sobre medidas, firmeza, tipos de colchón y canapé. Cada artículo enumera sus fuentes al final. Si buscas una cifra concreta para tu caso, usa la <a href="/calculadora/">calculadora</a>.</p>
-      </header>
-
-      <div class="rejilla">
-        {
-          entradas.map((e) => (
-            <a class="tarjeta" href={`/blog/${e.id}/`}>
-              <h2>{e.data.titulo}</h2>
-              <p class="dato">{e.data.descripcion}</p>
-              <p class="nota-precio">
-                {e.data.fecha.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}
-              </p>
-            </a>
-          ))
-        }
-      </div>
+<Base titulo="Blog" descripcion="Artículos para medir tu habitación, elegir colchón y canapé y comprar sin sorpresas. Con las fuentes al final de cada uno.">
+  <Cabezal tono="revista" titulo="Consultar con la almohada">
+    <Fragment slot="miga">Blog</Fragment>
+  </Cabezal>
+  <article class="destacado">
+    <Foto id={destacado.data.foto} prioridad decorativa />
+    <div>
+      <p>{destacado.data.categoria}, {minutosLectura(destacado.body ?? '')} min de lectura</p>
+      <h2><a href={`/blog/${destacado.id}/`}>{destacado.data.titulo}</a></h2>
+      <p>{destacado.data.descripcion}</p>
     </div>
-  </section>
+  </article>
+  <nav aria-label="Temas del blog"><ul class="temas">{temas.map((t) => <li><a href={`#${t.id}`}>{t.nombre}</a></li>)}</ul></nav>
+  {temas.map((t) => (
+    <section class="tema" id={t.id} aria-labelledby={`t-${t.id}`}>
+      <h2 id={`t-${t.id}`}>{t.nombre}</h2>
+      <div class="tema__rejilla">{t.notas.map((e, i) => <Nota entrada={e} sizes={i ? '9rem' : undefined} />)}</div>
+    </section>
+  ))}
+  <div class="zona"></div>
 </Base>

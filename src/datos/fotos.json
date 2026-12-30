@@ -133,5 +133,215 @@
     "licencia": "CC BY 2.0",
     "enlace": "https://commons.wikimedia.org/wiki/File:Cozy_bedroom_with_two_beds_window_and_wall_art_in_a_simple_setting.jpg",
     "cambios": "Recortada y comprimida."
+  },
+  {
+    "id": "vacia",
+    "anchos": [
+      480,
+      960,
+      1600
+    ],
+    "ancho": 1600,
+    "alto": 1200,
+    "alt": "Habitación casi vacía con un colchón en el suelo, una mesa y una ventana.",
+    "autor": "Bleekman",
+    "licencia": "CC BY 3.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Bleekman_zimmer.jpg",
+    "cambios": "Reducida y comprimida."
+  },
+  {
+    "id": "mantas",
+    "anchos": [
+      480,
+      960,
+      1600
+    ],
+    "ancho": 1600,
+    "alto": 1041,
+    "alt": "Mantas de punto dobladas y apiladas sobre una mesa de madera.",
+    "autor": "Kelly Sikkema",
+    "licencia": "CC0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Kelly_Sikkema_2016-03-09_(Unsplash).jpg",
+    "cambios": "Reducida y comprimida."
+  },
+  {
+    "id": "furgoneta",
+    "anchos": [
+      480,
+      960,
+      1600
+    ],
+    "ancho": 1600,
+    "alto": 2133,
+    "alt": "Interior de una furgoneta de mudanzas con mantas, cajas y una carretilla.",
+    "autor": "Mattes",
+    "licencia": "Dominio público",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Bozen_1_(354).JPG",
+    "cambios": "Reducida y comprimida."
+  },
+  {
+    "id": "gato-gris",
+    "anchos": [
+      480,
+      960,
+      1600
+    ],
+    "ancho": 1600,
+    "alto": 1601,
+    "alt": "Gato atigrado tumbado sobre una cama blanca, mirando a la cámara.",
+    "autor": "Tom Thai",
+    "licencia": "CC BY 2.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Brown_Tabby_Scottish_Fold_(2009;_cropped_2024).jpg",
+    "cambios": "Reducida y comprimida."
+  },
+  {
+    "id": "edredon",
+    "anchos": [
+      480,
+      960,
+      1600
+    ],
+    "ancho": 1600,
+    "alto": 1068,
+    "alt": "Edredón blanco revuelto junto a una cortina clara.",
+    "autor": "Jason Trbovich",
+    "licencia": "CC BY 2.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Early_morning_(rest_your_head_remix)_(27978908915).jpg",
+    "cambios": "Reducida y comprimida."
+  },
+  {
+    "id": "laminas",
+    "anchos": [
+      480,
+      960,
+      1600
+    ],
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Cama de madera clara sin colchón, con la base de láminas a la vista.",
+    "autor": "Øyvind Holmstad",
+    "licencia": "CC0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Fjellg%C3%A5rd_-7.JPG",
+    "cambios": "Reducida y comprimida."
+  },
+  {
+    "id": "mesilla",
+    "anchos": [
+      480,
+      960,
+      1600
+    ],
+    "ancho": 1600,
+    "alto": 1200,
+    "alt": "Cama con cabecero tapizado y una mesilla de cajones pegada a un lado.",
+    "autor": "Ajay Suresh",
+    "licencia": "CC BY 2.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Bed_%26_Nightstand_(49875912823).jpg",
+    "cambios": "Reducida y comprimida."
+  },
+  {
+    "id": "dormitorio-gris",
+    "anchos": [
+      480,
+      960,
+      1600
+    ],
+    "ancho": 1600,
+    "alto": 1200,
+    "alt": "Dormitorio con una cama gris y espacio libre alrededor.",
+    "autor": "Ajay Suresh",
+    "licencia": "CC BY 2.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Full_Bedroom_Set_(49875913003).jpg",
+    "cambios": "Reducida y comprimida."
+  },
+  {
+    "id": "colchon-solo",
+    "anchos": [
+      480,
+      960,
+      1600
+    ],
+    "ancho": 1600,
+    "alto": 1200,
+    "alt": "Colchón sin sábanas sobre una base de madera, iluminado de lado.",
+    "autor": "Masahiko OHKUBO",
+    "licencia": "CC BY 2.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:History_of_Mattresses.jpg",
+    "cambios": "Reducida y comprimida."
+  },
+  {
+    "id": "latex",
+    "anchos": [
+      480,
+      960,
+      1600
+    ],
+    "ancho": 1600,
+    "alto": 1200,
+    "alt": "Bloque de látex visto de cerca, con hileras de agujeros.",
+    "autor": "Pfaerrich",
+    "licencia": "Dominio público",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Latexkern.jpg",
+    "cambios": "Reducida y comprimida."
+  },
+  {
+    "id": "abuhardillado",
+    "anchos": [
+      480,
+      960,
+      1600
+    ],
+    "ancho": 1600,
+    "alto": 1068,
+    "alt": "Dormitorio abuhardillado con la cama entre la ventana y la pared.",
+    "autor": "Shixart1985",
+    "licencia": "CC BY 2.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Modern_bedroom_design_in_a_stylish_hotel_room_featuring_geometric_patterns_and_soft_linens.jpg",
+    "cambios": "Reducida y comprimida."
+  },
+  {
+    "id": "cama-azul",
+    "anchos": [
+      480,
+      960,
+      1600
+    ],
+    "ancho": 1600,
+    "alto": 1200,
+    "alt": "Cama de matrimonio con una manta azul y un cabecero naranja.",
+    "autor": "Benoît Prieur",
+    "licencia": "CC0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Un_lit_-_h%C3%B4tel_Les_Nomades_(Beaune).jpg",
+    "cambios": "Reducida y comprimida."
+  },
+  {
+    "id": "cuarto-amplio",
+    "anchos": [
+      480,
+      960,
+      1600
+    ],
+    "ancho": 1600,
+    "alto": 1205,
+    "alt": "Habitación amplia con la cama al fondo, bajo la ventana.",
+    "autor": "Andy Li",
+    "licencia": "CC0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Room_with_1_Queen_Bed_-_Sonder_Rose_(Rotterdam)_2024-12-01.jpg",
+    "cambios": "Reducida y comprimida."
+  },
+  {
+    "id": "cortinas",
+    "anchos": [
+      480,
+      960,
+      1600
+    ],
+    "ancho": 1600,
+    "alto": 2397,
+    "alt": "Almohadas blancas junto a unas cortinas por las que entra luz.",
+    "autor": "Shixart1985",
+    "licencia": "CC BY 2.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Cozy_modern_bedroom_with_plush_pillows_and_elegant_drapes_in_bright_daylight.jpg",
+    "cambios": "Reducida y comprimida."
   }
 ]

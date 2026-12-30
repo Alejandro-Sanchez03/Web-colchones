@@ -1,4 +1,6 @@
 ---
+import '../styles/calculadora.css';
+import Cabezal from '../components/Cabezal.astro';
 import Base from '../layouts/Base.astro';
 import productos from '../datos/productos.json';
 import afiliados from '../datos/afiliados.json';
@@ -34,24 +36,15 @@ const jsonld = [
   },
 ];
 
-// Fuentes consultadas a través del buscador. Son las páginas que aparecieron en los resultados.
+// Páginas abiertas y leídas el 30/12/2026.
 const fuentesReglas = [
   { texto: 'Sleep Foundation: firmeza del colchón según el peso y la postura', url: 'https://www.sleepfoundation.org/mattress-guidance/mattress-firmness' },
-  { texto: 'Sleep Foundation: cómo elegir un colchón', url: 'https://www.sleepfoundation.org/articles/how-to-choose-a-mattress' },
   { texto: 'Sleep Foundation: tipos de colchón', url: 'https://www.sleepfoundation.org/mattress-information/mattress-types' },
   { texto: 'OCU: firmeza de los colchones', url: 'https://www.ocu.org/vivienda-y-energia/colchones/noticias/colchones-firmeza' },
-  { texto: 'Amerisleep: espuma viscoelástica frente a látex (calor)', url: 'https://amerisleep.com/blog/memory-foam-vs-latex/' },
-  { texto: 'Rtings: tipos de colchón (calor y transpiración)', url: 'https://www.rtings.com/mattress/learn/mattress-types' },
-  { texto: 'National Mattress: aislamiento del movimiento en pareja', url: 'https://www.nationalmattress.ca/knowledge-base/how-well-does-this-mattress-isolate-motion-for-couples-3/' },
-  { texto: 'Mattress Stores Los Angeles: muelles ensacados y pareja', url: 'https://mattressstoreslosangeles.com/blogs/mattress-buying-guide/are-pocket-spring-mattresses-good-for-couples-motion-isolation-tested' },
-  { texto: 'Cedreo: cuánto mide una habitación normal', url: 'https://cedreo.com/es/blog/cuanto-mide-una-habitacion-normal/' },
-  { texto: 'Coohom: medidas de una cama de 90 y espacio para planificar', url: 'https://www.coohom.com/article/medidas-de-una-cama-de-90-gu%C3%ADa-pr%C3%A1ctica-para-planificar-el-espacio' },
   { texto: 'Decowood: guía de medidas de muebles (PDF)', url: 'https://media.decowood.com/web/pdf/measurement_guide_es.pdf' },
-  { texto: 'Grupo Puma: guía de accesibilidad del dormitorio (PDF, 80 cm de paso)', url: 'https://www.grupopuma.com/uploads/adjuntos/f1556-consejo-pro-18_gp.pdf' },
-  { texto: 'Itemfits: colchón por escaleras', url: 'https://itemfits.com/es/fit/stairs/mattress' },
-  { texto: 'Itemfits: colchón por ascensor', url: 'https://itemfits.com/es/fit/elevator/mattress' },
+  { texto: '¡Hola!: medidas mínimas de cada habitación', url: 'https://www.hola.com/decoracion/20230307227316/medidas-minimas-habitacion-mueble-basicos-am/' },
+  { texto: '¡Hola!: almacenaje en dormitorios pequeños', url: 'https://www.hola.com/decoracion/20260226885983/laura-martinez-interiorista-ideas-almacenaje-dormitorios-pequenos/' },
   { texto: 'Colchón Exprés: colchones al vacío y enrollados', url: 'https://www.colchonexpres.com/blog/colchones-al-vacio' },
-  { texto: 'El Español: guía para comprar un canapé', url: 'https://www.elespanol.com/imprescindibles/20260616/guia-comprar-canape-perfecto-capacidad-materiales-consejos-elegir/1003744287486_0.html' },
 ];
 ---
 <Base
@@ -59,45 +52,29 @@ const fuentesReglas = [
   descripcion="Calcula si la cama cabe, cuánto paso queda, la firmeza orientativa y qué tipo de colchón y canapé encajan. Todo en tu navegador, sin guardar datos."
   jsonld={jsonld}
 >
-  <section class="seccion">
-    <div class="contenedor">
-      <nav class="migas" aria-label="Ruta de navegación">
-        <ol>
-          <li><a href="/">Inicio</a></li>
-          <li>Calculadora</li>
-        </ol>
-      </nav>
-
-      <header class="encabezado">
-        <h1>Calculadora: colchón y canapé a la vez</h1>
-        <p>
-          Responde a unas preguntas sobre tu habitación, tu cama y cómo dormís. Te decimos si la cama cabe, cuánto paso queda,
-          qué firmeza orientativa necesitáis, qué tipo de colchón y de canapé encajan y hasta tres conjuntos del catálogo.
-          Todo se calcula en tu navegador: no guardamos ni enviamos tus datos.
-        </p>
-        <div class="aviso">
-          <p>Son orientaciones generales, no consejo médico. Si tienes dolor o alguna necesidad de salud, consulta a tu médico o fisioterapeuta.</p>
-        </div>
-        <noscript>
-          <div class="aviso aviso--error"><p>Esta calculadora necesita JavaScript activado en el navegador. Sin él no podemos mostrar el resultado.</p></div>
-        </noscript>
-      </header>
+  <Cabezal tono="plano" titulo="¿Cabe? Vamos a medirlo">
+    <Fragment slot="miga">Calculadora</Fragment>
+    <p>Escribe las medidas de tu habitación y cuenta cómo dormís. Verás un plano a escala, el paso que queda y qué colchón y canapé encajan.</p>
+    <p>Tus datos no salen de tu dispositivo.</p>
+  </Cabezal>
+  <div class="zona">
+      <noscript>
+        <div class="aviso aviso--error"><p>Esta calculadora necesita JavaScript. Actívalo en el navegador para ver el resultado.</p></div>
+      </noscript>
 
       <div id="vista-compartida" class="aviso" hidden>
         <h2 class="visually-hidden">Resultado compartido</h2>
         <p><strong>Estás viendo un resultado compartido.</strong> El enlace solo incluye el resultado y las medidas de la habitación y de la cama. No incluye peso, postura, calor ni presupuesto.</p>
         <div id="compartido-resumen"></div>
-        <p><a class="boton boton--sec boton--pequeno" href="/calculadora/">Hacer mi propio cálculo</a></p>
+        <p><a class="borde corto" href="/calculadora/">Hacer mi propio cálculo</a></p>
       </div>
 
       <div class="calc">
         <form id="formulario" class="formulario" novalidate aria-describedby="ayuda-formulario">
-          <p id="ayuda-formulario" class="dato">
-            Rellena los campos. El resultado se actualiza al cambiar cualquier dato. En móvil lo verás debajo del formulario.
-          </p>
+          <p id="ayuda-formulario" class="dato">El resultado cambia solo, según escribes.</p>
 
           <fieldset>
-            <legend>1. La habitación</legend>
+            <legend>La habitación</legend>
             <div class="campos campos--dos">
               <div>
                 <label for="habitacionLargo">Largo de la habitación (cm) <span class="ayuda">De pared a pared, sin zócalos.</span></label>
@@ -111,7 +88,7 @@ const fuentesReglas = [
           </fieldset>
 
           <fieldset>
-            <legend>2. La cama</legend>
+            <legend>La cama</legend>
             <div class="campos campos--dos">
               <div>
                 <label for="camaAncho">Ancho del colchón o canapé (cm)</label>
@@ -125,7 +102,7 @@ const fuentesReglas = [
           </fieldset>
 
           <fieldset>
-            <legend>3. Quién duerme y cómo</legend>
+            <legend>Quién duerme y cómo</legend>
             <div class="campos">
               <div>
                 <span class="ayuda">¿Cuántas personas dormís en la cama?</span>
@@ -173,7 +150,7 @@ const fuentesReglas = [
           </fieldset>
 
           <fieldset>
-            <legend>4. Qué quieres guardar debajo</legend>
+            <legend>Qué quieres guardar debajo</legend>
             <div class="opciones" role="radiogroup" aria-label="Qué guardar">
               <label><input type="radio" name="guardar" value="nada" checked /><span>Nada</span></label>
               <label><input type="radio" name="guardar" value="ropa" /><span>Ropa de cama o cosas ligeras</span></label>
@@ -182,7 +159,7 @@ const fuentesReglas = [
           </fieldset>
 
           <fieldset>
-            <legend>5. Acceso a la vivienda</legend>
+            <legend>Acceso a la vivienda</legend>
             <div class="opciones" role="radiogroup" aria-label="Acceso a la vivienda">
               <label><input type="radio" name="acceso" value="normal" checked /><span>Ascensor amplio o escalera normal</span></label>
               <label><input type="radio" name="acceso" value="estrecho" /><span>Ascensor pequeño o escalera estrecha</span></label>
@@ -196,7 +173,7 @@ const fuentesReglas = [
           </fieldset>
 
           <fieldset>
-            <legend>6. Presupuesto</legend>
+            <legend>Presupuesto</legend>
             <div>
               <label for="presupuesto">Presupuesto aproximado del conjunto</label>
               <select id="presupuesto" name="presupuesto">
@@ -208,10 +185,10 @@ const fuentesReglas = [
             </div>
           </fieldset>
 
-          <button type="submit" class="boton">Calcular</button>
+          <button type="submit" class="luz ir">Ver mi resultado</button>
         </form>
 
-        <section class="calc__resultado" aria-labelledby="titulo-resultado">
+        <section class="calc__resultado" id="tu-resultado" aria-labelledby="titulo-resultado">
           <h2 id="titulo-resultado">Tu resultado</h2>
           <div id="errores" class="aviso aviso--error" role="alert" hidden></div>
           <div id="vacio" class="aviso"><p>Rellena los datos para ver el resultado.</p></div>
@@ -240,6 +217,7 @@ const fuentesReglas = [
             </div>
 
             <div id="avisos"></div>
+            <p class="dato">Es una orientación general, no un consejo médico. Si tienes dolor o alguna necesidad de salud, consulta a tu médico o fisioterapeuta.</p>
 
             <section class="bloque" aria-labelledby="titulo-conjuntos">
               <h3 id="titulo-conjuntos">Conjuntos del catálogo (hasta 3)</h3>
@@ -253,7 +231,7 @@ const fuentesReglas = [
               <div class="caja-compartir">
                 <label class="visually-hidden" for="enlace">Enlace para compartir</label>
                 <input id="enlace" type="text" readonly />
-                <button type="button" class="boton boton--sec boton--pequeno" id="copiar">Copiar enlace</button>
+                <button type="button" class="borde corto" id="copiar">Copiar enlace</button>
               </div>
               <p id="copiado" class="dato" role="status"></p>
             </section>
@@ -261,47 +239,47 @@ const fuentesReglas = [
         </section>
       </div>
 
-      <section class="seccion" id="reglas" aria-labelledby="titulo-reglas">
-        <h2 id="titulo-reglas">Las reglas que usamos y sus fuentes</h2>
+      <section id="reglas" aria-labelledby="titulo-reglas">
+        <h2 id="titulo-reglas">Cómo hacemos las cuentas</h2>
         <p>
           Estas reglas son orientativas. Están resumidas de las fuentes que indicamos y de criterios propios de esta web, que marcamos como tales.
           No sustituyen a la ficha técnica de cada fabricante ni a la opinión de un profesional.
         </p>
         <dl class="reglas">
-          <dt>1. ¿Cabe la cama y cuánto paso queda?</dt>
+          <dt>¿Cabe la cama y cuánto paso queda?</dt>
           <dd>La cama se coloca pegada a una pared. Comparamos dos formas: con su largo siguiendo el largo de la habitación («a lo largo») o atravesada. Elegimos la que deja más paso libre junto a la cama. Medimos la habitación de pared a pared: si hay radiadores, armarios o cabeceros que sobresalen, réstalos tú. Criterio propio de esta web.</dd>
 
-          <dt>2. Qué significa cada nivel de paso</dt>
-          <dd>Cómodo: 80 cm o más. Justo: de 60 a 79 cm. Estrecho: menos de 60 cm. Sin paso: la cama ocupa todo el ancho. Varias guías de decoración consultadas dan cifras de entre 56 y 90 cm, y 60 cm es la que más se repite. La guía de accesibilidad de Grupo Puma indica 80 cm para zonas de paso. Los umbrales concretos son criterio propio de esta web.</dd>
+          <dt>Qué significa cada nivel de paso</dt>
+          <dd>Cómodo: 80 cm o más. Justo: de 60 a 79 cm. Estrecho: menos de 60 cm. Sin paso: la cama ocupa todo el ancho. Decowood aconseja dejar entre 60 y 90 cm alrededor de la cama. ¡Hola! habla de 50 cm como mínimo. Los niveles son un criterio propio de esta web.</dd>
 
-          <dt>3. Firmeza según el peso</dt>
-          <dd>Partimos de la tabla de firmeza de Sleep Foundation, que relaciona el peso con una firmeza blanda, media o firme. Hasta unos 59 kg, la base va de blanda a media-blanda; entre 59 y 104 kg, de media-blanda a media-firme; a partir de unos 104 kg, de media-firme a firme. Los valores intermedios se calculan proporcionalmente. La escala va de 1 a 10 y es solo orientativa: Cada marca usa sus propias etiquetas: compara siempre con la ficha técnica.</dd>
+          <dt>Firmeza según el peso</dt>
+          <dd>Partimos de la tabla de Sleep Foundation. Hasta unos 59 kg, la base va de blanda a media-blanda. Entre 59 y 104 kg, de media-blanda a media-firme. A partir de unos 104 kg, de media-firme a firme. Los valores intermedios los calculamos en proporción. La escala va de 1 a 10 y es orientativa: OCU avisa de que cada fabricante usa la suya.</dd>
 
-          <dt>4. Firmeza según la postura</dt>
-          <dd>Según las guías consultadas, quien duerme de lado suele necesitar una superficie más blanda, y quien duerme boca abajo, una más firme. En esta calculadora restamos un punto para «de lado», no cambiamos nada para «boca arriba» y sumamos un punto para «boca abajo». El ajuste de un punto es criterio propio.</dd>
+          <dt>Firmeza según la postura</dt>
+          <dd>Sleep Foundation y OCU coinciden: quien duerme de lado suele estar mejor en algo más blando, y quien duerme boca abajo, en algo más firme. Restamos un punto si duermes de lado y sumamos uno si duermes boca abajo. Ese ajuste es un criterio propio.</dd>
 
-          <dt>5. Dos personas</dt>
-          <dd>Hacemos la media de las firmezas de las dos personas. Si la diferencia es de 2 puntos o más, aconsejamos muelles ensacados, que suelen aislar mejor el movimiento y dar un apoyo más independiente (National Mattress; Mattress Stores Los Angeles). Criterio propio apoyado en esas fuentes.</dd>
+          <dt>Dos personas</dt>
+          <dd>Hacemos la media de las dos firmezas. Si se llevan 2 puntos o más, aconsejamos muelles ensacados, solos o dentro de un híbrido: cada muelle cede por su cuenta (Sleep Foundation). El límite de 2 puntos es un criterio propio.</dd>
 
-          <dt>6. Tipo de colchón</dt>
-          <dd>Cada criterio suma o resta puntos a cada tipo y gana el que más tiene. En empate, el orden es híbrido, muelles, espuma viscoelástica y látex. Calor: la espuma viscoelástica suele retener más calor; el látex y los híbridos suelen ser más transpirables (Amerisleep; Rtings). Dos personas: los muelles reciben más puntos, seguidos de la espuma y el híbrido, porque aíslan mejor el movimiento; el látex resta algo (National Mattress). Peso de 100 kg o más: se suman puntos al híbrido y al látex por su soporte y se restan a los muelles tradicionales. Este criterio es propio y pendiente de contrastar con fichas técnicas. Acceso estrecho: la espuma y algunos látex se enrollan para subirlos; los muelles normalmente no (Itemfits; Colchón Exprés).</dd>
+          <dt>Tipo de colchón</dt>
+          <dd>Cada respuesta suma o resta puntos a cada tipo, y gana el que más tiene. Si hay empate, el orden es híbrido, muelles, espuma viscoelástica y látex. Calor: resta a la espuma, que retiene más calor, y suma al látex, al híbrido y a los muelles. Dos personas: suma más a la espuma, que es la que menos transmite el movimiento; después van los muelles ensacados y el híbrido, y el látex resta. Todo esto sale de Sleep Foundation. Peso de 100 kg o más: suma al híbrido y al látex, y resta a los muelles; es un criterio propio. Acceso estrecho: suma a la espuma y al látex, y resta a los muelles.</dd>
 
-          <dt>7. Tipo de canapé y apertura</dt>
-          <dd>Si no vas a guardar nada, basta una base fija o somier. Para ropa de cama, un arcón con cajones; para mucho volumen (maletas, temporadas), un canapé abatible. La apertura se elige por el lado con más espacio libre: lateral si tiene al menos 60 cm y no es menor que el de los pies; si no, por los pies si tienen al menos 60 cm. Si ninguno llega a 60 cm, no recomendamos canapé con apertura. El límite de 60 cm es criterio propio: confirma en la ficha del fabricante la distancia que necesita. Orientación general sobre canapés: El Español.</dd>
+          <dt>Tipo de canapé y apertura</dt>
+          <dd>Si no vas a guardar nada, basta una base fija. Para ropa de cama, un arcón con cajones. Para mucho volumen, un canapé abatible. La apertura la elegimos por el lado con más sitio, si tiene al menos 60 cm. Esos 60 cm son un criterio propio: es el sitio que contamos para ponerte delante con comodidad. Hay quien lo ve de otra forma: una interiorista consultada por ¡Hola! dice que el abatible no necesita espacio alrededor, y que los cajones sí.</dd>
 
-          <dt>8. Acceso a la vivienda</dt>
-          <dd>Con acceso estrecho recomendamos un colchón enrollable (espuma o látex, según el modelo). Si indicas el hueco más estrecho del camino y es menor que la cama, aconsejamos un canapé en piezas o desmontable. Criterio propio, basado en guías de subida de colchones (Itemfits; Colchón Exprés).</dd>
+          <dt>Acceso a la vivienda</dt>
+          <dd>Con acceso estrecho recomendamos un colchón que llegue enrollado. Muchos son de espuma, pero también los hay híbridos: los de Emma y el Pikolin Galeón se sirven así. Si el hueco más estrecho es menor que la cama, aconsejamos un canapé en piezas. Criterio propio, con la guía de Colchón Exprés.</dd>
 
-          <dt>9. Presupuesto y precios</dt>
+          <dt>Presupuesto y precios</dt>
           <dd>El presupuesto no cambia el tipo de colchón ni de canapé recomendado: solo sirve para avisarte. No tenemos precios comprobados, así que todo aparece como «Consultar en la tienda».</dd>
 
-          <dt>10. Conjuntos del catálogo</dt>
-          <dd>Solo proponemos modelos cuyo tipo de colchón o de canapé hemos localizado en tiendas o en la web oficial de la marca. Si no hay ninguno que encaje, lo decimos. No damos puntuaciones ni opiniones.</dd>
+          <dt>Conjuntos del catálogo</dt>
+          <dd>Solo proponemos modelos que existen en la medida que has escrito, o de los que no conocemos las medidas. Primero van los que tienen datos de la web de la marca. No damos puntuaciones ni opiniones.</dd>
         </dl>
 
         <details>
           <summary>Fuentes consultadas</summary>
-          <p class="dato">Estas fuentes las hemos consultado a través del buscador. Algunas páginas no las hemos podido abrir completas desde el entorno de trabajo; por eso las reglas de firmeza y de paso se marcan como orientativas.</p>
+          <p class="dato">Las abrimos y leímos el 30 de diciembre de 2026.</p>
           <ul>
             {fuentesReglas.map((f) => (
               <li><a href={f.url} rel="noopener">{f.texto}</a></li>
@@ -309,8 +287,7 @@ const fuentesReglas = [
           </ul>
         </details>
       </section>
-    </div>
-  </section>
+  </div>
 
   <script is:inline type="application/json" id="datos-productos" set:html={JSON.stringify(datosCliente)}></script>
 
@@ -380,7 +357,7 @@ const fuentesReglas = [
       ficha.textContent = producto.nombre;
       const oficial = document.createElement('a');
       oficial.href = producto.href;
-      oficial.textContent = `web oficial de ${producto.marca}`;
+      oficial.textContent = `ver precio en ${producto.marca}`;
       if (producto.afiliado) oficial.rel = 'sponsored';
       item.append(titulo, ficha, ' · ', oficial);
       if (producto.afiliado) {
@@ -491,6 +468,7 @@ const fuentesReglas = [
     form.addEventListener('submit', (ev) => {
       ev.preventDefault();
       actualizar();
+      $('tu-resultado').scrollIntoView();
     });
 
     $('copiar').addEventListener('click', async () => {

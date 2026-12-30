@@ -185,7 +185,7 @@ const CASOS = [
   {
     nombre: 'Dos personas con mucha diferencia de peso y postura',
     valores: { personas: 2, peso1: 55, postura1: 'lateral', peso2: 105, postura2: 'boca_arriba', guardar: 'ropa' },
-    esperar: { colchon: 'Recomendado: Muelles', canape: 'Recomendado: Arcón con cajones. Apertura lateral', mensaje: 'No tenemos arcones comprobados', conjuntos: 3 },
+    esperar: { colchon: 'Recomendado: Híbrido', canape: 'Recomendado: Arcón con cajones. Apertura lateral', mensaje: 'No tenemos arcones comprobados', conjuntos: 3 },
   },
   {
     nombre: 'Calor al dormir: el látex sale por delante de la espuma',
@@ -373,23 +373,55 @@ async function pruebaMedios(browser, base) {
   await pr.goto(`${base}/canapes/flex-apertura-lateral/`, { waitUntil: 'load' });
   const figuraR = pr.locator('figure[data-animar]');
   registrar('movimiento reducido: no hay animación automática', !(await figuraR.evaluate((f) => f.classList.contains('animar'))));
+  registrar('canapé: el botón «Ver de nuevo» se lee', (await pr.getByRole('button', { name: 'Ver de nuevo' }).evaluate((b) => getComputedStyle(b).color)) === 'rgb(28, 36, 100)');
   await pr.getByRole('button', { name: 'Ver de nuevo' }).click();
   registrar('movimiento reducido: el botón muestra la apertura sin movimiento', await figuraR.evaluate((f) => f.classList.contains('abierto')));
   await reducido.close();
 }
 
-// 7. Blog: los doce artículos y sus fuentes externas.
+// 7. Blog: los dieciocho artículos y sus fuentes externas.
 async function pruebaBlog(browser, base, paginas) {
   const articulos = paginas.filter((p) => p.startsWith('/blog/') && p !== '/blog/');
-  registrar('blog: hay 12 artículos', articulos.length === 12, `${articulos.length}`);
+  registrar('blog: hay 18 artículos', articulos.length === 18, `${articulos.length}`);
   const ctx = await browser.newContext();
   for (const ruta of articulos) {
     const page = await ctx.newPage();
     await page.goto(base + ruta, { waitUntil: 'load' });
     const fuentes = await page.locator('section.fuentes a[href^="https://"]').count();
     registrar(`${ruta}: tiene al menos dos fuentes`, fuentes >= 2, `${fuentes}`);
+    const indice = await page.locator('.indice a').count();
+    registrar(`${ruta}: índice, foto, botón útil y tres relacionados`, indice >= 3 && (await page.locator('.articulo__foto img').count()) === 1 && (await page.locator('.util a').count()) === 1 && (await page.locator('.relacionados .nota').count()) === 3);
+    await page.setViewportSize({ width: 360, height: 800 });
+    registrar(`${ruta}: no se ensancha en un móvil pequeño`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth && document.querySelector('.articulo__cuerpo').getBoundingClientRect().right <= innerWidth + 1));
+    registrar(`${ruta}: el índice lleva a cada parte`, await page.evaluate(() => [...document.querySelectorAll('.indice a')].every((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))));
     await page.close();
   }
+  const p = await ctx.newPage();
+  await p.goto(`${base}/blog/`, { waitUntil: 'load' });
+  registrar('blog: portada con destacado y los cuatro temas', (await p.locator('.destacado').count()) === 1 && (await p.locator('.tema').count()) === 4);
+  registrar('blog: todos los artículos enlazados una vez', new Set(await p.locator('main article a[href^="/blog/"]').evaluateAll((as) => as.map((a) => a.pathname))).size === articulos.length);
+  await ctx.close();
+}
+
+// 7b. Fichas y comparativa: botón a la tienda y textos limpios.
+async function pruebaVenta(browser, base, paginas) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  for (const ruta of paginas.filter((r) => /^\/(colchones|canapes)\/./.test(r))) {
+    await page.goto(base + ruta, { waitUntil: 'load' });
+    const boton = page.locator('.cabezal--ficha .luz--grande');
+    registrar(`${ruta}: botón «Ver precio en…» arriba`, /^Ver precio en (Emma|Flex|Pikolin)$/.test((await boton.textContent()).trim()) && /^https:/.test(await boton.getAttribute('href')) && (await boton.boundingBox()).y < 844);
+    registrar(`${ruta}: sin textos sobre el estado interno`, !/error 403|nuestro entorno|vista previa/i.test(await page.locator('body').textContent()));
+  }
+  for (const ruta of ['/colchones/', '/canapes/']) {
+    await page.goto(base + ruta, { waitUntil: 'load' });
+    const clases = await page.locator('[data-filtrable]').evaluateAll((els) => els.map((e) => e.className));
+    registrar(`${ruta}: primero los que tienen datos de la marca`, clases[0] === 'pieza' && clases.lastIndexOf('pieza') < clases.indexOf('menor'), clases.join());
+  }
+  await page.goto(`${base}/comparador/emma-original-elite-pikolin-galeon/`, { waitUntil: 'load' });
+  const texto = await page.locator('.duelo').textContent();
+  registrar('comparativa: seis datos de los tres modelos', ['Firmeza', 'Altura', 'Medidas', 'Prueba', 'Garantía', 'Envío'].every((x) => texto.includes(x)) && texto.includes('No consta') && (await page.locator('.duelo thead a').count()) === 3);
+  registrar('comparativa: fecha y tres botones', /30\/12\/2026/.test(await page.locator('main').textContent()) && (await page.locator('.botonera a').count()) === 3);
   await ctx.close();
 }
 
@@ -435,6 +467,7 @@ async function capturas(browser, base) {
     await pruebaComparador(browser, base);
     await pruebaMedios(browser, base);
     await pruebaBlog(browser, base, paginas);
+    await pruebaVenta(browser, base, paginas);
     await capturas(browser, base);
   } catch (e) {
     registrar('las pruebas se ejecutan hasta el final', false, e.stack || String(e));

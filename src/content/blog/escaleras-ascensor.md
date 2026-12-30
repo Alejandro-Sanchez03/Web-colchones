@@ -1,29 +1,58 @@
 ---
-titulo: "Subir un colchón por escaleras estrechas o ascensor pequeño"
-descripcion: "Cómo medir el hueco más estrecho del recorrido, cuándo conviene un colchón enrollable y qué hacer con un canapé si no entra en una pieza."
+titulo: "Subir un colchón por una escalera estrecha o un ascensor pequeño"
+descripcion: "Qué medir en el portal, cuándo compensa uno enrollado y qué preguntar para que no se quede en la acera."
 fecha: 2026-12-28
-orden: 10
+actualizado: 2026-12-30
+orden: 18
+categoria: "Dormir mejor"
+foto: "furgoneta"
+enlace:
+  frase: "Dinos el hueco más estrecho del camino."
+  texto: "Añadirlo al cálculo"
+  url: "/calculadora/"
 fuentes:
-  - texto: "Itemfits: colchón por escaleras"
-    url: "https://itemfits.com/es/fit/stairs/mattress"
-  - texto: "Itemfits: colchón por ascensor"
-    url: "https://itemfits.com/es/fit/elevator/mattress"
+  - texto: "Colchón Exprés: colchones al vacío (es una tienda)"
+    url: "https://www.colchonexpres.com/blog/colchones-al-vacio"
+  - texto: "Colchón Exprés: ventajas de un colchón enrollado (es una tienda)"
+    url: "https://www.colchonexpres.com/blog/ventajas-comprar-colchon-enrollado/amp"
+  - texto: "Pikolin: envíos y devoluciones"
+    url: "https://www.pikolin.com/es/politica-envios"
 ---
 
-Muchas veces el colchón cabe en la habitación, pero no llega hasta ella. Antes de comprar, mide el recorrido.
+El día de la entrega es mal momento para descubrir que el colchón no gira en el rellano. Mide el camino, no solo la habitación.
 
-## Mide el punto más estrecho
+## Qué medir
 
-Revisa la puerta de entrada, los rellanos, los giros de la escalera y el interior del ascensor. Anota la medida más pequeña del recorrido, no la de la entrada.
+1. **La puerta del portal** y la de casa, con la hoja abierta del todo.
+2. **El ascensor:** ancho, fondo y alto. También la diagonal, desde una esquina de abajo hasta la contraria de arriba.
+3. **El rellano,** donde hay que girar. Suele ser el punto difícil.
+4. **El pasillo** y la puerta del dormitorio.
 
-## Colchón enrollable o en una sola pieza
+Apunta la medida más pequeña de todas. Es la que manda.
 
-Si el acceso es estrecho, un colchón enrollable suele ser la opción más práctica. Los muelles tradicionales normalmente no se enrollan, así que valora el espacio antes de elegirlos.
+## Cuándo elegir uno enrollado
 
-## Canapé en piezas
+Si algún hueco es más estrecho que el ancho del colchón y no hay sitio para girarlo de canto. Colchón Exprés cuenta que, enrollado, lo mueve una sola persona y entra en un ascensor o en una buhardilla.
 
-Si el hueco es menor que el ancho de la cama, pide un canapé desmontable o en piezas. La calculadora te avisa cuando el hueco que indicas es menor que el ancho de la cama.
+Hay colchones enrollados de espuma y también de muelles ensacados. Lo explicamos en [qué esperar de un colchón enrollado](/blog/colchon-enrollado/).
 
-## Pide ayuda
+## Si tiene que ir en una pieza
 
-Subir y bajar una cama suele requerir dos personas o un servicio de transporte. Pregunta en la tienda si el transporte y el montaje están incluidos.
+- Llévalo de canto, nunca doblado.
+- Usa las asas solo para colocarlo, salvo que el fabricante diga que aguantan el peso.
+- Protege las esquinas y quita antes los cuadros del pasillo.
+- Hacen falta al menos dos personas, y una tercera que avise en los giros.
+
+## El canapé es más difícil
+
+No se enrolla ni se dobla. Pregunta si llega desmontado y cuánto mide la pieza más larga. Si el hueco es menor que el ancho de la cama, pide uno en piezas o de dos tapas.
+
+## Lee bien qué incluye el envío
+
+«Envío gratis» no siempre quiere decir «en tu dormitorio». En la web de Pikolin, por ejemplo, conviven dos casos: el envío estándar llega hasta la habitación que digas y se llevan el colchón usado; el exprés se deja en el portal o a pie de calle, y no se llevan nada.
+
+Pregunta estas tres cosas antes de pagar:
+
+- ¿Lo suben hasta casa o lo dejan en el portal?
+- ¿Cuesta más si no hay ascensor?
+- ¿Se llevan el colchón viejo?

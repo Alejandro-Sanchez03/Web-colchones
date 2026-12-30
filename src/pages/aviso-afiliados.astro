@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Cabezal from '../components/Cabezal.astro';
 import { getEntry, render } from 'astro:content';
 import afiliados from '../datos/afiliados.json';
 import { hayProgramasActivos } from '../lib/productos.js';
@@ -10,10 +11,8 @@ const hayActivos = hayProgramasActivos(afiliados.programas);
 const estado = (p) => (p.plantillaEnlace?.includes('{URL}') ? `Activo. Red: ${p.red}.` : `Todavía no activo. Red prevista: ${p.red}.`);
 ---
 <Base titulo={entrada.data.titulo} descripcion={entrada.data.descripcion}>
-  <section class="seccion">
-    <div class="contenedor texto">
-      <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="/">Inicio</a></li><li>{entrada.data.titulo}</li></ol></nav>
-      <h1>{entrada.data.titulo}</h1>
+  <Cabezal tono="sereno" titulo={entrada.data.titulo} />
+  <div class="zona"><div class="texto">
       <Content />
 
       <section class="bloque" aria-labelledby="programas">
@@ -31,6 +30,5 @@ const estado = (p) => (p.plantillaEnlace?.includes('{URL}') ? `Activo. Red: ${p.
           )
         }
       </section>
-    </div>
-  </section>
+  </div></div>
 </Base>

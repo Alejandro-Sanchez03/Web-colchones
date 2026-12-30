@@ -1,31 +1,44 @@
 ---
-import { medidasTexto } from '../lib/productos.js';
-import AvisoAfiliado from './AvisoAfiliado.astro';
+// Un producto del listado. Los comprobados van en grande; los pendientes, en una línea.
+import BotonTienda from './BotonTienda.astro';
 import IlustracionColchon from './IlustracionColchon.astro';
 import IlustracionCanape from './IlustracionCanape.astro';
-import { fichaRuta, precioTexto, fechaEspanola, ETIQUETA_TIPO, ETIQUETA_APERTURA } from '../lib/productos.js';
-
-interface Props {
-  producto: any;
-  href: string;
-  afiliado: boolean;
-}
-const { producto: p, href, afiliado } = Astro.props;
+import { fichaRuta, ETIQUETA_TIPO, ETIQUETA_APERTURA } from '../lib/productos.js';
+interface Props { producto: any }
+const { producto: p } = Astro.props;
 const esColchon = p.categoria === 'colchon';
-const tipoTexto = p.tipo ? ETIQUETA_TIPO[p.tipo] : 'Sin clasificar';
-const aperturaTexto = p.apertura ? ETIQUETA_APERTURA[p.apertura] : 'apertura sin confirmar';
+const comprobado = p.estado === 'verificado_web_oficial';
+const tipo = p.tipo ? ETIQUETA_TIPO[p.tipo] : 'Sin clasificar';
+const apertura = p.apertura ? ETIQUETA_APERTURA[p.apertura] : 'Apertura sin confirmar';
+const datos = { 'data-filtrable': '', 'data-tipo': p.tipo ?? 'sin', 'data-marca': p.marca, 'data-apertura': p.apertura ?? 'sin' };
 ---
-<article class="tarjeta" data-filtrable data-tipo={p.tipo ?? 'sin'} data-marca={p.marca} data-apertura={p.apertura ?? 'sin'}>
-  {esColchon ? <IlustracionColchon tipo={p.tipo} /> : <IlustracionCanape apertura={p.apertura ?? null} />}
-  <p class="tarjeta__marca">{p.marca} · {esColchon ? 'Colchón' : 'Canapé'}</p>
-  <h3><a href={fichaRuta(p)}>{p.nombre}</a></h3>
-  <p class="dato">Tipo: {tipoTexto}{!esColchon && <>. {aperturaTexto.charAt(0).toUpperCase() + aperturaTexto.slice(1)}</>}.</p>
-  <p class="nota-precio">Medidas: {medidasTexto(p)}</p>
-  <p class="nota-precio">Precio: {precioTexto(p)}</p>
-  <p class="nota-precio">Localizado el {fechaEspanola(p.fechaConsulta)}. {p.estado === 'pendiente_verificacion' ? 'Pendiente de comprobar en la web oficial.' : 'Datos de la web oficial de la marca.'}</p>
-  <div class="tarjeta__pie">
-    <a class="boton boton--sec boton--pequeno" href={fichaRuta(p)}>Ver ficha</a>
-    <a class="boton boton--pequeno" href={href} rel={afiliado ? 'sponsored' : undefined}>Web oficial</a>
-  </div>
-  <AvisoAfiliado afiliado={afiliado} />
-</article>
+{comprobado ? (
+  <article class="pieza" {...datos}>
+    <div class="pieza__dibujo">{p.capas ? (
+      <div class="corte" aria-hidden="true">
+        <span class="corte__alto">{p.altura}</span>
+        <div style={`height:${parseFloat(p.altura) * 0.36}rem`}>{p.capas.map((c: string) => <i class={/^muelles/i.test(c) ? 'muelle' : /gel/i.test(c) ? 'gel' : undefined} />)}</div>
+      </div>
+    ) : esColchon ? <IlustracionColchon tipo={p.tipo} /> : <IlustracionCanape apertura={p.apertura ?? null} />}</div>
+    <div>
+      <h3><a href={fichaRuta(p)}>{p.nombre}</a></h3>
+      <p>{p.resumen}</p>
+      <dl>
+        <div><dt>Tipo</dt><dd>{tipo}</dd></div>
+        {p.firmeza && <div><dt>Firmeza</dt><dd>{p.firmeza}</dd></div>}
+        {p.altura && <div><dt>Altura</dt><dd>{p.altura}</dd></div>}
+        {p.condiciones && <div><dt>Prueba</dt><dd>{p.condiciones.prueba}</dd></div>}
+      </dl>
+      <div class="pieza__acciones">
+        <BotonTienda producto={p} conNombre />
+        <a class="borde" href={fichaRuta(p)}>Ver ficha<span class="visually-hidden"> de {p.nombre}</span></a>
+      </div>
+    </div>
+  </article>
+) : (
+  <article class="menor" {...datos}>
+    <h3><a href={fichaRuta(p)}>{p.nombre}</a></h3>
+    <p>{esColchon ? tipo : apertura}</p>
+    <BotonTienda producto={p} class="borde corto" conNombre />
+  </article>
+)}

@@ -1,0 +1,26 @@
+---
+// Cabezal de cada página. El tono le da su personalidad: ocaso, malva, plano, alba, revista o sereno.
+import Foto from './Foto.astro';
+interface Props {
+  tono: 'ocaso' | 'malva' | 'plano' | 'alba' | 'revista' | 'sereno';
+  titulo: string;
+  foto?: string;
+  ruta?: [string, string][];
+}
+const { tono, titulo, foto, ruta = [] } = Astro.props;
+---
+<header class={`cabezal cabezal--${tono}`}>
+  {foto && tono === 'ocaso' && <Foto id={foto} prioridad decorativa />}
+  <div class="cabezal__texto">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <ol>
+        <li><a href="/">Inicio</a></li>
+        {ruta.map(([href, texto]) => <li><a href={href}>{texto}</a></li>)}
+        <li aria-current="page"><slot name="miga">{titulo}</slot></li>
+      </ol>
+    </nav>
+    <h1>{titulo}</h1>
+    <slot />
+  </div>
+  {foto && tono !== 'ocaso' && <Foto id={foto} prioridad decorativa sizes="(min-width: 900px) 50vw, 90vw" />}
+</header>

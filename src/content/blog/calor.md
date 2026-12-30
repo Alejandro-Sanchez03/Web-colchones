@@ -1,27 +1,57 @@
 ---
-titulo: "Calor al dormir: qué colchones son más frescos"
-descripcion: "Por qué la espuma retiene calor y el látex o los híbridos transpiran más, y qué otros factores influyen al dormir con calor."
+titulo: "Pasar calor en la cama: qué parte es culpa del colchón"
+descripcion: "La viscoelástica retiene más calor; el látex y los muelles, menos. Qué cambiar primero, que no siempre es el colchón."
 fecha: 2026-12-28
-orden: 6
+actualizado: 2026-12-30
+orden: 16
+categoria: "Dormir mejor"
+foto: "edredon"
+enlace:
+  frase: "Marca «pasamos calor» y mira qué cambia."
+  texto: "Ver colchones más frescos"
+  url: "/calculadora/"
 fuentes:
-  - texto: "Amerisleep: espuma viscoelástica frente a látex"
+  - texto: "Sleep Foundation: tipos de colchón (en inglés)"
+    url: "https://www.sleepfoundation.org/mattress-information/mattress-types"
+  - texto: "Sleep Foundation: firmeza del colchón según el peso y la postura (en inglés)"
+    url: "https://www.sleepfoundation.org/mattress-guidance/mattress-firmness"
+  - texto: "Amerisleep: espuma viscoelástica frente a látex (en inglés; es un fabricante)"
     url: "https://amerisleep.com/blog/memory-foam-vs-latex/"
-  - texto: "Rtings: tipos de colchón"
-    url: "https://www.rtings.com/mattress/learn/mattress-types"
+  - texto: "OCU: firmeza de los colchones"
+    url: "https://www.ocu.org/vivienda-y-energia/colchones/noticias/colchones-firmeza"
 ---
 
-El colchón no es el único factor del calor en la cama. La ropa, la habitación y la persona influyen. Pero el material sí cambia cuánto aire circula.
+Antes de cambiar de colchón, descarta lo barato. La funda, el protector y el edredón están entre tú y él.
 
-## Lo que dicen las guías consultadas
+## Por qué un colchón da calor
 
-Las fuentes que hemos revisado coinciden en que la espuma viscoelástica retiene más calor, y que el látex y los híbridos con muelles dejan pasar más aire. La calculadora lo recoge así: si alguien pasa calor, resta puntos a la espuma y suma a látex, híbrido y muelles.
+Hay dos motivos. Uno es el material: algunos dejan pasar menos el aire. El otro es cuánto te hundes. Cuanto más te envuelve el colchón, menos piel queda al aire, como explican OCU y Sleep Foundation. Por eso uno muy blando suele ser más caluroso que uno firme del mismo material.
 
-## Qué puedes hacer además del colchón
+## Los materiales, del más fresco al más cálido
 
-- Ventilar la habitación antes de dormir.
-- Usar ropa de cama transpirable, según la estación.
-- Mirar en la ficha técnica si la funda se puede quitar para lavarla.
+- **Muelles:** el aire circula entre ellos y rara vez dan problemas de calor.
+- **Látex:** resiste bien el calor, y sus agujeros ayudan.
+- **Híbrido:** los muelles ventilan por debajo. Lo que notes dependerá de las capas de arriba.
+- **Espuma viscoelástica:** es la que más calor retiene en general.
 
-## Si el calor es un problema frecuente
+## ¿Sirve el gel?
 
-Si el calor al dormir es habitual y te molesta, consulta con tu médico para descartar una causa de salud. Esta web no da consejos médicos.
+Muchos colchones llevan gel, grafito o cobre para compensarlo. Sleep Foundation lo deja en duda: hay quien nota la diferencia y hay quien no. Tómalo como un extra, no como el motivo de la compra. Los fabricantes, como es lógico, son más optimistas.
+
+## Qué cambiar primero
+
+Por orden, de menos a más dinero:
+
+1. **El protector.** Los impermeables antiguos transpiran poco. Prueba una semana sin él, con una sábana encima.
+2. **Las sábanas.** Algodón o lino, mejor que poliéster.
+3. **El edredón.** Uno de entretiempo y una manta encima dan más juego.
+4. **La base.** Un tablero cerrado ventila menos que unas láminas o una tapa transpirable.
+5. **El colchón.**
+
+## Si duermes con alguien
+
+Dos cuerpos calientan más y no siempre tenéis el mismo termostato. Dos edredones individuales en una cama de matrimonio lo arreglan muchas veces.
+
+## Cuándo no es la cama
+
+Si sudas mucho por la noche de forma habitual, sin que haga calor, coméntalo con tu médico. Un colchón no es la respuesta a eso.

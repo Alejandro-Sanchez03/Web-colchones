@@ -1,71 +1,58 @@
 ---
+import '../../styles/catalogo.css';
 import Base from '../../layouts/Base.astro';
+import Cabezal from '../../components/Cabezal.astro';
 import TarjetaProducto from '../../components/TarjetaProducto.astro';
 import productos from '../../datos/productos.json';
-import afiliados from '../../datos/afiliados.json';
-import { enlaceProducto, ETIQUETA_TIPO } from '../../lib/productos.js';
+import { ETIQUETA_TIPO } from '../../lib/productos.js';
 
-const colchones = productos.filter((p) => p.categoria === 'colchon');
-const marcas = [...new Set(colchones.map((p) => p.marca))].sort();
-const tipos = ['viscoelastica', 'muelles', 'hibrido', 'latex'];
+const lista = productos.filter((p) => p.categoria === 'colchon');
+const comprobados = lista.filter((p) => p.estado === 'verificado_web_oficial');
+const pendientes = lista.filter((p) => p.estado !== 'verificado_web_oficial');
+const marcas = [...new Set(lista.map((p) => p.marca))].sort();
+const opciones = ['viscoelastica', 'muelles', 'hibrido', 'latex'];
 ---
-<Base
-  titulo="Colchones"
-  descripcion="Colchones que se venden en España, con su tipo y el enlace a la web oficial. Medidas y precios: consultar en la tienda hasta que los comprobemos."
->
-  <section class="seccion">
-    <div class="contenedor">
-      <nav class="migas" aria-label="Ruta de navegación">
-        <ol>
-          <li><a href="/">Inicio</a></li>
-          <li>Colchones</li>
-        </ol>
-      </nav>
-      <header class="encabezado">
-        <h1>Colchones</h1>
-        <p>
-          Modelos de colchón que se venden en España. Para cada uno indicamos el tipo y el enlace a la web oficial de la marca.
-          Los precios aparecen como «Consultar en la tienda», porque varían según la medida y la promoción. Las medidas, la altura y la firmeza aparecen cuando la ficha oficial las indica.
-        </p>
-      </header>
-
-      <section class="filtros" aria-label="Filtrar colchones">
-        <div class="campos campos--dos">
-          <div>
-            <label for="f-tipo">Tipo de colchón</label>
-            <select id="f-tipo" data-filtro="tipo">
-              <option value="todos">Todos los tipos</option>
-              {tipos.map((t) => <option value={t}>{ETIQUETA_TIPO[t]}</option>)}
-              <option value="sin">Sin clasificar</option>
-            </select>
-          </div>
-          <div>
-            <label for="f-marca">Marca</label>
-            <select id="f-marca" data-filtro="marca">
-              <option value="todos">Todas las marcas</option>
-              {marcas.map((m) => <option value={m}>{m}</option>)}
-            </select>
-          </div>
-        </div>
-        <div class="acciones">
-          <button type="button" class="boton boton--sec boton--pequeno" data-limpiar>Quitar filtros</button>
-          <p class="recuento" data-recuento aria-live="polite"></p>
-        </div>
-      </section>
-
-      <div class="rejilla rejilla--tres" data-lista>
-        {
-          colchones.map((p) => {
-            const e = enlaceProducto(p, afiliados.programas);
-            return <TarjetaProducto producto={p} href={e.href} afiliado={e.afiliado} />;
-          })
-        }
+<Base titulo="Colchones" descripcion="Colchones que se venden en España, con firmeza, altura, medidas y periodo de prueba según la web oficial de cada marca.">
+  <Cabezal tono="ocaso" titulo="¿Cómo quieres que te reciba la cama?" foto="almohadas">
+    <Fragment slot="miga">Colchones</Fragment>
+    <p>Más mullido, más firme, más alto. Mira en qué se diferencian estos colchones y consulta el precio en la tienda de cada marca.</p>
+  </Cabezal>
+  <div class="zona">
+    <section class="filtros" aria-label="Filtrar colchones">
+      <div>
+        <label for="f-tipo">Tipo de colchón</label>
+        <select id="f-tipo" data-filtro="tipo">
+          <option value="todos">Todos</option>
+          {opciones.map((o) => <option value={o}>{ETIQUETA_TIPO[o]}</option>)}
+          <option value="sin">Sin clasificar</option>
+        </select>
       </div>
-      <p class="dato" data-sin-resultados hidden>No hay colchones con esos filtros. Prueba a quitar alguno.</p>
-
-      <div class="aviso">
-        <p>Si buscas un tipo que no aparece, puede ser porque aún no lo hemos localizado en la web oficial. Usa la <a href="/calculadora/">calculadora</a> para saber qué tipo encaja en tu caso.</p>
+      <div>
+        <label for="f-marca">Marca</label>
+        <select id="f-marca" data-filtro="marca">
+          <option value="todos">Todas</option>
+          {marcas.map((m) => <option value={m}>{m}</option>)}
+        </select>
       </div>
+      <button type="button" class="borde corto" data-limpiar>Quitar filtros</button>
+      <p class="recuento" data-recuento aria-live="polite"></p>
+    </section>
+    <p class="aviso" data-sin-resultados hidden>No hay colchones con esos filtros. Prueba a quitar alguno.</p>
+    <section class="grupo">
+      <h2>Con datos de la web de la marca</h2>
+      {comprobados.map((p) => <TarjetaProducto producto={p} />)}
+    </section>
+    <section class="grupo">
+      <h2>Por confirmar</h2>
+      <p>De estos modelos solo conocemos lo que publican algunas tiendas. Confirma medidas, altura y firmeza en la web de la marca.</p>
+      <div class="menores">{pendientes.map((p) => <TarjetaProducto producto={p} />)}</div>
+    </section>
+  </div>
+  <section class="zona">
+    <div class="enlace-duelo">
+      <h2>¿Dudas entre los tres primeros?</h2>
+      <p>Los ponemos lado a lado: firmeza, altura, medidas, prueba, garantía y envío.</p>
+      <a class="luz" href="/comparador/emma-original-elite-pikolin-galeon/">Ver la comparativa</a>
     </div>
   </section>
   <script>

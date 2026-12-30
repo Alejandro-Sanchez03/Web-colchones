@@ -1,27 +1,52 @@
 ---
-titulo: "Colchón para dos personas: qué aísla mejor el movimiento"
-descripcion: "Cómo se aísla el movimiento en una cama compartida, qué materiales lo hacen mejor según las guías consultadas y qué mirar si pesáis muy distinto."
+titulo: "Si tu pareja se mueve y te despierta: qué colchón lo nota menos"
+descripcion: "La espuma es la que mejor frena el movimiento; los muelles unidos, los que peor. Qué buscar en la ficha."
 fecha: 2026-12-28
-orden: 5
+actualizado: 2026-12-30
+orden: 8
+categoria: "Colchones"
+foto: "dos-camas"
+enlace:
+  frase: "Dormís dos: cuéntanos cómo."
+  texto: "Ver qué colchón encaja"
+  url: "/calculadora/"
 fuentes:
-  - texto: "National Mattress: aislamiento del movimiento en pareja"
-    url: "https://www.nationalmattress.ca/knowledge-base/how-well-does-this-mattress-isolate-motion-for-couples-3/"
-  - texto: "Mattress Stores Los Angeles: muelles ensacados y pareja"
-    url: "https://mattressstoreslosangeles.com/blogs/mattress-buying-guide/are-pocket-spring-mattresses-good-for-couples-motion-isolation-tested"
+  - texto: "Sleep Foundation: tipos de colchón (en inglés)"
+    url: "https://www.sleepfoundation.org/mattress-information/mattress-types"
+  - texto: "Sleep Foundation: firmeza del colchón según el peso y la postura (en inglés)"
+    url: "https://www.sleepfoundation.org/mattress-guidance/mattress-firmness"
+  - texto: "Pikolin: ficha del colchón Galeón"
+    url: "https://www.pikolin.com/es/colchones/colchon-viscoelastico-de-muelles-ensacados-firmeza-media-y-tejido-seaqual-galeon-cm11801"
 ---
 
-Aislar el movimiento significa que, si uno se mueve, el otro lo nota lo menos posible.
+Cuando alguien se gira, el colchón se lleva parte de ese movimiento al otro lado. Cuánto se lleva depende sobre todo de los materiales.
 
-## Lo que dicen las guías consultadas
+## De menos a más movimiento
 
-Las fuentes que hemos revisado indican que los muelles ensacados y la espuma aíslan bien el movimiento, y que el látex transmite algo más. La calculadora usa esa idea como criterio propio: suma puntos a los muelles, después a la espuma y al híbrido, y resta algo al látex cuando dormís dos personas.
+Según Sleep Foundation, el orden habitual es este:
 
-## Diferencia de peso o de postura
+1. **Espuma viscoelástica.** Es la que mejor lo absorbe.
+2. **Híbrido con muelles ensacados.** Reduce bastante, aunque algo más se nota que en la espuma.
+3. **Látex.** Aísla lo suficiente para la mayoría, pero su rebote molesta a quien tiene el sueño ligero.
+4. **Muelles unidos entre sí.** Transmiten más, y con los años pueden hacer ruido.
 
-Si una persona pesa mucho más que la otra o duerme de forma muy distinta, la firmeza ideal de cada una cambia. La calculadora aconseja muelles ensacados cuando la diferencia de firmeza es de 2 puntos o más.
+Los fabricantes hablan de «independencia de lechos» para decir lo mismo. Pikolin, por ejemplo, usa esa expresión para los muelles ensacados del Galeón.
 
-## Consejos prácticos
+## Lo que se gana y lo que se pierde
 
-- Prueba el colchón con las dos personas, en las posturas que usáis.
-- Si cambiáis mucho de postura, pregunta si el modelo tiene zonas de apoyo diferenciadas.
-- Mira la altura del colchón y la del canapé, para que la cama quede cómoda a los dos lados.
+Un colchón que absorbe todo el movimiento también tiene menos rebote. Cuesta un poco más girarse y suele dar más calor. Si uno de los dos es caluroso y el otro tiene el sueño ligero, un híbrido con una capa de viscoelástica puede ser el punto medio.
+
+## El tamaño también ayuda
+
+Con más ancho, los movimientos quedan más lejos. En una cama de 135 cm, cada uno tiene 67,5 cm. En una de 160 son 80.
+
+## Cómo probarlo en la tienda
+
+1. Tumbaos los dos, cada uno en su lado y en su postura.
+2. Que uno se gire y se levante, sin avisar.
+3. Cambiad los papeles.
+4. Sentaos en el borde. Si cede mucho, perderéis parte del ancho útil.
+
+## Si nada funciona
+
+Quedan los dos colchones juntos sobre la misma base, uno para cada uno. Pierdes la superficie continua y aparece una junta en el centro, pero cada cual elige su firmeza y el movimiento apenas pasa.
