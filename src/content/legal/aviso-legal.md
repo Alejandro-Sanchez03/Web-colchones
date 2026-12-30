@@ -5,9 +5,9 @@ descripcion: "Datos del titular de la web, condiciones de uso y responsabilidad 
 
 ## Titular
 
-- Nombre o razón social: [COMPLETAR]
-- NIF o CIF: [COMPLETAR]
-- Domicilio: [COMPLETAR]
+- Nombre: Alejandro Sanchez Navarro
+- NIF: 50387927X
+- Domicilio: Calle Poeta Leopoldo Panero (Alicante/Alacant)
 - Correo de contacto: [COMPLETAR]
 
 ## Objeto de la web

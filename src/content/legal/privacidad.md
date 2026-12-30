@@ -5,7 +5,7 @@ descripcion: "Qué datos trata esta web (casi ninguno), cómo funciona la calcul
 
 ## Quién es el responsable
 
-[COMPLETAR: nombre o razón social, NIF o CIF y correo de contacto, igual que en el aviso legal].
+Alejandro Sanchez Navarro, con NIF 50387927X. Correo de contacto: [COMPLETAR].
 
 ## Qué datos tratamos
 
