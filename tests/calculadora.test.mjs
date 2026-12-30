@@ -11,6 +11,7 @@ import {
   resumenCompartible,
   codificarCompartir,
   existeEnMedida,
+  distanciaFirmeza,
   decodificarCompartir,
 } from '../src/lib/calculadora.js';
 import { dibujarPlano } from '../src/lib/dibujo.js';
@@ -202,13 +203,13 @@ test('13. Recomienda muelles y no hay: ofrece híbridos comprobados y explica po
   assert.equal(conjuntos.conjuntos[0].colchon.id, 'pikolin-galeon');
   assert.ok(conjuntos.conjuntos.every((c) => c.colchon.tipo === 'hibrido' && c.colchon.estado === 'verificado_web_oficial'));
   assert.match(conjuntos.mensajeColchon, /muelles ensacados/);
-  assert.equal(conjuntos.conjuntos[0].cama.id, 'emma-canape-v2');
+  assert.equal(conjuntos.conjuntos[0].cama.tipo, 'abatible');
   assert.match(conjuntos.mensaje, /arcón con cajones, pero no tenemos ninguna confirmada.*levantando la tapa/);
 });
 
 test('14. Base fija ideal y ninguna confirmada: ofrece el canapé confirmado más parecido y dice por qué', () => {
   const conjuntos = elegirConjuntos(calcularResultado(entrada()), productos);
-  assert.ok(conjuntos.conjuntos.every((c) => c.cama.id === 'emma-canape-v2'));
+  assert.ok(conjuntos.conjuntos.length === 3 && conjuntos.conjuntos.every((c) => c.cama.tipo === 'abatible'));
   assert.equal(conjuntos.conjuntos[0].colchon.id, 'pikolin-galeon');
   assert.match(conjuntos.mensaje, /base fija, pero no tenemos ninguna confirmada en 150×190 cm/);
   assert.match(conjuntos.mensaje, /Por qué: .*espacio para guardar que no has pedido/);
@@ -269,7 +270,7 @@ const canapesDe = (c) => [...new Set([...c.conjuntos.map((x) => x.cama.id), ...c
 const falso = (id, categoria, tipo, extra = {}) => ({ id, nombre: id, marca: 'Prueba', categoria, tipo, apertura: null, medidas: '150×190 cm', firmeza: 'Media', estado: 'verificado_web_oficial', ...extra });
 
 test('18. Descarta los colchones que no existen en la medida de la cama', () => {
-  // 160×190 solo existe en Pikolin Galeón; 200×200, solo en los dos Emma.
+  // De los híbridos, 160×190 solo existe en Pikolin Galeón; 200×200, solo en los dos Emma.
   assert.deepEqual(colchonesDe(recomendar({ camaAncho: 160, camaLargo: 190 })), ['pikolin-galeon']);
   assert.deepEqual(colchonesDe(recomendar({ camaAncho: 200, camaLargo: 200, habitacionAncho: 400 })).sort(), ['emma-original', 'emma-original-elite']);
 });
@@ -289,16 +290,17 @@ test('20. Ningún colchón ni canapé confirmado en la medida: lo dice claro y n
   assert.match(c.mensaje, /no tenemos ningún canapé confirmado en 170×210 cm/);
 });
 
-test('21. Hay colchones pero ningún canapé confirmado en 160×200: enseña solo colchones y lo explica', () => {
+test('21. Hay colchones pero ningún canapé confirmado en 180×190: enseña solo colchones y lo explica', () => {
   const con = recomendar({ guardar: 'mucho' });
-  assert.equal(con.conjuntos[0].cama.id, 'emma-canape-v2');
+  assert.equal(con.conjuntos[0].cama.id, 'pikolin-naturbox');
   assert.equal(con.mensaje, null);
+  assert.ok(recomendar({ guardar: 'mucho', camaAncho: 160, camaLargo: 200 }).conjuntos.length === 3);
   assert.ok(con.conjuntos[0].avisos.some((t) => t.includes('existe en 150×190 cm')));
-  const sin = recomendar({ guardar: 'mucho', camaAncho: 160, camaLargo: 200 });
+  const sin = recomendar({ guardar: 'mucho', camaAncho: 180, camaLargo: 190 });
   assert.equal(sin.conjuntos.length, 0);
-  assert.equal(sin.colchonesSueltos.length, 3);
+  assert.deepEqual(sin.colchonesSueltos.map((p) => p.id), ['pikolin-galeon']);
   assert.deepEqual(sin.canapesSueltos, []);
-  assert.match(sin.mensaje, /no tenemos ningún canapé confirmado en 160×200 cm/);
+  assert.match(sin.mensaje, /no tenemos ningún canapé confirmado en 180×190 cm/);
 });
 
 test('22. Un modelo sin medidas conocidas no se da por disponible', () => {
@@ -385,10 +387,11 @@ test('29. Si hay uno confirmado del tipo ideal, va ese y sin mensaje de sustituc
 });
 
 test('30. Espuma o látex ideales y ninguno confirmado: híbrido más parecido, con su motivo', () => {
-  const latex = recomendar({ calor: true });
+  const hibridos = productos.filter((p) => p.tipo === 'hibrido' || p.categoria === 'canape');
+  const latex = recomendar({ calor: true }, hibridos);
   assert.ok(latex.conjuntos.every((x) => x.colchon.tipo === 'hibrido'));
   assert.match(latex.mensajeColchon, /tipo ideal es látex, pero no tenemos ninguno confirmado en 150×190 cm.*Por qué: deja pasar más aire/);
-  const espuma = recomendar({ acceso: 'estrecho' });
+  const espuma = recomendar({ acceso: 'estrecho' }, hibridos);
   assert.match(espuma.mensajeColchon, /tipo ideal es espuma viscoelástica.*Por qué: lleva capas de espuma/);
   assert.match(espuma.conjuntos[0].razones[0], /No es tu tipo ideal/);
 });
@@ -417,4 +420,31 @@ test('34. Botón de la tienda: «Ir a la web de…» si el enlace va a la portad
     assert.equal(textoTienda(p), p.marca === 'Flex' ? 'Ir a la web de Flex' : `Ver precio en ${p.marca}`, p.id);
   }
   assert.equal(textoTienda({ marca: 'Flex', fuenteOficial: 'https://www.flex.es/colchones/modelo' }), 'Ver precio en Flex');
+});
+
+test('35. Los modelos de espuma y látex salen cuando son el tipo ideal, con la firmeza que usa la marca', () => {
+  const espuma = recomendar({ acceso: 'estrecho' });
+  assert.ok(espuma.conjuntos.length === 3 && espuma.conjuntos.every((c) => c.colchon.tipo === 'viscoelastica'));
+  assert.equal(espuma.mensajeColchon, null);
+  const latex = recomendar({ calor: true });
+  assert.deepEqual(colchonesDe(latex), ['pikolin-pole']);
+  assert.ok(latex.conjuntos.every((c) => c.avisos.some((t) => /camas articuladas/.test(t))));
+  for (const p of productos.filter((x) => x.categoria === 'colchon' && x.estado === 'verificado_web_oficial')) {
+    assert.ok(Number.isFinite(distanciaFirmeza(p, 5)), `${p.id}: firmeza sin traducir`);
+  }
+});
+
+test('36. Con sitio solo a un lado no propone canapés que se abren por los pies; y el de poco fondo va detrás', () => {
+  const lado = recomendar({ guardar: 'mucho', habitacionLargo: 200, camaAncho: 135, camaLargo: 190 }); // 10 cm a los pies
+  assert.equal(lado.conjuntos[0].cama.id, 'pikolin-naturbox-juv');
+  assert.ok(lado.conjuntos.every((c) => c.cama.apertura !== 'frontal'));
+  assert.ok(!canapesDe(recomendar({ guardar: 'mucho' })).includes('pikolin-design-al-aire'));
+});
+
+test('37. Cada modelo confirmado enlaza a su ficha oficial y sus medidas están bien escritas', () => {
+  for (const p of productos.filter((x) => x.estado === 'verificado_web_oficial')) {
+    assert.match(p.fuenteOficial, /^https:\/\/www\.(pikolin\.com|emma-colchon\.es)\/.{8,}/, p.id);
+    assert.match(p.medidas, /^(\d{2,3}×\d{3}, )*\d{2,3}×\d{3} cm$/, p.id);
+    assert.equal(p.precio, null);
+  }
 });

@@ -38,7 +38,7 @@ const descripcion = `${p.nombre}, de ${p.marca}: tipo, ${p.categoria === 'colcho
       <p class="nota-boton">{enlazaAPortada(p) ? `El botón lleva a la portada de ${p.marca}, no a este modelo. Búscalo allí por su nombre.` : 'El precio cambia según la medida y la promoción del día.'}</p>
     </div>
     <div>
-      {p.apertura
+      {p.apertura && !comprobado
         ? <div class="pieza__dibujo ficha__dibujo"><IlustracionCanape apertura={p.apertura} animar={true} /></div>
         : <FotoAmbiente id={p.id} sizes="(min-width: 900px) 40vw, 92vw" prioridad />}
     </div>
@@ -53,6 +53,7 @@ const descripcion = `${p.nombre}, de ${p.marca}: tipo, ${p.categoria === 'colcho
           <tr><th scope="row">Tipo</th><td>{tipo}</td></tr>
           <tr><th scope="row">Apertura</th><td>{p.apertura ? ETIQUETA_APERTURA[p.apertura] : 'Sin confirmar. Pregúntalo en la tienda antes de comprar.'}</td></tr>
           <tr><th scope="row">Altura</th><td>{p.altura ?? CONSULTAR}</td></tr>
+          {p.hueco && <tr><th scope="row">Alto por dentro</th><td>{p.hueco}</td></tr>}
           <tr><th scope="row">Medidas (cm)</th><td>{medidas.length ? <ul class="chips">{medidas.map((m) => <li>{m}</li>)}</ul> : CONSULTAR}</td></tr>
           <tr><th scope="row">Precio</th><td>{precioTexto(p)}</td></tr>
           {c && (

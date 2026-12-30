@@ -190,12 +190,12 @@ const CASOS = [
   {
     nombre: 'Calor al dormir: el látex sale por delante de la espuma',
     valores: { calor: 'si' },
-    esperar: { colchon: 'Recomendado: Látex.', mensaje: 'Tu tipo ideal es látex, pero no tenemos ninguno confirmado en 150×190 cm' },
+    esperar: { colchon: 'Recomendado: Látex.', conjuntos: 3, textoConjunto: 'camas articuladas' },
   },
   {
-    nombre: 'Medida sin canapé confirmado (160 × 200 cm)',
-    valores: { camaAncho: 160, camaLargo: 200, guardar: 'mucho' },
-    esperar: { mensaje: 'no tenemos ningún canapé confirmado en 160×200 cm', conjuntos: 0 },
+    nombre: 'Medida sin canapé confirmado (180 × 190 cm)',
+    valores: { camaAncho: 180, camaLargo: 190, guardar: 'mucho' },
+    esperar: { mensaje: 'no tenemos ningún canapé confirmado en 180×190 cm', conjuntos: 0 },
   },
   {
     nombre: 'Medida sin ningún modelo confirmado (170 × 210 cm)',
@@ -271,7 +271,7 @@ async function pruebaCalculadora(browser, base) {
     if (e.aviso) registrar(`${nom}: aviso mostrado`, res.avisos.includes(e.aviso), res.avisos);
     if (e.mensaje) registrar(`${nom}: mensaje de conjuntos`, res.mensaje.includes(e.mensaje), res.mensaje);
     if (e.conjuntos !== undefined) registrar(`${nom}: número de conjuntos = ${e.conjuntos}`, res.conjuntos === e.conjuntos, `hay ${res.conjuntos}`);
-    if (e.textoConjunto) registrar(`${nom}: precio sin inventar`, res.listaConjuntos.includes(e.textoConjunto));
+    if (e.textoConjunto) registrar(`${nom}: texto esperado en el conjunto`, res.listaConjuntos.includes(e.textoConjunto));
     registrar(`${nom}: no recomienda Flex`, !/flex/i.test(res.listaConjuntos + res.mensaje));
     if (e.error) registrar(`${nom}: mensaje de error claro`, res.error.includes(e.error), res.error);
     if (e.sinResultado) registrar(`${nom}: no muestra resultado`, !(await page.locator('#resultado').isVisible()));
@@ -314,23 +314,23 @@ async function pruebaFiltros(browser, base) {
   const page = await ctx.newPage();
   await page.goto(`${base}/colchones/`, { waitUntil: 'load' });
   const visibles = () => page.locator('[data-filtrable]:not([hidden])').count();
-  registrar('colchones: sin filtros aparecen 5', (await visibles()) === 5);
+  registrar('colchones: sin filtros aparecen 10', (await visibles()) === 10);
   await page.selectOption('#f-tipo', 'viscoelastica');
-  registrar('colchones: tipo viscoelástica deja 2', (await visibles()) === 2, `${await visibles()}`);
+  registrar('colchones: tipo viscoelástica deja 6', (await visibles()) === 6, `${await visibles()}`);
   await page.selectOption('#f-tipo', 'hibrido');
   registrar('colchones: tipo híbrido deja 3', (await visibles()) === 3, `${await visibles()}`);
   await page.selectOption('#f-marca', 'Pikolin');
   registrar('colchones: híbrido y Pikolin deja 1', (await visibles()) === 1, `${await visibles()}`);
   await page.getByRole('button', { name: 'Quitar filtros' }).click();
-  registrar('colchones: quitar filtros vuelve a 5', (await visibles()) === 5);
+  registrar('colchones: quitar filtros vuelve a 10', (await visibles()) === 10);
   await page.selectOption('#f-tipo', 'sin');
   registrar('colchones: sin clasificar no deja ninguno y avisa', (await visibles()) === 0 && (await page.locator('[data-sin-resultados]').isVisible()));
   await page.getByRole('button', { name: 'Quitar filtros' }).click();
 
   await page.goto(`${base}/canapes/`, { waitUntil: 'load' });
-  registrar('canapés: sin filtros aparecen 5', (await visibles()) === 5);
+  registrar('canapés: sin filtros aparecen 10', (await visibles()) === 10);
   await page.selectOption('#f-apertura', 'lateral');
-  registrar('canapés: apertura lateral deja 1', (await visibles()) === 1, `${await visibles()}`);
+  registrar('canapés: apertura lateral deja 2', (await visibles()) === 2, `${await visibles()}`);
   await page.selectOption('#f-apertura', 'sin');
   registrar('canapés: apertura sin confirmar deja 4', (await visibles()) === 4, `${await visibles()}`);
   await ctx.close();

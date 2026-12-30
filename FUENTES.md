@@ -4,7 +4,7 @@
 
 ## Estado en pocas palabras
 
-- Tres colchones y un canapé tienen datos de la web oficial de su marca, consultada el 30/12/2026.
+- Ocho colchones y seis canapés tienen datos de la web oficial de su marca, consultada el 30/12/2026.
 - Los seis modelos de Flex siguen pendientes. Su web respondió con un error 403 a las consultas automáticas y no se ha intentado saltarlo. Van al final de los listados, como «Por confirmar».
 - No mostramos precios: cambian según la medida y la promoción.
 - Todas las fuentes de la calculadora y del blog se abrieron y leyeron el 30/12/2026.
@@ -17,12 +17,24 @@
 | Emma Original | Emma | Híbrido (muelles ensacados y espumas) | Media-blanda · 25 cm | Ficha oficial de Emma | Verificado 30/12/2026 |
 | Emma Original Elite+ | Emma | Híbrido (gel, espumas y muelles ensacados) | Media · 27 cm | Ficha oficial de Emma | Verificado 30/12/2026 |
 | Canapé abatible Emma V2 | Emma | Abatible (SmartLift) | — | Ficha oficial de Emma | Verificado; apertura sin confirmar |
+| Pikolin PikUp Live | Pikolin | Espuma | Alta · 22 cm | [Ficha oficial](https://www.pikolin.com/es/colchones/colchon-enrollado-de-visco-y-espuma-hr-de-firmeza-alta-pikup-live-cp21677) | Verificado 30/12/2026 |
+| Pikolin PikUp Ultra | Pikolin | Espuma | Media-alta · 26 cm | [Ficha oficial](https://www.pikolin.com/es/colchones/colchon-enrollado-de-visco-y-espuma-hr-de-firmeza-media-alta-pikup-ultra-cp21678) | Verificado 30/12/2026 |
+| Bultex Zoom de Pikolin | Pikolin | Espuma | Muy alta · 26 cm | [Ficha oficial](https://www.pikolin.com/es/colchones/colchon-de-material-celular-avanzado-bultex-nanotech-zoom-cp15905) | Verificado 30/12/2026 |
+| Emma Original Classic | Emma | Espuma | Media · 25 cm | [Ficha oficial](https://www.emma-colchon.es/colchones/colchon-emma-original-classic/original-classic/) | Verificado 30/12/2026 |
+| Pikolin Pole | Pikolin | Látex | Baja · 23 cm | [Ficha oficial](https://www.pikolin.com/es/colchones/colchon-de-latex-articulado-pole-cl16900) | Verificado 30/12/2026 |
+| Pikolin Naturbox 2.0 | Pikolin | Abatible | Apertura frontal · 36 cm | [Ficha oficial](https://www.pikolin.com/es/bases-y-canapes/canape-abatible-color-blanco-naturbox-2-0-ap11537) | Verificado 30/12/2026 |
+| Pikolin Naturbox 2.0 Plus | Pikolin | Abatible | Apertura frontal · 41 cm | [Ficha oficial](https://www.pikolin.com/es/bases-y-canapes/canape-abatible-de-alta-capacidad-color-blanco-naturbox-2-0-plus-ap11547) | Verificado 30/12/2026 |
+| Pikolin Design al Aire | Pikolin | Abatible | Apertura frontal · 36 cm | [Ficha oficial](https://www.pikolin.com/es/bases-y-canapes/canape-abatible-con-patas-y-tapa-unica-color-blanco-design-al-aire-ap11857) | Verificado 30/12/2026 |
+| Pikolin Naturbox Juv | Pikolin | Abatible | Apertura lateral · 32 cm | [Ficha oficial](https://www.pikolin.com/es/bases-y-canapes/canape-abatible-de-madera-juvenil-de-color-blanco-naturbox-juv-ap10597) | Verificado 30/12/2026 |
+| Canapé abatible tapizado Emma | Emma | Abatible | Apertura frontal · — | [Ficha oficial](https://www.emma-colchon.es/camas/canape-abatible-tapizado-emma/) | Verificado 30/12/2026 |
 | Flex Nube | Flex | Espuma viscoelástica (según listados) | — | Pendiente de la web de Flex | Pendiente |
 | Flex Multielástic Visco | Flex | Espuma viscoelástica (según listados) | — | Pendiente de la web de Flex | Pendiente |
 | Canapé abatible Flex Madera 25 | Flex | Abatible (según listados) | — | Pendiente de la web de Flex | Pendiente |
 | Canapé abatible Flex Madera 19 | Flex | Abatible (según listados) | — | Pendiente de la web de Flex | Pendiente |
 | Canapé abatible Flex con apertura lateral | Flex | Abatible (según listados) | Lateral (según el nombre del listado) | Pendiente de la web de Flex | Pendiente |
 | Canapé abatible Flex tejido 3D | Flex | Abatible (según listados) | — | Pendiente de la web de Flex | Pendiente |
+
+No se añadieron: Pikolin Elan (espuma HR sin viscoelástica, no encaja en ninguno de los tipos de la calculadora) ni los modelos de Colchones Aznar (su programa de afiliados exige ser autónomo o empresa).
 
 Medidas oficiales: están en el campo `medidas` de `src/datos/productos.json` y salen de los nombres de variante de cada ficha oficial.
 

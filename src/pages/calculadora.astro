@@ -19,6 +19,8 @@ const datosCliente = productos.map((p) => {
     medidas: p.medidas,
     firmeza: p.firmeza,
     estado: p.estado,
+    advertencia: (p as any).advertencia,
+    hueco: (p as any).hueco,
     href: e.href,
     textoTienda: textoTienda(p),
     afiliado: e.afiliado,
@@ -349,7 +351,7 @@ const fuentesReglas = [
       return div;
     };
 
-    function bloqueProducto(etiqueta, producto) {
+    function bloqueProducto(etiqueta, producto, suelto = false) {
       const item = document.createElement('li');
       const titulo = document.createElement('strong');
       titulo.textContent = `${etiqueta}: `;
@@ -361,6 +363,7 @@ const fuentesReglas = [
       oficial.textContent = producto.textoTienda;
       if (producto.afiliado) oficial.rel = 'sponsored';
       item.append(titulo, ficha, ' · ', oficial);
+      if (suelto && producto.advertencia) item.append(` · ${producto.advertencia}`);
       if (producto.afiliado) {
         const nota = document.createElement('p');
         nota.className = 'aviso-afiliado';
@@ -407,7 +410,7 @@ const fuentesReglas = [
       if (sueltos.length) {
         const ul = document.createElement('ul');
         ul.className = 'lista-razones';
-        sueltos.forEach(([etiqueta, p]) => ul.append(bloqueProducto(etiqueta, p)));
+        sueltos.forEach(([etiqueta, p]) => ul.append(bloqueProducto(etiqueta, p, true)));
         lista.append(ul);
       }
     }

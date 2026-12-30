@@ -10,15 +10,15 @@ import { enlaceProducto, fichaRuta, textoTienda } from '../lib/productos.js';
 import { PUNTOS_FIRMEZA } from '../lib/calculadora.js';
 import '../styles/portada.css';
 
-const destacados = productos
-  .filter((p) => p.categoria === 'colchon' && p.estado === 'verificado_web_oficial')
-  .map((p) => ({ ...p, enlace: enlaceProducto(p, afiliados.programas), punto: PUNTOS_FIRMEZA[p.firmeza.toLowerCase()] }))
-  .sort((a, b) => a.punto - b.punto);
 const frases = {
   'emma-original': 'Muelles ensacados con capas de espuma.',
   'emma-original-elite': 'Capa de gel, espumas y muelles ensacados.',
   'pikolin-galeon': 'Muelles ensacados con acolchado viscoelástico.',
 };
+const destacados = productos
+  .filter((p) => p.id in frases)
+  .map((p) => ({ ...p, enlace: enlaceProducto(p, afiliados.programas), punto: PUNTOS_FIRMEZA[p.firmeza.toLowerCase()] }))
+  .sort((a, b) => a.punto - b.punto);
 const posts = (await getCollection('blog'))
   .sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime() || b.data.orden - a.data.orden)
   .slice(0, 3);

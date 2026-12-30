@@ -50,11 +50,12 @@ En la última, una cama de 135 deja 57 cm por lado. O puedes arrimar la de 150 a
 
 ## Qué modelos la tienen
 
-Los tres colchones con datos oficiales de nuestro catálogo se venden en 150×190:
+Todos los colchones con datos oficiales de nuestro catálogo se venden en 150×190. Por ejemplo:
 
 - [Emma Original](/colchones/emma-original/), de 25 cm de alto.
 - [Emma Original Elite+](/colchones/emma-original-elite/), de 27 cm.
 - [Pikolin Galeón Seaqual](/colchones/pikolin-galeon/), de 28 cm.
+- [Pikolin PikUp Live](/colchones/pikolin-pikup-live/), de espuma y 22 cm.
 
 ## Una comprobación antes de pagar
 

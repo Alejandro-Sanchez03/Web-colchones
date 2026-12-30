@@ -293,15 +293,15 @@ export function calcularResultado(entrada) {
 }
 
 function puntuarApertura(producto, res) {
-  if (producto.apertura && producto.apertura === res.canape.apertura) return 2;
-  if (!producto.apertura) return 1;
-  return 0;
+  // Mejor la apertura ideal; luego otra que también cabe; al final, la que no conocemos.
+  if (!producto.apertura) return 0;
+  return producto.apertura === res.canape.apertura ? 2 : 1;
 }
 
 const ETIQUETA_TIPO_CANAPE = { abatible: 'abatible', arcon: 'arcón con cajones', somier: 'somier' };
 
 // Punto de la escala orientativa (1 a 10) que corresponde a cada etiqueta de firmeza de las marcas.
-export const PUNTOS_FIRMEZA = { blanda: 3, 'media-blanda': 4, media: 5, 'media-firme': 6, firme: 7 };
+export const PUNTOS_FIRMEZA = { blanda: 3, baja: 3, 'media-blanda': 4, media: 5, 'media-firme': 6, 'media-alta': 6, firme: 7, alta: 7, 'muy alta': 8 };
 
 // true: la ficha oficial incluye esa medida. false: no la incluye. null: no sabemos sus medidas.
 export function existeEnMedida(producto, cama) {
@@ -362,6 +362,9 @@ function buscarConfirmados(lista, ideal, parecidos) {
   return null;
 }
 
+// Los canapés con menos de 20 cm de alto por dentro van detrás: ahí no cabe una maleta. Criterio propio.
+const pocoFondo = (canape) => Number(parseFloat(canape.hueco) < 20);
+
 // Una apertura conocida que no tiene sitio en la habitación no se propone.
 function sePuedeAbrir(canape, res) {
   if (canape.apertura === 'lateral') return res.paso >= REGLAS.aperturaMinima;
@@ -411,7 +414,7 @@ export function elegirConjuntos(res, productos) {
     const enMedida = confirmados.filter((p) => p.categoria === 'canape');
     const abribles = enMedida
       .filter((p) => sePuedeAbrir(p, res))
-      .sort((x, y) => puntuarApertura(y, res) - puntuarApertura(x, res));
+      .sort((x, y) => puntuarApertura(y, res) - puntuarApertura(x, res) || pocoFondo(x) - pocoFondo(y));
     canape = buscarConfirmados(abribles, tipoCanape, CANAPES_PARECIDOS[tipoCanape]);
     const nombre = { somier: 'un somier o base fija', arcon: 'un arcón con cajones', abatible: 'un canapé abatible' };
     if (!canape) {
@@ -443,6 +446,7 @@ export function elegirConjuntos(res, productos) {
     razones.push(`Canapé: ${ETIQUETA_TIPO_CANAPE[cama.tipo]}. ${textoApertura}`);
     if (col.firmeza) razones.push(`Firmeza ${col.firmeza.toLowerCase()} según la marca. La orientativa para ti es ${res.firmeza.etiqueta}.`);
     const avisos = [col, cama].map((p) => `${p.nombre}: existe en ${medida} según la web oficial.`);
+    if (col.advertencia) avisos.push(col.advertencia);
     avisos.push('Precio: Consultar en la tienda.');
     return { id, colchon: col, cama, razones, avisos };
   });

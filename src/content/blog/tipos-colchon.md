@@ -46,7 +46,7 @@ Cuando leas «colchón de muelles» en una ficha, busca esa palabra.
 
 Lleva un núcleo de muelles, casi siempre ensacados, y encima varias capas gruesas de espuma, látex o gel. Intenta quedarse con lo bueno de los dos.
 
-Los tres colchones con datos oficiales de nuestro catálogo son de este tipo. Las marcas no siempre lo llaman así: Pikolin describe el Galeón como «viscoelástico de muelles ensacados».
+En nuestro catálogo son de este tipo el Emma Original, el Emma Original Elite+ y el Pikolin Galeón. Las marcas no siempre lo llaman así: Pikolin describe el Galeón como «viscoelástico de muelles ensacados».
 
 ## Látex
 

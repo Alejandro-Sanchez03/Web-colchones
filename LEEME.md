@@ -103,7 +103,7 @@ Cuando un programa esté activo, sus botones llevan `rel="sponsored"` y el aviso
 ## 6. Pruebas
 
 ```
-npm test           # 34 pruebas de la calculadora (lógica)
+npm test           # 37 pruebas de la calculadora (lógica)
 npm run build
 npm run test:web   # recorre todas las páginas en móvil y escritorio, y prueba la calculadora en el navegador
 ```

@@ -25,6 +25,7 @@ const datos = { 'data-filtrable': '', 'data-tipo': p.tipo ?? 'sin', 'data-marca'
       <p>{p.resumen}</p>
       <dl>
         <div><dt>Tipo</dt><dd>{tipo}</dd></div>
+        {!esColchon && <div><dt>Apertura</dt><dd>{p.apertura === 'lateral' ? 'Lateral' : p.apertura === 'frontal' ? 'Por los pies' : 'Sin confirmar'}</dd></div>}
         {p.firmeza && <div><dt>Firmeza</dt><dd>{p.firmeza}</dd></div>}
         {p.altura && <div><dt>Altura</dt><dd>{p.altura}</dd></div>}
         {p.condiciones && <div><dt>Prueba</dt><dd>{p.condiciones.prueba}</dd></div>}
