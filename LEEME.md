@@ -47,7 +47,7 @@ npm run preview
   - `apertura`: `lateral`, `frontal` o `null`.
   - Cuando compruebes la ficha oficial, actualiza `fechaConsulta` y `estado`.
 - **Un artículo.** Mira el apartado siguiente.
-- **Datos legales.** Busca `[COMPLETAR]` en `src/content` y `src/pages` (aviso legal, privacidad, contacto, sobre la web).
+- **Datos legales.** Busca `[COMPLETAR]` en `src/content` y `src/pages` (correo en aviso legal, privacidad y contacto; ley aplicable en el aviso legal). El correo también va en `src/datos/sitio.json`.
 
 ## Añadir un artículo al blog
 
@@ -103,7 +103,7 @@ Cuando un programa esté activo, sus botones llevan `rel="sponsored"` y el aviso
 ## 6. Pruebas
 
 ```
-npm test           # 25 pruebas de la calculadora (lógica)
+npm test           # 34 pruebas de la calculadora (lógica)
 npm run build
 npm run test:web   # recorre todas las páginas en móvil y escritorio, y prueba la calculadora en el navegador
 ```

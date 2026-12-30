@@ -8,6 +8,13 @@ export function enlaceProducto(producto, programas) {
   return { href: producto.fuenteOficial, afiliado: false };
 }
 
+// Texto del botón de la tienda: si solo tenemos la portada de la marca, no prometemos un precio.
+export const enlazaAPortada = (producto) => new URL(producto.fuenteOficial).pathname === '/';
+
+export function textoTienda(producto) {
+  return enlazaAPortada(producto) ? `Ir a la web de ${producto.marca}` : `Ver precio en ${producto.marca}`;
+}
+
 export function hayProgramasActivos(programas) {
   return programas.some((p) => (p.plantillaEnlace || '').includes('{URL}'));
 }

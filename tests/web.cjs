@@ -148,7 +148,7 @@ async function pruebaEnlacesYRecursos(browser, base, paginas) {
   registrar('no hay iframes de terceros (ni vídeos de YouTube)', iframes.every((n) => n === 0));
 }
 
-// 3. Calculadora: doce casos en el navegador.
+// 3. Calculadora: catorce casos en el navegador.
 const CAMPOS = {
   habitacionLargo: '#habitacionLargo',
   habitacionAncho: '#habitacionAncho',
@@ -165,7 +165,7 @@ const CASOS = [
   {
     nombre: 'Caso normal con los valores de partida',
     valores: {},
-    esperar: { cabe: 'Sí, cabe', paso: '170 cm · Cómodo', firmeza: 'Media (5 de 10)', colchon: 'Recomendado: Híbrido (muelles y capas de confort). Alternativa: Muelles.', canape: 'Recomendado: Somier o base fija sin almacenaje', conjuntos: 0 },
+    esperar: { cabe: 'Sí, cabe', paso: '170 cm · Cómodo', firmeza: 'Media (5 de 10)', colchon: 'Recomendado: Híbrido (muelles y capas de confort). Alternativa: Muelles.', canape: 'Recomendado: Somier o base fija sin almacenaje', mensaje: 'no tenemos ninguna confirmada en 150×190 cm', conjuntos: 3 },
   },
   {
     nombre: 'Habitación diminuta (200 × 200 cm) con mucho almacenaje',
@@ -185,12 +185,22 @@ const CASOS = [
   {
     nombre: 'Dos personas con mucha diferencia de peso y postura',
     valores: { personas: 2, peso1: 55, postura1: 'lateral', peso2: 105, postura2: 'boca_arriba', guardar: 'ropa' },
-    esperar: { colchon: 'Recomendado: Híbrido', canape: 'Recomendado: Arcón con cajones. Apertura lateral', mensaje: 'No tenemos arcones comprobados', conjuntos: 3 },
+    esperar: { colchon: 'Recomendado: Híbrido', canape: 'Recomendado: Arcón con cajones. Apertura lateral', mensaje: 'Tu base ideal es un arcón con cajones, pero no tenemos ninguna confirmada', conjuntos: 3 },
   },
   {
     nombre: 'Calor al dormir: el látex sale por delante de la espuma',
     valores: { calor: 'si' },
-    esperar: { colchon: 'Recomendado: Látex.', mensaje: 'No tenemos colchones de tipo látex en 150×190 cm' },
+    esperar: { colchon: 'Recomendado: Látex.', mensaje: 'Tu tipo ideal es látex, pero no tenemos ninguno confirmado en 150×190 cm' },
+  },
+  {
+    nombre: 'Medida sin canapé confirmado (160 × 200 cm)',
+    valores: { camaAncho: 160, camaLargo: 200, guardar: 'mucho' },
+    esperar: { mensaje: 'no tenemos ningún canapé confirmado en 160×200 cm', conjuntos: 0 },
+  },
+  {
+    nombre: 'Medida sin ningún modelo confirmado (170 × 210 cm)',
+    valores: { camaAncho: 170, camaLargo: 210, guardar: 'mucho' },
+    esperar: { mensaje: 'no tenemos ningún colchón confirmado en 170×210 cm', conjuntos: 0 },
   },
   {
     nombre: 'Acceso estrecho con un hueco menor que la cama',
@@ -262,6 +272,7 @@ async function pruebaCalculadora(browser, base) {
     if (e.mensaje) registrar(`${nom}: mensaje de conjuntos`, res.mensaje.includes(e.mensaje), res.mensaje);
     if (e.conjuntos !== undefined) registrar(`${nom}: número de conjuntos = ${e.conjuntos}`, res.conjuntos === e.conjuntos, `hay ${res.conjuntos}`);
     if (e.textoConjunto) registrar(`${nom}: precio sin inventar`, res.listaConjuntos.includes(e.textoConjunto));
+    registrar(`${nom}: no recomienda Flex`, !/flex/i.test(res.listaConjuntos + res.mensaje));
     if (e.error) registrar(`${nom}: mensaje de error claro`, res.error.includes(e.error), res.error);
     if (e.sinResultado) registrar(`${nom}: no muestra resultado`, !(await page.locator('#resultado').isVisible()));
     if (e.plano) registrar(`${nom}: plano con texto alternativo`, res.planoTexto.includes(e.plano), res.planoTexto);
@@ -410,9 +421,13 @@ async function pruebaVenta(browser, base, paginas) {
   for (const ruta of paginas.filter((r) => /^\/(colchones|canapes)\/./.test(r))) {
     await page.goto(base + ruta, { waitUntil: 'load' });
     const boton = page.locator('.cabezal--ficha .luz--grande');
-    registrar(`${ruta}: botón «Ver precio en…» arriba`, /^Ver precio en (Emma|Flex|Pikolin)$/.test((await boton.textContent()).trim()) && /^https:/.test(await boton.getAttribute('href')) && (await boton.boundingBox()).y < 844);
+    registrar(`${ruta}: botón a la tienda arriba`, (ruta.includes('/flex-') ? /^Ir a la web de Flex$/ : /^Ver precio en (Emma|Pikolin)$/).test((await boton.textContent()).trim()) && /^https:/.test(await boton.getAttribute('href')) && (await boton.boundingBox()).y < 844);
     registrar(`${ruta}: sin textos sobre el estado interno`, !/error 403|nuestro entorno|vista previa/i.test(await page.locator('body').textContent()));
   }
+  await page.goto(`${base}/canapes/flex-madera-25/`, { waitUntil: 'load' });
+  registrar('Flex: avisa de que el botón lleva a la portada', /lleva a la portada de Flex/.test(await page.locator('.nota-boton').textContent()) && !/Ver precio/.test(await page.locator('main').textContent()));
+  await page.goto(`${base}/sobre-la-web/`, { waitUntil: 'load' });
+  registrar('sobre la web: dice quién está detrás', /es un proyecto personal gestionado desde Alicante/.test(await page.locator('main').textContent()) && !/COMPLETAR/.test(await page.locator('main').textContent()));
   await page.goto(`${base}/canapes/emma-canape-v2/`, { waitUntil: 'load' });
   registrar('canapé: foto con aviso de que no es el modelo', (await page.locator('.ambiente img').count()) === 1 && /No es este modelo/.test(await page.locator('.ambiente').textContent()));
   await page.goto(`${base}/`, { waitUntil: 'load' });

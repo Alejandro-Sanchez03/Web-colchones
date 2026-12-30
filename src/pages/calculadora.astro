@@ -4,7 +4,7 @@ import Cabezal from '../components/Cabezal.astro';
 import Base from '../layouts/Base.astro';
 import productos from '../datos/productos.json';
 import afiliados from '../datos/afiliados.json';
-import { enlaceProducto, fichaRuta } from '../lib/productos.js';
+import { enlaceProducto, fichaRuta, textoTienda } from '../lib/productos.js';
 import { PRESUPUESTOS, ETIQUETA_POSTURA } from '../lib/calculadora.js';
 
 const datosCliente = productos.map((p) => {
@@ -20,6 +20,7 @@ const datosCliente = productos.map((p) => {
     firmeza: p.firmeza,
     estado: p.estado,
     href: e.href,
+    textoTienda: textoTienda(p),
     afiliado: e.afiliado,
     ficha: fichaRuta(p),
   };
@@ -221,7 +222,7 @@ const fuentesReglas = [
 
             <section class="bloque" aria-labelledby="titulo-conjuntos">
               <h3 id="titulo-conjuntos">Conjuntos del catálogo (hasta 3)</h3>
-              <p id="c-mensaje"></p>
+              <div id="c-mensaje"></div>
               <div id="c-lista"></div>
             </section>
 
@@ -274,7 +275,7 @@ const fuentesReglas = [
           <dd>El presupuesto no cambia el tipo de colchón ni de canapé recomendado: solo sirve para avisarte. No tenemos precios comprobados, así que todo aparece como «Consultar en la tienda».</dd>
 
           <dt>Conjuntos del catálogo</dt>
-          <dd>Solo proponemos modelos que existen en la medida que has escrito, o de los que no conocemos las medidas. Primero van los que tienen datos de la web de la marca. No damos puntuaciones ni opiniones.</dd>
+          <dd>Solo proponemos modelos con datos leídos en la web de la marca y que existen en la medida exacta que has escrito. Los que tenemos pendientes de comprobar no salen aquí. Si no hay ninguno de tu tipo ideal, te enseñamos el más parecido y te decimos por qué; el orden de parecido es un criterio propio de esta web. Si tampoco hay, te lo decimos. No damos puntuaciones ni opiniones.</dd>
         </dl>
 
         <details>
@@ -357,7 +358,7 @@ const fuentesReglas = [
       ficha.textContent = producto.nombre;
       const oficial = document.createElement('a');
       oficial.href = producto.href;
-      oficial.textContent = `ver precio en ${producto.marca}`;
+      oficial.textContent = producto.textoTienda;
       if (producto.afiliado) oficial.rel = 'sponsored';
       item.append(titulo, ficha, ' · ', oficial);
       if (producto.afiliado) {
@@ -371,7 +372,19 @@ const fuentesReglas = [
 
     function pintarConjuntos(res) {
       const sets = elegirConjuntos(res, productos);
-      $('c-mensaje').textContent = [sets.mensajeColchon, sets.mensaje].filter(Boolean).join(' ');
+      const mensajes = [
+        [sets.mensajeColchon, 'Colchón'],
+        [sets.mensaje, 'Canapé o base'],
+      ].filter(([texto]) => texto);
+      $('c-mensaje').replaceChildren(
+        ...mensajes.map(([texto, titulo]) => {
+          const p = document.createElement('p');
+          const fuerte = document.createElement('strong');
+          fuerte.textContent = `${titulo}. `;
+          p.append(fuerte, texto);
+          return p;
+        }),
+      );
       const lista = $('c-lista');
       lista.replaceChildren();
       sets.conjuntos.forEach((c, i) => {
@@ -390,10 +403,11 @@ const fuentesReglas = [
         art.append(h, razones, enlaces, pie);
         lista.append(art);
       });
-      if (sets.colchonesSueltos.length) {
+      const sueltos = [...sets.colchonesSueltos.map((p) => ['Colchón', p]), ...sets.canapesSueltos.map((p) => ['Canapé', p])];
+      if (sueltos.length) {
         const ul = document.createElement('ul');
         ul.className = 'lista-razones';
-        sets.colchonesSueltos.forEach((p) => ul.append(bloqueProducto('Colchón', p)));
+        sueltos.forEach(([etiqueta, p]) => ul.append(bloqueProducto(etiqueta, p)));
         lista.append(ul);
       }
     }

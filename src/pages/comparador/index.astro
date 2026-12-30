@@ -4,7 +4,7 @@ import Cabezal from '../../components/Cabezal.astro';
 import Base from '../../layouts/Base.astro';
 import productos from '../../datos/productos.json';
 import afiliados from '../../datos/afiliados.json';
-import { enlaceProducto, fichaRuta, precioTexto, fechaEspanola, ETIQUETA_TIPO, ETIQUETA_APERTURA } from '../../lib/productos.js';
+import { enlaceProducto, fichaRuta, textoTienda, precioTexto, fechaEspanola, ETIQUETA_TIPO, ETIQUETA_APERTURA } from '../../lib/productos.js';
 
 // Los datos del comparador se preparan al construir la web. Los enlaces de afiliado solo aparecen si hay programas activos.
 const enOrden = [...productos].sort((a, b) => Number(b.estado === 'verificado_web_oficial') - Number(a.estado === 'verificado_web_oficial'));
@@ -21,6 +21,7 @@ const items = enOrden.map((p) => {
     altura: p.altura ?? null,
     firmeza: p.firmeza ?? null,
     precioTexto: precioTexto(p),
+    textoTienda: textoTienda(p),
     fechaTexto: fechaEspanola(p.fechaConsulta),
     ficha: fichaRuta(p),
     href: e.href,
@@ -122,7 +123,7 @@ const items = enOrden.map((p) => {
         ['Precio', (it) => it.precioTexto],
         ['Datos consultados el', (it) => it.fechaTexto],
         ['Ficha', (it) => enlace(it.ficha, 'Ver ficha')],
-        ['Tienda', (it) => enlace(it.href, `Ver precio en ${it.marca}`, it.afiliado)],
+        ['Tienda', (it) => enlace(it.href, it.textoTienda, it.afiliado)],
       ];
       const table = document.createElement('table');
       table.className = 'tabla comparador-tabla';

@@ -2,10 +2,10 @@
 // Botón a la tienda de la marca. Conserva el enlace de afiliado, rel="sponsored" y su aviso.
 import afiliados from '../datos/afiliados.json';
 import AvisoAfiliado from './AvisoAfiliado.astro';
-import { enlaceProducto } from '../lib/productos.js';
+import { enlaceProducto, enlazaAPortada, textoTienda } from '../lib/productos.js';
 interface Props { producto: any; class?: string; conNombre?: boolean }
 const { producto: p, class: clase = 'tinta', conNombre = false } = Astro.props;
 const e = enlaceProducto(p, afiliados.programas);
 ---
-<a class={clase} href={e.href} rel={e.afiliado ? 'sponsored' : undefined} aria-label={conNombre ? `Ver precio de ${p.nombre} en ${p.marca}` : undefined}>Ver precio en {p.marca}</a>
+<a class={clase} href={e.href} rel={e.afiliado ? 'sponsored' : undefined} aria-label={conNombre ? (enlazaAPortada(p) ? `${textoTienda(p)} (${p.nombre})` : `Ver precio de ${p.nombre} en ${p.marca}`) : undefined}>{textoTienda(p)}</a>
 <AvisoAfiliado afiliado={e.afiliado} />

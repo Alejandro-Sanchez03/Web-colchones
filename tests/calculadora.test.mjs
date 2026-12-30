@@ -14,6 +14,7 @@ import {
   decodificarCompartir,
 } from '../src/lib/calculadora.js';
 import { dibujarPlano } from '../src/lib/dibujo.js';
+import { textoTienda } from '../src/lib/productos.js';
 import { minutosLectura, relacionados } from '../src/lib/blog.js';
 
 const productos = JSON.parse(readFileSync(new URL('../src/datos/productos.json', import.meta.url), 'utf8'));
@@ -202,15 +203,15 @@ test('13. Recomienda muelles y no hay: ofrece híbridos comprobados y explica po
   assert.ok(conjuntos.conjuntos.every((c) => c.colchon.tipo === 'hibrido' && c.colchon.estado === 'verificado_web_oficial'));
   assert.match(conjuntos.mensajeColchon, /muelles ensacados/);
   assert.equal(conjuntos.conjuntos[0].cama.id, 'emma-canape-v2');
-  assert.match(conjuntos.mensaje, /No tenemos arcones comprobados/);
+  assert.match(conjuntos.mensaje, /arcón con cajones, pero no tenemos ninguna confirmada.*levantando la tapa/);
 });
 
-test('14. Base fija sin almacenaje: no inventa canapés y muestra colchones que encajan', () => {
-  const res = calcularResultado(entrada());
-  const conjuntos = elegirConjuntos(res, productos);
-  assert.equal(conjuntos.conjuntos.length, 0);
-  assert.match(conjuntos.mensaje, /base fija/);
-  assert.equal(conjuntos.colchonesSueltos[0].id, 'pikolin-galeon');
+test('14. Base fija ideal y ninguna confirmada: ofrece el canapé confirmado más parecido y dice por qué', () => {
+  const conjuntos = elegirConjuntos(calcularResultado(entrada()), productos);
+  assert.ok(conjuntos.conjuntos.every((c) => c.cama.id === 'emma-canape-v2'));
+  assert.equal(conjuntos.conjuntos[0].colchon.id, 'pikolin-galeon');
+  assert.match(conjuntos.mensaje, /base fija, pero no tenemos ninguna confirmada en 150×190 cm/);
+  assert.match(conjuntos.mensaje, /Por qué: .*espacio para guardar que no has pedido/);
 });
 
 test('15. Compartir: el enlace ida y vuelta y sin peso, postura, calor ni presupuesto', () => {
@@ -261,37 +262,43 @@ test('17. Las reglas de firmeza son coherentes (más peso, más firmeza) y las e
   assert.equal(etiquetaFirmeza(8), 'firme');
 });
 
-const idsRecomendados = (cambios) => {
-  const c = elegirConjuntos(calcularResultado(entrada(cambios)), productos);
-  return { c, ids: c.colchonesSueltos.map((p) => p.id) };
-};
+const recomendar = (cambios, lista = productos) => elegirConjuntos(calcularResultado(entrada(cambios)), lista);
+const colchonesDe = (c) => [...new Set([...c.conjuntos.map((x) => x.colchon.id), ...c.colchonesSueltos.map((p) => p.id)])];
+const canapesDe = (c) => [...new Set([...c.conjuntos.map((x) => x.cama.id), ...c.canapesSueltos.map((p) => p.id)])];
+// Modelos inventados solo para probar las reglas. No están en la web.
+const falso = (id, categoria, tipo, extra = {}) => ({ id, nombre: id, marca: 'Prueba', categoria, tipo, apertura: null, medidas: '150×190 cm', firmeza: 'Media', estado: 'verificado_web_oficial', ...extra });
 
 test('18. Descarta los colchones que no existen en la medida de la cama', () => {
   // 160×190 solo existe en Pikolin Galeón; 200×200, solo en los dos Emma.
-  assert.deepEqual(idsRecomendados({ camaAncho: 160, camaLargo: 190 }).ids, ['pikolin-galeon']);
-  assert.deepEqual(idsRecomendados({ camaAncho: 200, camaLargo: 200, habitacionAncho: 400 }).ids.sort(), ['emma-original', 'emma-original-elite']);
+  assert.deepEqual(colchonesDe(recomendar({ camaAncho: 160, camaLargo: 190 })), ['pikolin-galeon']);
+  assert.deepEqual(colchonesDe(recomendar({ camaAncho: 200, camaLargo: 200, habitacionAncho: 400 })).sort(), ['emma-original', 'emma-original-elite']);
 });
 
 test('19. Ordena por la firmeza más parecida a la orientativa', () => {
-  const ligera = idsRecomendados({ personasDatos: [{ peso: 50, postura: 'boca_arriba' }] }).ids;
+  const ligera = colchonesDe(recomendar({ personasDatos: [{ peso: 50, postura: 'boca_arriba' }] }));
   assert.equal(ligera[0], 'emma-original'); // orientativa media-blanda
-  const media = idsRecomendados({ personasDatos: [{ peso: 80, postura: 'boca_arriba' }] }).ids;
+  const media = colchonesDe(recomendar({ personasDatos: [{ peso: 80, postura: 'boca_arriba' }] }));
   assert.equal(media.at(-1), 'emma-original'); // orientativa media: los dos «media» van delante
   assert.equal(media.length, 3);
 });
 
-test('20. Una medida que no tiene ningún modelo comprobado: lo dice y no inventa', () => {
-  const { c, ids } = idsRecomendados({ camaAncho: 170, camaLargo: 210 });
-  assert.deepEqual(ids, []);
-  assert.match(c.mensajeColchon, /170×210 cm/);
+test('20. Ningún colchón ni canapé confirmado en la medida: lo dice claro y no propone nada', () => {
+  const c = recomendar({ camaAncho: 170, camaLargo: 210, guardar: 'mucho' });
+  assert.deepEqual([c.conjuntos, c.colchonesSueltos, c.canapesSueltos], [[], [], []]);
+  assert.match(c.mensajeColchon, /no tenemos ningún colchón confirmado en 170×210 cm/);
+  assert.match(c.mensaje, /no tenemos ningún canapé confirmado en 170×210 cm/);
 });
 
-test('21. Los canapés también se descartan por medida y los comprobados van primero', () => {
-  const con = elegirConjuntos(calcularResultado(entrada({ guardar: 'mucho' })), productos);
+test('21. Hay colchones pero ningún canapé confirmado en 160×200: enseña solo colchones y lo explica', () => {
+  const con = recomendar({ guardar: 'mucho' });
   assert.equal(con.conjuntos[0].cama.id, 'emma-canape-v2');
+  assert.equal(con.mensaje, null);
   assert.ok(con.conjuntos[0].avisos.some((t) => t.includes('existe en 150×190 cm')));
-  const sin = elegirConjuntos(calcularResultado(entrada({ guardar: 'mucho', camaAncho: 160, camaLargo: 200 })), productos);
-  assert.ok(sin.conjuntos.length > 0 && sin.conjuntos.every((c) => c.cama.id !== 'emma-canape-v2'));
+  const sin = recomendar({ guardar: 'mucho', camaAncho: 160, camaLargo: 200 });
+  assert.equal(sin.conjuntos.length, 0);
+  assert.equal(sin.colchonesSueltos.length, 3);
+  assert.deepEqual(sin.canapesSueltos, []);
+  assert.match(sin.mensaje, /no tenemos ningún canapé confirmado en 160×200 cm/);
 });
 
 test('22. Un modelo sin medidas conocidas no se da por disponible', () => {
@@ -319,4 +326,95 @@ test('25. Blog: tiempo de lectura y relacionados', () => {
   const e = (id, categoria, orden) => ({ id, data: { categoria, orden } });
   const a = e('a', 'Medidas', 1);
   assert.deepEqual(relacionados(a, [a, e('b', 'Canapés', 2), e('c', 'Medidas', 9), e('d', 'Canapés', 3)]).map((x) => x.id), ['c', 'b', 'd']);
+});
+
+test('26. Nunca recomienda un modelo pendiente de comprobar ni fuera de medida (miles de combinaciones)', () => {
+  const medidas = [[80, 190], [90, 190], [90, 200], [105, 190], [135, 190], [140, 200], [150, 190], [150, 200], [160, 190], [160, 200], [180, 200], [200, 200], [170, 210]];
+  const posturas = ['lateral', 'boca_arriba', 'boca_abajo', 'varia'];
+  let total = 0;
+  let conPropuesta = 0;
+  for (const [camaAncho, camaLargo] of medidas)
+    for (const guardar of ['nada', 'ropa', 'mucho'])
+      for (const calor of [true, false])
+        for (const acceso of ['normal', 'estrecho'])
+          for (const personas of [1, 2])
+            for (const peso of [45, 75, 120])
+              for (const postura of posturas)
+                for (const habitacionAncho of [205, 260, 400]) {
+                  const res = calcularResultado(
+                    entrada({ camaAncho, camaLargo, guardar, calor, acceso, personas, habitacionAncho, personasDatos: [{ peso, postura }, { peso: 60, postura: 'lateral' }] }),
+                  );
+                  if (!res.ok || !res.cabe) continue;
+                  total++;
+                  const c = elegirConjuntos(res, productos);
+                  const usados = [...c.conjuntos.flatMap((x) => [x.colchon, x.cama]), ...c.colchonesSueltos, ...c.canapesSueltos];
+                  if (usados.length) conPropuesta++;
+                  for (const p of usados) {
+                    assert.equal(p.estado, 'verificado_web_oficial', p.id);
+                    assert.notEqual(p.marca, 'Flex');
+                    assert.equal(existeEnMedida(p, res.cama), true, `${p.id} en ${camaAncho}×${camaLargo}`);
+                  }
+                  // Si falta el tipo ideal, siempre hay una explicación.
+                  const tipos = new Set([...c.conjuntos.map((x) => x.colchon.tipo), ...c.colchonesSueltos.map((p) => p.tipo)]);
+                  if (!tipos.has(res.colchon.principal)) assert.match(c.mensajeColchon, /confirmado/);
+                  if (!c.conjuntos.some((x) => x.cama.tipo === res.canape.tipo)) assert.ok(c.mensaje || c.canapesSueltos.length);
+                }
+  assert.ok(total > 5000, `solo ${total}`);
+  assert.ok(conPropuesta > 1000);
+});
+
+test('27. Un modelo pendiente no sale aunque sea del tipo ideal y diga tener la medida', () => {
+  const pendientes = ['hibrido', 'muelles', 'viscoelastica', 'latex'].map((t) => falso(`p-${t}`, 'colchon', t, { estado: 'pendiente_verificacion' }));
+  const c = recomendar({ guardar: 'mucho' }, [...pendientes, falso('p-abatible', 'canape', 'abatible', { estado: 'pendiente_verificacion' })]);
+  assert.deepEqual([colchonesDe(c), canapesDe(c)], [[], []]);
+  assert.match(c.mensajeColchon, /ningún colchón confirmado/);
+  assert.match(c.mensaje, /ningún canapé confirmado/);
+});
+
+test('28. Un modelo confirmado pero sin medidas conocidas tampoco se propone', () => {
+  const c = recomendar({ guardar: 'mucho' }, [falso('sin-medidas', 'colchon', 'hibrido', { medidas: null }), falso('canape-sin', 'canape', 'abatible', { medidas: null })]);
+  assert.deepEqual([colchonesDe(c), canapesDe(c)], [[], []]);
+});
+
+test('29. Si hay uno confirmado del tipo ideal, va ese y sin mensaje de sustitución', () => {
+  const lista = [falso('hib', 'colchon', 'hibrido'), falso('lat', 'colchon', 'latex'), falso('aba', 'canape', 'abatible')];
+  const c = recomendar({ calor: true, guardar: 'mucho' }, lista); // con calor, el ideal es el látex
+  assert.deepEqual(colchonesDe(c), ['lat']);
+  assert.equal(c.mensajeColchon, null);
+  assert.equal(c.mensaje, null);
+});
+
+test('30. Espuma o látex ideales y ninguno confirmado: híbrido más parecido, con su motivo', () => {
+  const latex = recomendar({ calor: true });
+  assert.ok(latex.conjuntos.every((x) => x.colchon.tipo === 'hibrido'));
+  assert.match(latex.mensajeColchon, /tipo ideal es látex, pero no tenemos ninguno confirmado en 150×190 cm.*Por qué: deja pasar más aire/);
+  const espuma = recomendar({ acceso: 'estrecho' });
+  assert.match(espuma.mensajeColchon, /tipo ideal es espuma viscoelástica.*Por qué: lleva capas de espuma/);
+  assert.match(espuma.conjuntos[0].razones[0], /No es tu tipo ideal/);
+});
+
+test('31. Con calor, la espuma es el último recurso entre los parecidos', () => {
+  const lista = [falso('visco', 'colchon', 'viscoelastica'), falso('mue', 'colchon', 'muelles')];
+  assert.deepEqual(colchonesDe(recomendar({ calor: true }, lista)), ['mue']);
+});
+
+test('32. Un canapé que no tiene sitio para abrirse no se propone', () => {
+  const lista = [falso('hib', 'colchon', 'hibrido'), falso('frontal', 'canape', 'abatible', { apertura: 'frontal' })];
+  const c = recomendar({ guardar: 'mucho', habitacionLargo: 200, habitacionAncho: 300 }, lista); // 150 cm al lado, 10 a los pies
+  assert.deepEqual(canapesDe(c), []);
+  assert.deepEqual(colchonesDe(c), ['hib']);
+  assert.match(c.mensaje, /no tienen sitio para abrirse/);
+});
+
+test('33. Canapé confirmado y ningún colchón en la medida: enseña el canapé y avisa del colchón', () => {
+  const c = recomendar({ guardar: 'mucho' }, [falso('aba', 'canape', 'abatible')]);
+  assert.deepEqual(canapesDe(c), ['aba']);
+  assert.match(c.mensajeColchon, /ningún colchón confirmado/);
+});
+
+test('34. Botón de la tienda: «Ir a la web de…» si el enlace va a la portada', () => {
+  for (const p of productos) {
+    assert.equal(textoTienda(p), p.marca === 'Flex' ? 'Ir a la web de Flex' : `Ver precio en ${p.marca}`, p.id);
+  }
+  assert.equal(textoTienda({ marca: 'Flex', fuenteOficial: 'https://www.flex.es/colchones/modelo' }), 'Ver precio en Flex');
 });

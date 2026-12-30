@@ -59,6 +59,8 @@ Enlaces oficiales usados:
 | Acceso estrecho: colchón enrollado | Colchón Exprés; Emma y Pikolin enrollan modelos con muelles ensacados |
 | Apertura del canapé: 60 cm para ponerse delante | Criterio propio. Una interiorista citada por ¡Hola! dice que no hace falta espacio adicional |
 | Presupuesto: solo avisa | Criterio propio |
+| Modelos propuestos: solo con estado `verificado_web_oficial` y en la medida exacta | Norma de la web. Los `pendiente_verificacion` (Flex) no se recomiendan |
+| Si falta el tipo ideal: el confirmado más parecido, con su motivo | El orden de parecido es criterio propio |
 
 **Cambio del 30/12/2026.** Antes, dos personas sumaban puntos a los muelles más que a la espuma. Sleep Foundation dice lo contrario, así que se corrigió.
 

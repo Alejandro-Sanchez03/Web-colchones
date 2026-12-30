@@ -5,7 +5,7 @@ import IlustracionCanape from '../../components/IlustracionCanape.astro';
 import FotoAmbiente from '../../components/FotoAmbiente.astro';
 import BotonTienda from '../../components/BotonTienda.astro';
 import productos from '../../datos/productos.json';
-import { precioTexto, fechaEspanola, ETIQUETA_TIPO, ETIQUETA_APERTURA } from '../../lib/productos.js';
+import { precioTexto, fechaEspanola, enlazaAPortada, ETIQUETA_TIPO, ETIQUETA_APERTURA } from '../../lib/productos.js';
 
 export function getStaticPaths() {
   return productos.filter((p) => p.categoria === 'canape').map((p) => ({ params: { id: p.id }, props: { producto: p } }));
@@ -35,7 +35,7 @@ const descripcion = `${p.nombre}, de ${p.marca}: tipo, ${p.categoria === 'colcho
         <div><dt>Apertura</dt><dd>{p.apertura ? ETIQUETA_APERTURA[p.apertura].replace('Apertura ', '').replace(/^./, (l: string) => l.toUpperCase()) : 'Sin confirmar'}</dd></div>
       </dl>
       <BotonTienda producto={p} class="luz luz--grande" />
-      <p class="nota-boton">El precio cambia según la medida y la promoción del día.</p>
+      <p class="nota-boton">{enlazaAPortada(p) ? `El botón lleva a la portada de ${p.marca}, no a este modelo. Búscalo allí por su nombre.` : 'El precio cambia según la medida y la promoción del día.'}</p>
     </div>
     <div>
       {p.apertura
