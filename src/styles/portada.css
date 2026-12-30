@@ -78,8 +78,10 @@
 .modelo__datos { display: grid; grid-template-columns: 1fr auto; gap: 1.8rem; }
 .modelo__datos span { display: block; font-size: 0.95rem; }
 .modelo__datos strong { font-size: 1.15rem; }
-.firmeza__linea { position: relative; height: 4px; border-radius: 4px; background: rgb(28 36 100 / 0.25); margin: 0.7rem 9px 0.5rem; }
-.firmeza__linea i { position: absolute; top: 50%; width: 18px; height: 18px; margin: -9px; border-radius: 50%; background: var(--anil); }
+/* Cinco tramos fijos: informa, no se mueve. */
+.firmeza__escala { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 0.6rem 0 0.35rem; pointer-events: none; }
+.firmeza__escala i { height: 10px; background: rgb(28 36 100 / 0.18); }
+.firmeza__escala i.es { background: var(--anil); }
 .firmeza__extremos { display: flex; justify-content: space-between; }
 .modelo__accion .tinta { width: 100%; }
 .modelos__todos a, .lecturas > p a { display: inline-flex; min-height: 44px; align-items: center; color: var(--anil); font-weight: 700; }

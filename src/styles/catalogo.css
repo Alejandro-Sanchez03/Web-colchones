@@ -21,7 +21,7 @@
 .pieza__acciones .tinta { flex: 1 1 14rem; }
 @media (min-width: 800px) {
   .pieza { grid-template-columns: 0.8fr 1.3fr; gap: 4vw; align-items: center; padding: 2.6rem 0; }
-  .pieza:nth-of-type(even) .pieza__dibujo { order: 2; }
+  .pieza:nth-of-type(even) > :first-child { order: 2; }
   .pieza:nth-of-type(even) { grid-template-columns: 1.3fr 0.8fr; }
   .pieza__acciones .tinta { flex: 0 0 auto; }
 }
@@ -112,3 +112,7 @@
 .corte i:nth-child(even) { background: var(--alba); }
 .corte i.gel { background: repeating-linear-gradient(90deg, #6f80dd 0 9px, #dfe4fb 9px 13px); }
 .corte i.muelle { flex: 6; background: radial-gradient(circle, transparent 7px, var(--anil) 7.5px 9px, transparent 9.5px) 0 0 / 24px 24px round, #bcc6f5; }
+
+.ambiente { margin: 0; }
+.ambiente img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 18px; }
+.ambiente figcaption { font-size: 0.95rem; margin-top: 0.5rem; }

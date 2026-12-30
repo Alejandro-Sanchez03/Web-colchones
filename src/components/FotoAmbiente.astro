@@ -1,0 +1,15 @@
+---
+// Foto de ambiente para un producto sin foto propia. Lleva siempre el aviso de que no es ese modelo.
+import Foto from './Foto.astro';
+const FOTOS: Record<string, string> = {
+  'emma-canape-v2': 'cama-azul',
+  'flex-madera-25': 'dormitorio-gris',
+  'flex-madera-19': 'cuarto-amplio',
+};
+interface Props { id: string; sizes?: string; prioridad?: boolean }
+const { id, sizes, prioridad } = Astro.props;
+---
+<figure class="ambiente">
+  <Foto id={FOTOS[id] ?? 'mesilla'} sizes={sizes} prioridad={prioridad} />
+  <figcaption>Foto de ambiente. No es este modelo.</figcaption>
+</figure>

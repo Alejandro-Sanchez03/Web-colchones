@@ -87,7 +87,7 @@ const inicial = 2;
             <div class="modelo__datos">
               <div class="firmeza">
                 <p><span>Firmeza</span><strong>{p.firmeza}</strong></p>
-                <div class="firmeza__linea" aria-hidden="true"><i style={`left:${((p.punto - 3) / 4) * 100}%`}></i></div>
+                <div class="firmeza__escala" aria-hidden="true">{[3, 4, 5, 6, 7].map((n) => <i class={n === p.punto ? 'es' : undefined} />)}</div>
                 <p class="firmeza__extremos" aria-hidden="true"><span>Blanda</span><span>Firme</span></p>
               </div>
               <p class="modelo__altura"><span>Altura</span><strong>{p.altura}</strong></p>

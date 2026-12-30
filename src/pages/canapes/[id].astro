@@ -2,6 +2,7 @@
 import '../../styles/catalogo.css';
 import Base from '../../layouts/Base.astro';
 import IlustracionCanape from '../../components/IlustracionCanape.astro';
+import FotoAmbiente from '../../components/FotoAmbiente.astro';
 import BotonTienda from '../../components/BotonTienda.astro';
 import productos from '../../datos/productos.json';
 import { precioTexto, fechaEspanola, ETIQUETA_TIPO, ETIQUETA_APERTURA } from '../../lib/productos.js';
@@ -37,7 +38,9 @@ const descripcion = `${p.nombre}, de ${p.marca}: tipo, ${p.categoria === 'colcho
       <p class="nota-boton">El precio cambia según la medida y la promoción del día.</p>
     </div>
     <div>
-      <div class="pieza__dibujo ficha__dibujo"><IlustracionCanape apertura={p.apertura ?? null} animar={true} /></div>
+      {p.apertura
+        ? <div class="pieza__dibujo ficha__dibujo"><IlustracionCanape apertura={p.apertura} animar={true} /></div>
+        : <FotoAmbiente id={p.id} sizes="(min-width: 900px) 40vw, 92vw" prioridad />}
     </div>
   </header>
 

@@ -413,6 +413,10 @@ async function pruebaVenta(browser, base, paginas) {
     registrar(`${ruta}: botón «Ver precio en…» arriba`, /^Ver precio en (Emma|Flex|Pikolin)$/.test((await boton.textContent()).trim()) && /^https:/.test(await boton.getAttribute('href')) && (await boton.boundingBox()).y < 844);
     registrar(`${ruta}: sin textos sobre el estado interno`, !/error 403|nuestro entorno|vista previa/i.test(await page.locator('body').textContent()));
   }
+  await page.goto(`${base}/canapes/emma-canape-v2/`, { waitUntil: 'load' });
+  registrar('canapé: foto con aviso de que no es el modelo', (await page.locator('.ambiente img').count()) === 1 && /No es este modelo/.test(await page.locator('.ambiente').textContent()));
+  await page.goto(`${base}/`, { waitUntil: 'load' });
+  registrar('portada: la firmeza no parece un mando deslizante', (await page.locator('.firmeza__escala i.es').count()) === 3 && (await page.locator('.firmeza__linea').count()) === 0);
   for (const ruta of ['/colchones/', '/canapes/']) {
     await page.goto(base + ruta, { waitUntil: 'load' });
     const clases = await page.locator('[data-filtrable]').evaluateAll((els) => els.map((e) => e.className));

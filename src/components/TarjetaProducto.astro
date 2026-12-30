@@ -2,7 +2,7 @@
 // Un producto del listado. Los comprobados van en grande; los pendientes, en una línea.
 import BotonTienda from './BotonTienda.astro';
 import IlustracionColchon from './IlustracionColchon.astro';
-import IlustracionCanape from './IlustracionCanape.astro';
+import FotoAmbiente from './FotoAmbiente.astro';
 import { fichaRuta, ETIQUETA_TIPO, ETIQUETA_APERTURA } from '../lib/productos.js';
 interface Props { producto: any }
 const { producto: p } = Astro.props;
@@ -14,12 +14,12 @@ const datos = { 'data-filtrable': '', 'data-tipo': p.tipo ?? 'sin', 'data-marca'
 ---
 {comprobado ? (
   <article class="pieza" {...datos}>
-    <div class="pieza__dibujo">{p.capas ? (
+    <div class={esColchon ? 'pieza__dibujo' : undefined}>{p.capas ? (
       <div class="corte" aria-hidden="true">
         <span class="corte__alto">{p.altura}</span>
         <div style={`height:${parseFloat(p.altura) * 0.36}rem`}>{p.capas.map((c: string) => <i class={/^muelles/i.test(c) ? 'muelle' : /gel/i.test(c) ? 'gel' : undefined} />)}</div>
       </div>
-    ) : esColchon ? <IlustracionColchon tipo={p.tipo} /> : <IlustracionCanape apertura={p.apertura ?? null} />}</div>
+    ) : esColchon ? <IlustracionColchon tipo={p.tipo} /> : <FotoAmbiente id={p.id} sizes="(min-width: 800px) 36vw, 92vw" />}</div>
     <div>
       <h3><a href={fichaRuta(p)}>{p.nombre}</a></h3>
       <p>{p.resumen}</p>
